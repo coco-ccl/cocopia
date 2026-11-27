@@ -1,8 +1,8 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures.cjs');
 const legacy = require('../fixtures/v16.3.json');
 const KEY = 'starlight-demo-v4';
 async function load(page, extra = {}) {
-  await page.addInitScript(({ key, state }) => localStorage.setItem(key, JSON.stringify(state)), { key: KEY, state: { ...legacy, ...extra } });
+  await page.addInitScript(({ key, state }) => { if (!sessionStorage.getItem('fixture-loaded')) { localStorage.setItem(key, JSON.stringify(state)); sessionStorage.setItem('fixture-loaded', '1'); } }, { key: KEY, state: { ...legacy, ...extra } });
   await page.goto('/');
   await expect(page.locator('#hudName')).toHaveText('별빛');
 }

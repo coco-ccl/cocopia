@@ -1,1 +1,15 @@
-const fs=require('node:fs'), path=require('node:path'); const root=path.resolve(__dirname,'..'); const read=p=>fs.readFileSync(path.join(root,p),'utf8'); let js=read('src/game.js'); for(const a of JSON.parse(read('assets/manifest.json'))){const uri='data:'+a.mime+';base64,'+fs.readFileSync(path.join(root,a.path)).toString('base64');js=js.split('./'+a.path).join(uri);} const html=read('index.html').replace('<link rel="stylesheet" href="./src/game.css">',()=>'<style>'+read('src/game.css')+'</style>').replace('<script src="./src/game.js"></script>',()=>'<script>'+js+'</script>');fs.mkdirSync(path.join(root,'dist'),{recursive:true});fs.writeFileSync(path.join(root,'dist/index.html'),html);console.log('dist/index.html');
+const fs = require('node:fs');
+const sources = require('./sources.json');
+const read = p => fs.readFileSync(p, 'utf8');
+let js = sources.map(p => `// ${p}\n${read(p)}`).join('\n');
+for (const a of JSON.parse(read('assets/manifest.json'))) {
+  const uri = 'data:' + a.mime + ';base64,' + fs.readFileSync(a.path).toString('base64');
+  js = js.split('./' + a.path).join(uri);
+}
+const html = read('index.html')
+  .replace('<link rel="stylesheet" href="./src/game.css">', () => '<style>' + read('src/game.css') + '</style>')
+  .replace(/<script src="\.\/src\/[^"]+"><\/script>\s*/g, '')
+  .replace('</body>', () => '<script>\n' + js + '\n</script>\n</body>');
+fs.mkdirSync('dist', { recursive: true });
+fs.writeFileSync('dist/index.html', html);
+console.log('dist/index.html');

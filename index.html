@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 마법학교 V9</title>
+<title>별빛 마법학교 V17</title>
 <link rel="stylesheet" href="./src/game.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header>
     <div>
       <h1>✦ 별빛 마법학교</h1>
-      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V14 · 사운드 업데이트</small>
+      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V17 · 마법 전투 업데이트</small>
     </div>
     <button id="reset">새 게임</button>
   </header>
@@ -122,6 +122,9 @@
               <div class="bar gauge"><i id="egauge"></i></div>
             </div>
           </div>
+          <p id="enemyIntent" class="combat-detail"></p>
+          <p id="combatStatus" class="combat-detail" role="status"></p>
+          <div id="spellChoices" class="spell-choices" role="group" aria-label="사용할 마법 선택"></div>
           <div id="petBattle" class="pet-battle"></div><div id="bl" class="battlelog"></div>
           <div class="actions" style="margin-top:10px">
             <button data-act="attack">지팡이 공격</button>
@@ -170,6 +173,28 @@
   </div>
 </main>
 
+<script src="./src/systems/platform.js"></script>
+<script src="./src/systems/data.js"></script>
+<script src="./src/systems/save-format.js"></script>
+<script src="./src/systems/state.js"></script>
+<script src="./src/systems/world.js"></script>
+<script src="./src/systems/persistence.js"></script>
+<script src="./src/systems/ui.js"></script>
+<script src="./src/systems/quests.js"></script>
+<script src="./src/systems/portraits.js"></script>
+<script src="./src/systems/combat-rules.js"></script>
+<script src="./src/systems/combat.js"></script>
+<script src="./src/systems/input.js"></script>
+<script src="./src/systems/render.js"></script>
+<script src="./src/systems/loop.js"></script>
+<script src="./src/systems/hud.js"></script>
+<script src="./src/systems/pets.js"></script>
+<script src="./src/systems/inventory.js"></script>
+<script src="./src/systems/navigation.js"></script>
+<script src="./src/systems/audio.js"></script>
+<script src="./src/systems/episode2.js"></script>
+<script src="./src/systems/recovery.js"></script>
+<script src="./src/systems/field-assets.js"></script>
 <script src="./src/game.js"></script>
 </body>
 </html>

@@ -229,5 +229,40 @@
     "width": 248,
     "height": 288,
     "sha256": "1a7b77793bf3f7e3d916ccbb9ff8d2044c41232f77a18a6b2408b7d0fa4a9de2"
+  },
+  {
+    "path": "assets/backgrounds/infirmary.png",
+    "mime": "image/png",
+    "width": 960,
+    "height": 580,
+    "sha256": "2e9cd5063b520760f4c2ed81da3987173b4c23968811c9e085f8767821af6c27"
+  },
+  {
+    "path": "assets/sprites/nurse.png",
+    "mime": "image/png",
+    "width": 210,
+    "height": 230,
+    "sha256": "bc61f47985de9f9742f2ba5f8e8aaab636f4ea3c2f7dbb495766d2195e79a6fc"
+  },
+  {
+    "path": "assets/portraits/nurse.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "d0908fc2b6018dc7951c1c485c2f9c9bd84dcf50fd361342bb47283ebbfd94fc"
+  },
+  {
+    "path": "assets/monsters/frostSlime.png",
+    "mime": "image/png",
+    "width": 500,
+    "height": 457,
+    "sha256": "d475eef9074bf4ad67827fa5f0e80a8ffb9c4c8488227d53e90d928ab8a3960a"
+  },
+  {
+    "path": "assets/items/wand.png",
+    "mime": "image/png",
+    "width": 128,
+    "height": 85,
+    "sha256": "3b43e0827daf34151fe18f547f2840c2aca810bc6ca863e09592bc10c997a149"
   }
 ]
