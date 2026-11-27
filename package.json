@@ -1,0 +1,11 @@
+{
+  "name": "starlight-academy",
+  "version": "16.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "check": "node --check src/game.js",
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "path": "assets/portraits/player_fire.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "89cf1189ad7dd6ad906ad2c151e27fac0d620519ec67fc2ac89fa9876e927124"
+  },
+  {
+    "path": "assets/portraits/player_ice.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "e4010a0c810afd18c70b125c772a739679a52a72f5076772f70992a665fd2a0b"
+  },
+  {
+    "path": "assets/portraits/player_earth.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "ca0c73c6772b50b2a2aeb6a8d583d5acf272bf0c4ecdad6610991d0e33218b3c"
+  },
+  {
+    "path": "assets/portraits/principal.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "ebe780fdf99e9a4078679e857b949f1e8dcb44bbb64c8982daafee078f98a273"
+  },
+  {
+    "path": "assets/portraits/teacher.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "71da172ef95744661e2508955650a585653f6df5897c5a4728de1d7962e58bf6"
+  },
+  {
+    "path": "assets/portraits/guardian.webp",
+    "mime": "image/webp",
+    "width": 520,
+    "height": 520,
+    "sha256": "16c3ae666c5622325180e69be4bbabcf7d8307537db46453419155e70e012b2f"
+  },
+  {
+    "path": "assets/sprites/fire.webp",
+    "mime": "image/webp",
+    "width": 114,
+    "height": 150,
+    "sha256": "08fbf85d2d0e06159caeddeeaa7487ace1a04631d1fc9791e89c8e3b1b8c8e9e"
+  },
+  {
+    "path": "assets/sprites/ice.webp",
+    "mime": "image/webp",
+    "width": 114,
+    "height": 150,
+    "sha256": "966b15e971b6f208478e78a07bdad34c2c21112a9b648bc7f12c6a307250f82e"
+  },
+  {
+    "path": "assets/sprites/earth.webp",
+    "mime": "image/webp",
+    "width": 114,
+    "height": 150,
+    "sha256": "51a007eb59598b3badb3a9a06be1f49858ba0827d493bb2bac2f02cc38a7d34a"
+  },
+  {
+    "path": "assets/sprites/principal.webp",
+    "mime": "image/webp",
+    "width": 184,
+    "height": 230,
+    "sha256": "951b83c26f27595e7819d96aa16025e47d2faa61d2644fa09368cc834d5f38b1"
+  },
+  {
+    "path": "assets/sprites/teacher.webp",
+    "mime": "image/webp",
+    "width": 137,
+    "height": 230,
+    "sha256": "5906d165914bf1e0e3018e374996694965361581330347839248b33f29b0ecec"
+  },
+  {
+    "path": "assets/sprites/guardian.webp",
+    "mime": "image/webp",
+    "width": 152,
+    "height": 230,
+    "sha256": "9ae5db3728d4547cd7f341bd50c5dcac6bf856e78fa31d426165ea8c65a0b7aa"
+  },
+  {
+    "path": "assets/sprites/fire_walk.webp",
+    "mime": "image/webp",
+    "width": 480,
+    "height": 480,
+    "sha256": "7525f55f34261adbf5058d0575d4bacaba6b6024297f176abda68e4614cc010a"
+  },
+  {
+    "path": "assets/sprites/ice_walk.webp",
+    "mime": "image/webp",
+    "width": 480,
+    "height": 480,
+    "sha256": "415010019eea1e12b9aa6aca46c1a9402526218a85c810445639ce1be78b8c5d"
+  },
+  {
+    "path": "assets/sprites/earth_walk.webp",
+    "mime": "image/webp",
+    "width": 480,
+    "height": 480,
+    "sha256": "bd8653b54ee47403ac792970cebe546846a6b5d3610914ce254d4faa3b1fd88f"
+  },
+  {
+    "path": "assets/backgrounds/school.webp",
+    "mime": "image/webp",
+    "width": 768,
+    "height": 512,
+    "sha256": "30a3dcab12b861ef235596d7b55e91579b3972aac15bdb659e19d72fcfd5396c"
+  },
+  {
+    "path": "assets/backgrounds/class.webp",
+    "mime": "image/webp",
+    "width": 768,
+    "height": 512,
+    "sha256": "c8ce334138bd79e7be9d7cb1bdaf6e33a6bc8b1174f0b311ef00406a920e6c49"
+  },
+  {
+    "path": "assets/backgrounds/forest.webp",
+    "mime": "image/webp",
+    "width": 768,
+    "height": 512,
+    "sha256": "4ab0435f9e9ad786b804b236176f1256fe5bc7e09c5d40d1093285c76a26d55b"
+  },
+  {
+    "path": "assets/backgrounds/cave.webp",
+    "mime": "image/webp",
+    "width": 768,
+    "height": 512,
+    "sha256": "dccd0e1427644d2bc81dfa577d054744623b544d9b2e46cb0e8df9ece22ab19d"
+  },
+  {
+    "path": "assets/monsters/slime.webp",
+    "mime": "image/webp",
+    "width": 500,
+    "height": 421,
+    "sha256": "4ff21f7b55ddbbc8fbfe798fad826bfaa8b1af34019aadd54494dc7779a2d52f"
+  },
+  {
+    "path": "assets/monsters/golem.webp",
+    "mime": "image/webp",
+    "width": 500,
+    "height": 429,
+    "sha256": "d7ebd85ffa1dcb7329c05b34459bd4666a0d5e48ad22f44195786cf0abb140c6"
+  },
+  {
+    "path": "assets/backgrounds/village.webp",
+    "mime": "image/webp",
+    "width": 756,
+    "height": 500,
+    "sha256": "9eb627d6a254dd22aa0b5f47aca8fb91efddb03ae6f1a40b1fd61e12642e54ef"
+  },
+  {
+    "path": "assets/backgrounds/shoproom.webp",
+    "mime": "image/webp",
+    "width": 756,
+    "height": 500,
+    "sha256": "7f2e7f2a4810081156031cebd8ea7c530a4ae22ff39f426a006f6bf563c144ae"
+  },
+  {
+    "path": "assets/backgrounds/petroom.webp",
+    "mime": "image/webp",
+    "width": 756,
+    "height": 500,
+    "sha256": "d61133e92842fa6f7ab6c7610cb1a4c52c2b4e3bd5dbc00ab1d6d5da95d7902d"
+  },
+  {
+    "path": "assets/backgrounds/world.webp",
+    "mime": "image/webp",
+    "width": 756,
+    "height": 500,
+    "sha256": "60543c5cb6d3d91a1e1952c64f9080a5b346d6b59ab56a3d7599f3aeace349f5"
+  },
+  {
+    "path": "assets/backgrounds/library.webp",
+    "mime": "image/webp",
+    "width": 960,
+    "height": 580,
+    "sha256": "2ec9802c174be69c959414bca36645b51ca5066f7b89104bae9953168d08c1ee"
+  },
+  {
+    "path": "assets/backgrounds/archive.webp",
+    "mime": "image/webp",
+    "width": 960,
+    "height": 580,
+    "sha256": "93df9d9fc33348b297df8df7de92227f4f83f23e0178c030aad1152c0bdcc28f"
+  },
+  {
+    "path": "assets/legacy/librarian.webp",
+    "mime": "image/webp",
+    "width": 275,
+    "height": 471,
+    "sha256": "076c1cbdd6a97845f0b0064eae5da9ca7b83b500540ffc034f08fd40293440dd"
+  },
+  {
+    "path": "assets/legacy/archiveBoss.webp",
+    "mime": "image/webp",
+    "width": 550,
+    "height": 481,
+    "sha256": "3a68f0e24a88e45cb620be7e93eebf2d936247567846c5fd2cbc7b5eab4f6d0b"
+  },
+  {
+    "path": "assets/portraits/librarian.webp",
+    "mime": "image/webp",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "4e25ef946e66b10b0a4e3269af8c3fce508e55c7addf2ca70ed095f1e5a4ad10"
+  },
+  {
+    "path": "assets/monsters/archiveBoss.webp",
+    "mime": "image/webp",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "fa691d58ee2ad5112d11b084b7d2691eec4e6555ce62f6c599430dcec6b41ca2"
+  },
+  {
+    "path": "assets/sprites/librarian.png",
+    "mime": "image/png",
+    "width": 95,
+    "height": 192,
+    "sha256": "3b5efcb3c538f546e2b9b7c2041340cd676552faff9e5ddf791a6d08ec8bfb7f"
+  },
+  {
+    "path": "assets/sprites/archiveBoss.png",
+    "mime": "image/png",
+    "width": 248,
+    "height": 288,
+    "sha256": "1a7b77793bf3f7e3d916ccbb9ff8d2044c41232f77a18a6b2408b7d0fa4a9de2"
+  }
+]
