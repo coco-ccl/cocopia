@@ -133,7 +133,7 @@ function ellipse(x,y,rx,ry,fill){
   ctx.fillStyle=fill||ctx.fillStyle; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2); ctx.fill();
 }
 function outlinedText(t,x,y,size,color='#fff2d2'){
-  ctx.font=`bold ${size}px Georgia, sans-serif`; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#314037'; ctx.strokeText(t,x,y); ctx.fillStyle=color; ctx.fillText(t,x,y);
+  ctx.font=`bold ${size}px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#314037'; ctx.strokeText(t,x,y); ctx.fillStyle=color; ctx.fillText(t,x,y);
 }
 
 const sdSprites = Object.fromEntries(Object.entries({"fire": "./assets/sprites/fire.webp", "ice": "./assets/sprites/ice.webp", "earth": "./assets/sprites/earth.webp", "principal": "./assets/sprites/principal.webp", "teacher": "./assets/sprites/teacher.webp", "guardian": "./assets/sprites/guardian.webp"}).map(([k,v])=>{const img=new Image();img.src=v;return [k,img]}));

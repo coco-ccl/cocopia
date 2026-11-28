@@ -1,5 +1,5 @@
 /* Illustrated RPG theatre. The scene remains visible behind floating game windows. */
-#battle{--dock:220px;--gold:#e7cb83;--spell:#bfe1ed;position:absolute;inset:0;display:block;padding:0!important;overflow:hidden;border-radius:10px;background:#263b34!important;color:#fff0cc;font-family:Georgia,'AppleMyungjo','Batang',serif;isolation:isolate}
+#battle{--dock:220px;--gold:#e7cb83;--spell:#bfe1ed;position:absolute;inset:0;display:block;padding:0!important;overflow:hidden;border-radius:10px;background:#263b34!important;color:#fff0cc;font-family:var(--ui-font);isolation:isolate}
 #battle:focus{outline:none}
 #battle::before{content:'';position:absolute;inset:0;background-image:var(--battle-art);background-position:center 44%;background-size:cover;z-index:-2}
 #battle::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,#12152b44 85%),linear-gradient(#101b2433,transparent 28%,transparent 70%,#17132933);pointer-events:none;z-index:-1}
@@ -17,7 +17,7 @@
 #battle[data-enemy-kind="slime"] .enemy-fighter{--actor-h:160px}
 #battle .fighter-info{position:absolute;left:50%;bottom:calc(var(--actor-h) + 20px);transform:translateX(-50%);width:225px;max-width:96%;padding:6px 8px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#15202855 20%,#15202855 80%,transparent);text-shadow:0 2px 3px #121629,1px 0 2px #121629}
 #battle .fighter-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-#battle .fighter b{font:700 20px Georgia,'AppleMyungjo','Batang',serif!important;color:#fff0c0!important}
+#battle .fighter b{font:700 20px var(--ui-font)!important;color:#fff0c0!important}
 #battle .fighter-name small{font-size:11px;color:#efdcaa;white-space:nowrap}
 #battle .vital-row{display:flex;align-items:center;gap:7px;margin:4px 0}
 #battle .vital-row p{margin:0!important;font-size:11px;white-space:nowrap;min-width:64px;text-align:right;color:#fff0d3}
@@ -62,7 +62,7 @@
 #battle .core-actions button:hover::before,#battle .core-actions button:focus-visible::before{opacity:1}
 #battle[data-ready="true"] .core-actions:not(:focus-within):not(:has(button:hover)) [data-act="attack"]::before{opacity:1}
 #battle .core-actions button[data-act="spell"]{color:#79507b}
-#battle .key{display:inline-block;font:10px Georgia,serif;opacity:.6;margin-right:8px;color:#77564b;border:0}
+#battle .key{display:inline-block;font:10px var(--ui-font);opacity:.6;margin-right:8px;color:#77564b;border:0}
 #battle #queueAction{font-size:11px;font-weight:400;color:#7c665c;min-height:24px;margin-top:3px;padding-top:3px;border-top:1px solid #ae956944!important}
 #battle #queueAction::before{display:none}#battle #queueAction[aria-pressed="true"]{color:#854b67;font-weight:700}
 #battle .section-label{display:block;margin-bottom:6px;color:#684650;font-size:15px;font-weight:700;letter-spacing:3px}
@@ -88,7 +88,7 @@
 #battle #petBattle:empty{display:none}
 #battle #petBattle .pet-unit{display:grid;grid-template-columns:38px minmax(0,1fr) 150px;gap:3px 7px;align-items:center;width:100%;max-width:none;padding:4px 0;border:0;border-bottom:1px solid #c2a26d28;border-radius:0;background:none}
 #battle #petBattle img{width:36px;height:38px;grid-row:auto;filter:drop-shadow(0 2px 2px #08071970)}
-#battle #petBattle b{font:600 12px Georgia,'AppleMyungjo',serif;color:#f6e8c0}
+#battle #petBattle b{font:600 12px var(--ui-font);color:#f6e8c0}
 #battle #petBattle .pet-vitals{font-size:10px;color:#cfbca5;margin:3px 0;white-space:nowrap}
 #battle #petBattle .bar{height:3px!important;margin-top:4px;border:0!important;background:#0f0c199c!important;box-shadow:none!important}
 #battle #petBattle .pet-battle-actions{display:flex;grid-column:auto;gap:7px;justify-content:flex-end}
@@ -98,7 +98,7 @@
 #battle .item-actions button:not(:last-child){border-right:1px solid #c9af762e}
 #battle .item-actions button:hover{color:#fff0b7}
 #battle .battle-footer{position:absolute;top:51px;left:16%;right:16%;z-index:4;text-align:center;pointer-events:none}
-#battle #bl{padding:3px 10px!important;min-height:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#281d3844,transparent);box-shadow:none;color:#fff1c4;font:16px/1.6 Georgia,'AppleMyungjo','Batang',serif!important;text-shadow:0 2px 2px #211629,1px 0 2px #211629}
+#battle #bl{padding:3px 10px!important;min-height:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#281d3844,transparent);box-shadow:none;color:#fff1c4;font:16px/1.6 var(--ui-font)!important;text-shadow:0 2px 2px #211629,1px 0 2px #211629}
 #battle #captureHint{font-size:11px;line-height:1.5;margin:3px 0;color:#f2deae;text-shadow:0 1px 2px #1f1529;min-height:0}
 #battle:has(.windup:not(.hidden)) #captureHint{display:none}
 #battle .intent-label{font-size:11px;color:#f5d8b8;margin:5px 0 0;text-align:right}
@@ -107,8 +107,8 @@
 @keyframes fireflyDrift{from{opacity:.25;translate:0 5px}to{opacity:.9;translate:14px -9px}}
 @keyframes petFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 
-#battle .hitnum{z-index:12;font:bold 34px Georgia,serif;color:#fff1b6;text-shadow:0 2px 2px #162638,0 0 14px #102d38;animation:impactNumber .8s ease-out forwards;pointer-events:none}
-#battle .hitnum.tag{font:bold 15px 'Apple SD Gothic Neo',sans-serif;color:#d6f1ed;white-space:nowrap}
+#battle .hitnum{z-index:12;font:bold 34px var(--ui-font);color:#fff1b6;text-shadow:0 2px 2px #162638,0 0 14px #102d38;animation:impactNumber .8s ease-out forwards;pointer-events:none}
+#battle .hitnum.tag{font:bold 15px var(--ui-font);color:#d6f1ed;white-space:nowrap}
 #battle .strike-fx{position:absolute;inset:0;pointer-events:none;z-index:7}
 #battle .strike-fx::before{content:'';position:absolute;left:var(--strike-x);top:var(--strike-y);width:110px;height:7px;background:#fff2ce;box-shadow:0 0 15px #f2dfb4;border-radius:50%;animation:strikeArc .28s ease-out both}
 #battle .spell-shot{font-size:0;width:30px;height:30px;background:radial-gradient(circle at 35% 30%,#fff8dd,var(--glow) 40%,transparent 72%);border-radius:50%;box-shadow:0 0 24px var(--glow)}
@@ -122,14 +122,14 @@
 #battle .is-frozen img{filter:drop-shadow(0 0 12px #9eeaff)!important}
 #battle[data-danger="true"] .player-fighter .fighter-info{border-color:#e49b857d}
 #battle .motion-guard{filter:drop-shadow(0 0 18px #e9d69e)!important}
-#battle .battle-enter{position:absolute;inset:35% 0 auto;text-align:center;pointer-events:none;z-index:8;color:#fff0c7;font:25px Georgia,serif;letter-spacing:6px;text-shadow:0 2px 20px #0b2536;animation:battleEnter .9s both}
+#battle .battle-enter{position:absolute;inset:35% 0 auto;text-align:center;pointer-events:none;z-index:8;color:#fff0c7;font:25px var(--ui-font);letter-spacing:6px;text-shadow:0 2px 20px #0b2536;animation:battleEnter .9s both}
 
-.battle-result{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(450px,94%);z-index:11;padding:19px 24px;border:5px double #8e6545;border-radius:4px;background:repeating-linear-gradient(4deg,#9c734508 0 1px,transparent 1px 4px),linear-gradient(120deg,#fff0cb,#dfbf85);color:#503442;box-shadow:0 0 0 2px #e2c08d,0 8px 25px #21172b80,inset 0 0 20px #a67d4140;font-family:Georgia,'AppleMyungjo','Batang',serif;animation:resultIn .35s ease-out}
+.battle-result{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(450px,94%);z-index:11;padding:19px 24px;border:5px double #8e6545;border-radius:4px;background:repeating-linear-gradient(4deg,#9c734508 0 1px,transparent 1px 4px),linear-gradient(120deg,#fff0cb,#dfbf85);color:#503442;box-shadow:0 0 0 2px #e2c08d,0 8px 25px #21172b80,inset 0 0 20px #a67d4140;font-family:var(--ui-font);animation:resultIn .35s ease-out}
 .battle-result::before{content:'✦';position:absolute;right:16px;top:12px;font-size:26px;color:#9f713f;text-shadow:0 1px #fff4d5}
 .battle-result .result-kicker{font-size:11px;letter-spacing:3px;color:#98704f}
 .battle-result h3{font-size:21px;margin:7px 0 10px;color:#69435f}
 .battle-result p{font-size:13px;line-height:1.8;margin:5px 0 12px;color:#765b4e}
-.battle-result button{padding:5px 0;font:14px Georgia,'AppleMyungjo',serif;color:#725077;background:none;border:0;border-bottom:1px solid #9b7c60;border-radius:0}
+.battle-result button{padding:5px 0;font:14px var(--ui-font);color:#725077;background:none;border:0;border-bottom:1px solid #9b7c60;border-radius:0}
 .battle-result button::before{content:'▸';margin-right:7px;color:#9c6742}
 
 @keyframes actorBreathe{0%,100%{translate:0 0}50%{translate:0 -5px}}

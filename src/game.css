@@ -1,6 +1,6 @@
 
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,"Malgun Gothic",serif;background:radial-gradient(circle at top,#594c74,#1b2030 70%);color:#f7e8c4}
+body{margin:0;font-family:var(--ui-font);background:radial-gradient(circle at top,#594c74,#1b2030 70%);color:#f7e8c4}
 main{max-width:1220px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 h1{margin:0;font-size:30px;letter-spacing:1px;color:#f8dda2}
@@ -33,7 +33,7 @@ aside p{margin:5px 0;line-height:1.55;font-size:13px}
 .avatar{height:160px;display:flex;align-items:center;justify-content:center;position:relative}
 .avatar svg{height:100%;width:auto;overflow:visible;filter:drop-shadow(0 8px 10px #0007)}
 .battlelog{min-height:44px;background:#1c312bd8;border-radius:8px;padding:10px;font-size:13px}
-.hitnum{position:absolute;font:bold 32px Georgia;color:#fff2ac;text-shadow:0 2px 4px #000;animation:rise .8s forwards;pointer-events:none}
+.hitnum{position:absolute;font:bold 32px var(--ui-font);color:#fff2ac;text-shadow:0 2px 4px #000;animation:rise .8s forwards;pointer-events:none}
 @keyframes rise{to{transform:translateY(-60px);opacity:0}}
 .flash{animation:flash .3s}
 @keyframes flash{50%{filter:brightness(1.8);transform:translateX(6px)}}
@@ -149,8 +149,8 @@ aside,.bottom,#log{display:none!important}
 @media(max-width:760px){.hud-top{right:12px}.hud-menu .menu-btn{width:48px;height:42px}.hud-menu .menu-btn .icon{font-size:16px}.save-pill{display:none}.quest-card:not(.hidden){display:block;top:145px;width:190px}.minimap-card{display:none}.dialog{max-height:100%;overflow:auto}.battle{overflow:auto}.arena{min-height:0}.avatar{max-height:100px}}
 
 :root{
-  --title-font:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman","AppleMyungjo","Batang",serif;
-  --ui-font:"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Arial,sans-serif;
+  --title-font:var(--ui-font);
+  --ui-font:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gold1:#f3dfb0;
   --gold2:#caa05b;
   --panel-deep:#2f2341e3;

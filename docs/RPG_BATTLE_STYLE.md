@@ -41,3 +41,7 @@ Use case: stylized-concept. Asset type: decorative open GRIMOIRE background for 
 `npm run check`, `npm test`, `npm run build`, 전체 Playwright 회귀 검사를 실행했다. 전용 검사는 책 이미지 decode/투명도, 세로 명령, 두 동료의 무대 표시, 기절 동기화와 실제 스킬 MP/피해를 검사한다. PC·360×640/390×844 휴대폰·820×900 태블릿의 명령 표시와 키보드·터치 조작을 확인하고 PC/모바일 캡처를 직접 검토했다.
 
 전체 수치와 검증 한계는 [VALIDATION.md](VALIDATION.md)를 참고한다. 실제 모바일 기기와 Safari/Firefox는 이번 검증에 포함하지 않았다.
+
+## 글꼴 가독성 보완
+
+제목·대화·명령·상태·전투 결과와 Canvas 필드 이름의 명조 계열 지정을 제거하고 한국어 고딕 계열로 통일했다. macOS는 Apple SD Gothic Neo, Windows는 맑은 고딕을 우선 사용하며 외부 다운로드가 필요 없다. 위 캡처는 글꼴 수정 후 화면이다.
