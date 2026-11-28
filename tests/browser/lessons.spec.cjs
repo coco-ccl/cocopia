@@ -49,6 +49,7 @@ test('룬 오답·부분 진행 재접속 · 실제 기본 마법 실습 · 수�
  await page.evaluate(()=>{runeLesson().future=42;save();});
  await page.getByRole('button',{name:'엘라 선생님 수업',exact:true}).click();await page.getByRole('button',{name:'다시 연습',exact:true}).click();
  expect(await page.evaluate(()=>runeLesson())).toMatchObject({phase:'runes',step:0,mistakes:0,bestMistakes:1,future:42});
+ await runes(page);await page.getByRole('button',{name:'실습 시작',exact:true}).click();await expect(page.locator('#runeCast')).toBeVisible();
 });
 test('지팡이만 승리하면 미수료 · 실습 도망/패배 후 재시도 · MP 부족 시작 차단',async({page})=>{
  await setup(page);await begin(page);await page.getByRole('button',{name:'실습 시작',exact:true}).click();

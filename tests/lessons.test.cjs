@@ -21,3 +21,8 @@ test('only victory after basic magic grants a lesson stamp; repeated completion 
  assert.equal(rules.complete({...r,mistakes:0,bestMistakes:2},true,true).bestMistakes,0);
  assert.equal(rules.complete({...r,phase:'runes'},true,true).phase,'runes');
 });
+test('combat inscription unlock requires a real completion score and basic spell, and survives retry',()=>{
+ for(const best of [null,undefined,'0',-1,NaN])assert.equal(rules.unlocked({spells:['basic'],lessons:{runeBasics:{bestMistakes:best}}}),false);
+ assert.equal(rules.unlocked({spells:[],lessons:{runeBasics:{bestMistakes:0}}}),false);
+ assert.equal(rules.unlocked({spells:['basic'],lessons:{runeBasics:{phase:'runes',bestMistakes:0}}}),true);
+});

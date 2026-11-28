@@ -1,4 +1,4 @@
-# V19 소스 구조
+# V19.1 소스 구조
 
 기존 66KB 단일 파일을 시스템별 파일로 분리했다. 원본은 Git의 `Import Starlight Academy V16.3 baseline` 커밋에 보존한다.
 
@@ -18,7 +18,7 @@
 | portraits, render, field-assets | 초상화·걷기·필드·배경·에셋 연결 |
 | combat-rules, combat | 순수 전투 규칙, ATB·선택·상태 이상·애니메이션 |
 | pet-rules, pets, capture, inventory | 펫 독립 게이지·성장·동행, 상점·장비·물약 |
-| lesson-rules, lessons | 룬/수료 순수 규칙, 선택 수업·실습·수료 기록 UI |
+| lesson-rules, lessons, rune-combat | 룬/수료·해금 순수 규칙, 수업 UI, 실제 전투 문양 입력/표시 |
 | audio, recovery, loop | 합성 음악·설정, 안전 지역 회복, 프레임 갱신 |
 
 ## 저장 계약
@@ -60,4 +60,6 @@ V18.1의 `combat-presentation.js`는 combat 다음에 로드한다. 스타일은
 
 V18.2는 같은 presentation 모듈에 전장 동료 표시와 마법서 이미지 decode를 추가한다. 장식용 동료는 aria-hidden이며 실제 조작과 자원 표시는 기존 pets UI를 사용한다. 모듈 수와 저장 계약은 유지한다.
 
-V19는 런타임 소스 28개다. lesson-rules는 저장 마이그레이션 전에, lessons는 field-assets 뒤/game 진입점 전에 로드한다. V19 저장은 독립 lessons.runeBasics 필드에 단계·룬 진행·실수·최소 실수 기록을 저장한다. 전투의 lessonBasic 플래그와 게이지는 저장하지 않는다. 실습 완료/도망은 lessonId에 한해 수업 UI로 돌아가며 기존 스토리/일반 연습 분기는 유지한다.
+V19.1은 런타임 소스 29개다. lesson-rules는 저장 마이그레이션 전에, lessons는 field-assets 뒤/game 진입점 전에 로드한다. V19 저장은 독립 lessons.runeBasics 필드에 단계·룬 진행·실수·최소 실수 기록을 저장한다. 전투의 lessonBasic 플래그와 게이지는 저장하지 않는다. 실습 완료/도망은 lessonId에 한해 수업 UI로 돌아가며 기존 스토리/일반 연습 분기는 유지한다.
+
+V19.1 rune-combat는 lessons 뒤에 로드한다. 실제 세 문양 완료 여부를 combat에서 확인한 뒤 기본 마법만 강화하며, 순수 위력 계산은 combat-rules가 lesson-rules 해금 규칙을 사용한다. 기존 세이브에 입력/강화 필드를 추가하지 않는다. 상세 취소/초점 계약은 RUNE_COMBAT.md를 참고한다.

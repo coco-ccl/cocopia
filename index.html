@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 마법학교 V19.0</title>
+<title>별빛 마법학교 V19.1</title>
 <link rel="stylesheet" href="./src/game.css">
 <link rel="stylesheet" href="./src/battle.css">
 </head>
@@ -12,7 +12,7 @@
   <header>
     <div>
       <h1>✦ 별빛 마법학교</h1>
-      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V19.0 · 전투 리뉴얼</small>
+      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V19.1 · 전투 리뉴얼</small>
     </div>
     <button id="reset">새 게임</button>
   </header>
@@ -130,12 +130,22 @@
               <div class="command-page">
                 <div class="combat-statusline"><div class="ready-block"><span id="readyText">마력을 모으는 중</span><div class="bar gauge"><i id="bgauge"></i></div></div><p id="combatStatus" role="status"></p></div>
                 <div class="core-actions">
-                  <button data-act="attack">지팡이 공격</button><button data-act="spell">마법 시전</button><button data-act="guard">방어</button><button id="queueAction" aria-pressed="false">다음 행동 예약</button>
+                  <button data-act="attack">지팡이 공격</button><button data-act="spell">마법 시전</button><button id="runeCast" class="hidden">문양 강화 <small>4 · MP 8</small></button><button data-act="guard">방어</button><button id="queueAction" aria-pressed="false">다음 행동 예약</button>
                 </div>
               </div>
               <div class="spell-page">
                 <div class="section-label"><span>마법</span><span id="spellPreview">마법을 선택하세요</span></div>
                 <div id="spellChoices" class="spell-choices" role="group" aria-label="사용할 마법 선택"></div>
+                <section id="combatRunes" class="hidden" aria-label="전투 마법 문양 연결">
+                  <b>기본 마법 +20% · MP8</b><p>집중 → 모으기 → 풀어내기</p>
+                  <p id="runeStep" role="status"></p>
+                  <div class="combat-rune-choices">
+                    <button data-combat-rune="release" aria-label="풀어내기"><span aria-hidden="true">↗</span>풀어내기 <small>L</small></button>
+                    <button data-combat-rune="focus" aria-label="집중"><span aria-hidden="true">◇</span>집중 <small>J</small></button>
+                    <button data-combat-rune="gather" aria-label="모으기"><span aria-hidden="true">✦</span>모으기 <small>K</small></button>
+                  </div>
+                  <button id="cancelRunes">취소 <small>Esc</small></button>
+                </section>
               </div>
             </div>
             <div class="support-row"><div id="petBattle" class="pet-battle"></div><div class="item-actions"><button data-act="potion">회복 물약</button><button data-act="manaPotion">마나 물약</button><button data-act="capture">포획</button><button data-act="flee">도망</button></div></div>
@@ -208,6 +218,7 @@
 <script src="./src/systems/recovery.js"></script>
 <script src="./src/systems/field-assets.js"></script>
 <script src="./src/systems/lessons.js"></script>
+<script src="./src/systems/rune-combat.js"></script>
 <script src="./src/game.js"></script>
 </body>
 </html>

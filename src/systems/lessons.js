@@ -9,7 +9,7 @@ function lessonDialog(title,body,actions){
 function openLessonRecord(){
   const lesson=runeLesson();
   const status={new:'아직 시작하지 않았어요',runes:`룬 연습 ${lesson.step}/3`,practice:'실습 전투에 도전할 차례',complete:'수료'}[lesson.phase];
-  lessonDialog('마법 수업 기록',`첫 수업 · 마력의 세 걸음\n${status}${lesson.bestMistakes!==null?'\n수료 인장 ✦ · 최소 룬 실수 '+lesson.bestMistakes+'회':''}\n\n기본 마법을 배운 뒤 마법 교실의 엘라 선생님에게 수업을 받을 수 있어요.`,[
+  lessonDialog('마법 수업 기록',`첫 수업 · 마력의 세 걸음\n${status}${lesson.bestMistakes!==null?'\n수료 인장 ✦ · 최소 룬 실수 '+lesson.bestMistakes+'회\n전투 문양 강화 사용 가능':''}\n\n기본 마법을 배운 뒤 마법 교실의 엘라 선생님에게 수업을 받을 수 있어요.`,[
     ...(s.zone==='class'&&s.spells.includes('basic')?[['엘라 선생님 수업',openRuneLesson]]:[['교실로 길 안내',()=>{closeDialog();guideTo13('class');}]]),
     ['닫기',closeDialog]
   ]);
@@ -18,7 +18,7 @@ function openRuneLesson(){
   if(B||!s.spells.includes('basic')||s.zone!=='class')return;
   const lesson=runeLesson();
   const status=lesson.phase==='complete'?'이미 수료한 수업이에요. 다시 연습해도 인장은 유지돼요.':lesson.phase==='new'?'마력을 다루는 세 걸음을 배워 봐요.':`이어서 배울 수 있어요. 현재 단계: ${lesson.phase==='runes'?'룬 연습':'실습 전투'}.`;
-  lessonDialog('엘라의 마법 수업',`첫 수업 · 마력의 세 걸음\n${status}\n\n① 집중 → ② 모으기 → ③ 풀어내기\n룬을 순서대로 연결한 뒤, 실습에서 기본 마법을 한 번 이상 사용하고 승리하세요.\n\n실습은 HP·MP와 아이템을 실제로 소모해요. 처치 보상 대신 수료 인장이 기록돼요.`,[
+  lessonDialog('엘라의 마법 수업',`첫 수업 · 마력의 세 걸음\n${status}\n\n① 집중 → ② 모으기 → ③ 풀어내기\n룬을 순서대로 연결한 뒤, 실습에서 기본 마법을 한 번 이상 사용하고 승리하세요.\n\n실습은 HP·MP와 아이템을 실제로 소모해요. 수료하면 전투에서 문양 강화를 사용할 수 있어요.`,[
     [lesson.phase==='new'?'수업 시작':lesson.phase==='complete'?'다시 연습': '수업 이어하기',()=>{
       if(['new','complete'].includes(lesson.phase)){s.lessons.runeBasics={...lesson,...LessonRules.fresh(),phase:'runes',bestMistakes:lesson.bestMistakes};save();}
       if(runeLesson().phase==='practice')showLessonPractice();else showLessonRunes();
@@ -60,7 +60,7 @@ function startLessonPractice(){
 function finishLessonPractice(win,usedBasic){
   s.lessons.runeBasics=LessonRules.complete(runeLesson(),win,usedBasic);save();
   if(runeLesson().phase==='complete'){
-    lessonDialog('첫 수업 수료!',`✦ 마력의 세 걸음 · 수료 인장\n\n룬 연결과 기본 마법 실습을 모두 마쳤어요.\n이번 룬 실수 ${runeLesson().mistakes}회 · 최소 실수 ${runeLesson().bestMistakes}회\n\n수료 기록은 저장됐어요. 다시 연습해도 퀘스트·핀·경험치는 바뀌지 않아요.`,[['교실로 돌아가기',closeDialog],['수업 기록',openLessonRecord]]);
+    lessonDialog('첫 수업 수료!',`✦ 마력의 세 걸음 · 수료 인장\n\n룬 연결과 기본 마법 실습을 모두 마쳤어요.\n이번 룬 실수 ${runeLesson().mistakes}회 · 최소 실수 ${runeLesson().bestMistakes}회\n\n전투에서 ‘문양 강화’가 열렸어요!\n집중 → 모으기 → 풀어내기를 연결하면 MP 8로 기본 마법의 피해가 20% 증가해요.\n다시 연습해도 해금과 수료 기록은 유지돼요.`,[['교실로 돌아가기',closeDialog],['수업 기록',openLessonRecord]]);
   }else showLessonPractice(win?'승리했어요! 다음에는 기본 마법도 한 번 사용해 보세요.':'괜찮아요. 회복한 뒤 다시 도전할 수 있어요.');
 }
 window.addEventListener('keydown',event=>{

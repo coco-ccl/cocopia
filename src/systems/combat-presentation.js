@@ -55,6 +55,7 @@ function updateBattlePresentation(){
   const queue=$('queueAction');queue.disabled=!!B.resolving;
   queue.setAttribute('aria-pressed',String(!!B.queued));
   queue.textContent=B.queued?`${B.queued.kind==='spell'?(CombatRules.spells(s).find(x=>x.id===B.queued.spellId)?.name||'마법'):B.queued.kind==='guard'?'방어':'지팡이 공격'} 예약 취소`:'다음 행동 예약';
+  updateRuneCombat();
   const windup=$('windup');windup.classList.toggle('hidden',!B.windup);
   if(B.windup){
     const perfect=CombatRules.perfectGuard(B.windup.remaining);
@@ -68,7 +69,7 @@ function queueBattleAction(kind='spell'){
   if(!B||B.resolving||!['attack','spell','guard'].includes(kind))return;
   const spell=selectedSpell();
   if(kind==='spell'&&(!spell||s.mp<spell.cost)){$('bl').textContent='마나가 부족해요. 지팡이 공격을 사용하세요.';return;}
-  B.queued={kind,spellId:spell?.id};updateBattleUI();
+  cancelRuneInput();B.queued={kind,spellId:spell?.id};updateBattleUI();
 }
 function executeBattleQueue(){
   if(!B||B.resolving||B.pg<100||B.playerStatus.freeze||!B.queued)return;

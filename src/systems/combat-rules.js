@@ -1,4 +1,5 @@
 /* DOM-free battle rules; costs and base power remain compatible with V16.3. */
+const CombatLessonRules=typeof module!=='undefined'?require('./lesson-rules.js'):LessonRules;
 const CombatRules = (() => {
   const names = { fire:'불꽃', ice:'얼음', earth:'대지', lunar:'달빛' };
   const statusNames = { burn:'화상', freeze:'빙결', poison:'중독' };
@@ -24,8 +25,9 @@ const CombatRules = (() => {
     if (beats[defense] === attack) return .85;
     return 1;
   }
-  function damage(spell, state, enemy, bonus = 0) {
-    return Math.max(1, Math.round((spell.power + bonus) * affinity(spell.element, profile(enemy).element)));
+  function damage(spell, state, enemy, bonus = 0, empowered = false) {
+    const base=Math.max(1, Math.round((spell.power + bonus) * affinity(spell.element, profile(enemy).element)));
+    return empowered&&spell.id==='basic'&&CombatLessonRules.unlocked(state)?Math.round(base*1.2):base;
   }
   function intent(enemy, turns) {
     const p = profile(enemy), special = turns % 3 === 2;

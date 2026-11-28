@@ -25,6 +25,7 @@ const LessonRules=(()=>{
     if(out.phase==='practice'&&win&&usedBasic){out.phase='complete';out.bestMistakes=Math.min(out.bestMistakes??out.mistakes,out.mistakes);}
     return out;
   }
-  return {order,fresh,normalize,choose,complete};
+  function unlocked(state){const best=state.lessons?.runeBasics?.bestMistakes;return !!state.spells?.includes('basic')&&Number.isSafeInteger(best)&&best>=0;}
+  return {order,fresh,normalize,choose,complete,unlocked};
 })();
 if(typeof module!=='undefined')module.exports=LessonRules;

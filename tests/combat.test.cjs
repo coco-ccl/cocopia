@@ -37,3 +37,15 @@ test('perfect guard is available only inside the final active 350ms',()=>{
   assert.equal(rules.perfectGuard(.35),true);assert.equal(rules.perfectGuard(.1),true);
   for(const remaining of [.351,1.2,0,-1,NaN,Infinity,undefined])assert.equal(rules.perfectGuard(remaining),false);
 });
+test('completed inscription boosts only basic direct damage by 20 percent after affinity rounding',()=>{
+ const unlocked={...state,lessons:{runeBasics:{bestMistakes:0}}};
+ for(const element of ['fire','ice','earth']){
+  const player={...unlocked,element};
+  for(const spell of rules.spells(player)){
+   const normal=rules.damage(spell,player,{id:'frostSlime'},5);
+   assert.equal(rules.damage(spell,player,{id:'frostSlime'},5,true),spell.id==='basic'?Math.round(normal*1.2):normal);
+   assert.equal(rules.damage(spell,{...player,lessons:{}},{id:'frostSlime'},5,true),normal);
+   assert.equal(spell.cost,8);
+  }
+ }
+});

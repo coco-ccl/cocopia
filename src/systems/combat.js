@@ -91,7 +91,7 @@ function damagePopup(text, x, y){
   return n;
 }
 
-function playSpellEffect(spell){
+function playSpellEffect(spell,empowered=false){
  const battle=$('battle'), rect=battle.getBoundingClientRect(), p=$('pa').getBoundingClientRect(), e=$('ea').getBoundingClientRect();
  const center=r=>[r.left+r.width/2-rect.left,r.top+r.height/2-rect.top];
  const [sx,sy]=center(p),[ex,ey]=center(e);
@@ -101,6 +101,7 @@ function playSpellEffect(spell){
  const ring=document.createElement('div');ring.className='spell-ring';ring.style.left=sx+'px';ring.style.top=sy+'px';layer.append(ring);
  const shot=document.createElement('div');shot.className='spell-shot';shot.textContent=symbol;shot.style.color=color;layer.append(shot);
  for(let i=0;i<16;i++){const spark=document.createElement('i');spark.className='spell-spark';const a=i*Math.PI/8,r=40+(i%4)*15;spark.style.setProperty('--dx',Math.cos(a)*r+'px');spark.style.setProperty('--dy',Math.sin(a)*r+'px');layer.append(spark);}
+ if(empowered){const chain=document.createElement('div');chain.className='rune-chain';chain.textContent='◇ ✦ ↗';chain.style.left=sx+'px';chain.style.top=sy+'px';layer.append(chain);}
  const impact=document.createElement('div');impact.className='spell-impact';layer.append(impact);
  battle.append(layer);$('pa').classList.add('cast-pulse');setTimeout(()=>{layer.remove();$('pa').classList.remove('cast-pulse');},1000);
 }
@@ -118,7 +119,7 @@ function renderSpellChoices(){
     name.textContent=spell.name;description.textContent=`${CombatRules.damage(spell,s,B.enemy,gearStats().magic)} 피해 · ${spell.id==='basic'?spell.detail:spell.id==='lunar'?'중립':'속성'}`;copy.append(name,description);
     const cost=document.createElement('span');cost.className='spell-cost';cost.textContent='MP '+spell.cost;
     button.append(rune,copy,cost);button.title=spell.detail;
-    button.onclick=()=>{if(!B||B.resolving)return;s.selectedSpell=spell.id;if(B.queued?.kind==='spell')B.queued.spellId=spell.id;save();updateBattleUI();};
+    button.onclick=()=>{if(!B||B.resolving)return;cancelRuneInput();s.selectedSpell=spell.id;if(B.queued?.kind==='spell')B.queued.spellId=spell.id;save();updateBattleUI();};
     area.append(button);
   }
 }
@@ -143,12 +144,14 @@ function updateCombatDetails(){
   $('pa').classList.toggle('is-frozen',!!B.playerStatus.freeze);
   $('ea').classList.toggle('is-frozen',!!B.enemyStatus.freeze);
 }
-function playerAction(kind){
+function playerAction(kind,runeCast=false){
   if(!B||B.resolving||B.playerStatus.freeze)return;
   const reactive=kind==='guard'&&B.windup&&!B.guard;
   if(B.pg<100&&!reactive)return;
   if(kind==='guard'&&B.windup&&B.guard)return;
   if(!['attack','spell','potion','manaPotion','guard','flee','capture'].includes(kind))return;
+  const empowered=kind==='spell'&&runeCast===true&&B.runeInput?.step===3&&runeCombatAvailable();
+  cancelRuneInput();
   if(kind==='capture'){attemptCapture();return;}
   B.queued=null;
   if(kind==='flee'){
@@ -158,8 +161,9 @@ function playerAction(kind){
   let damage=0,label='',spell=null;
   if(kind==='attack'){damage=12+s.level*2+gearStats().attack;label='지팡이 공격';}
   if(kind==='spell'){
-    spell=selectedSpell(); if(!spell||s.mp<spell.cost)return;
-    s.mp-=spell.cost; damage=CombatRules.damage(spell,s,B.enemy,gearStats().magic); label=spell.name;
+    spell=empowered?CombatRules.spells(s).find(x=>x.id==='basic'):selectedSpell(); if(!spell||s.mp<spell.cost)return;
+    if(empowered)s.selectedSpell='basic';
+    s.mp-=spell.cost; damage=CombatRules.damage(spell,s,B.enemy,gearStats().magic,empowered); label=(empowered?'문양 강화 · ':'')+spell.name;
     const rate=CombatRules.affinity(spell.element,CombatRules.profile(B.enemy).element);
     if(rate>1)label+=' (효과적!)';else if(rate<1)label+=' (저항)';
   }
@@ -175,7 +179,7 @@ function playerAction(kind){
   if(damage){
     const current=B; B.resolving=true;
     motion($('pa'),spell?'cast':'attack');
-    if(spell)playSpellEffect(spell);
+    if(spell)playSpellEffect(spell,empowered);
     announceBattleAction(label);
     $('bl').textContent=label+' 준비 중…';updateBattleUI();
     setTimeout(()=>{
@@ -222,17 +226,17 @@ function advanceBattle(dt){
   updateBattleUI();
 }
 function resolveEnemyAttack(intent){
-  const current=B;B.resolving=true;
+  const current=B,interrupted=!!B.runeInput;cancelRuneInput();B.resolving=true;
   let damage=Math.max(1,intent.power-gearStats().defense);
   const guarded=B.guard,perfect=guarded&&B.guardPerfect;
   if(guarded){damage=Math.ceil(damage/3);B.guard=false;B.guardPerfect=false;}
-  motion($('ea'),'enemy');announceBattleAction(intent.label);updateBattleUI();
+  motion($('ea'),'enemy');announceBattleAction((interrupted?'문양 연결 끊김 · ':'')+intent.label);updateBattleUI();
   setTimeout(()=>{
     if(B!==current)return;
     s.hp=Math.max(0,s.hp-damage);hurtPets(damage,intent.special);
     if(!guarded){CombatRules.applyStatus(B.playerStatus,intent.status);s.mp=Math.max(0,s.mp-intent.drain);}
     if(perfect){B.pg=100;showBattleTag($('pa'),'반격 기회!');}
-    $('bl').textContent=`${B.enemy.name}의 ${intent.label}! ${damage} 피해${perfect?' · 완벽한 방어! 즉시 반격하세요':guarded?' · 방어 성공':''}`;
+    $('bl').textContent=`${B.enemy.name}의 ${intent.label}! ${damage} 피해${interrupted?' · 문양 연결 끊김':''}${perfect?' · 완벽한 방어! 즉시 반격하세요':guarded?' · 방어 성공':''}`;
     battleImpact($('pa'),'enemy');motion($('pa'),guarded?'guard':'hurt');hitAt($('pa'),damage);updateBattleUI();updateUI();save();
     setTimeout(()=>{if(B!==current)return;B.resolving=false;if(s.hp===0)endBattle(false);else updateBattleUI();},380);
   },290);

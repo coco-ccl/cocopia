@@ -26,5 +26,6 @@
   "src/systems/recovery.js",
   "src/systems/field-assets.js",
   "src/systems/lessons.js",
+  "src/systems/rune-combat.js",
   "src/game.js"
 ]
