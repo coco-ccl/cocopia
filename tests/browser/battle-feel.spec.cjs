@@ -3,6 +3,7 @@ async function setup(page){
  await page.addInitScript(state=>{if(!sessionStorage.getItem('feel-seeded')){localStorage.setItem('starlight-demo-v4',JSON.stringify(state));sessionStorage.setItem('feel-seeded','1');}}, {...legacy,zone:'forest',hp:100,mp:50,spells:['basic','advanced','lunar']});
  await page.goto('/');await page.evaluate(()=>startBattle(zones.forest.objects.find(o=>o.id==='slime1')));
  await expect(page.locator('#battle')).toHaveAttribute('data-art-ready','true');
+ await expect(page.locator('#battle')).toHaveAttribute('data-book-ready','true');
 }
 async function freezeClock(page){
  await page.clock.install({time:new Date('2026-11-28T00:00:00Z')});
@@ -93,4 +94,25 @@ test('마법책의 타이밍 연습에서 곧바로 큰 공격 대응 · 보상 
  await page.evaluate(()=>{B.hp=1;B.pg=100;playerAction('attack');});await expect(page.locator('#battle')).toBeHidden();
  expect(await page.evaluate(()=>[s.pin,s.xp,s.quest,s.pets[0].xp])).toEqual(before);
  await expect(page.locator('#resultKicker')).toHaveText('마법 연습');
+});
+test('마법서의 세로 커맨드와 실제 동료 배치 · 기절/스킬 표현',async({page})=>{
+ await setup(page);
+ await expect(page.locator('.companion-actor')).toHaveCount(2);
+ const layout=await page.evaluate(()=>{
+  const battle=$('battle').getBoundingClientRect(),book=document.querySelector('.command-grimoire').getBoundingClientRect();
+  const card=document.querySelector('.spell-card');
+  return {height:book.height/battle.height,width:book.width/battle.width,direction:getComputedStyle($('spellChoices')).flexDirection,radius:getComputedStyle(card).borderRadius};
+ });
+ expect(layout.height).toBeLessThan(.35);expect(layout.width).toBeLessThan(.6);expect(layout.direction).toBe('column');expect(layout.radius).toBe('0px');
+ const alpha=await page.evaluate(async()=>{
+  const im=new Image();im.src=commandArtwork.book;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  const ctx=c.getContext('2d');ctx.drawImage(im,0,0);const data=ctx.getImageData(0,0,c.width,c.height).data;
+  return data[3]===0&&data.some((v,i)=>i%4===3&&v>0);
+ });
+ expect(alpha).toBe(true);
+ await page.evaluate(()=>{s.pets[0].hp=0;B.hp=120;B.max=120;B.petTurns[1].g=100;updateBattleUI();});
+ await expect(page.locator('#stage-pet-slime')).toHaveAttribute('data-ko','true');
+ await expect(page.locator('#petact-slime')).toBeDisabled();
+ await page.locator('#petact-golem').click();await expect(page.locator('#stage-pet-golem img')).toHaveClass('motion-cast');await settled(page);
+ expect(await page.evaluate(()=>[s.pets[1].mp,B.hp])).toEqual([16,107]);
 });

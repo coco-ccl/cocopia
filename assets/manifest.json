@@ -299,5 +299,12 @@
     "width": 1280,
     "height": 720,
     "sha256": "3608c35e969c18b576ed593f3ab48ed9a1b824c2989ea11bb13f0021ccb97233"
+  },
+  {
+    "path": "assets/ui/command-grimoire.png",
+    "mime": "image/png",
+    "width": 1024,
+    "height": 379,
+    "sha256": "338a086ea551422844b1c4afc14545c8cef424dd96f350abc233292812bf5671"
   }
 ]

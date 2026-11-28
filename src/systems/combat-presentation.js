@@ -13,13 +13,17 @@ function setupBattlePresentation(){
   const current=B,scene=new Image();scene.src=new URL(combatArtwork[terrain],document.baseURI).href;
   root.dataset.artReady='false';root.style.setProperty('--battle-art',`url("${scene.src}")`);
   scene.decode().then(()=>{if(B===current)root.dataset.artReady='true';}).catch(()=>{if(B===current)root.dataset.artReady='error';});
+  const book=new Image();book.src=new URL(commandArtwork.book,document.baseURI).href;
+  root.dataset.bookReady='false';root.style.setProperty('--command-book',`url("${book.src}")`);
+  book.decode().then(()=>{if(B===current)root.dataset.bookReady='true';}).catch(()=>{if(B===current)root.dataset.bookReady='error';});
   root.dataset.enemyKind=B.enemy.boss?'boss':'slime';root.dataset.ready='false';root.classList.remove('is-impacting');
-  root.querySelectorAll('.spell-fx,.strike-fx,.hitnum,.battle-enter').forEach(n=>n.remove());
+  root.querySelectorAll('.spell-fx,.strike-fx,.hitnum,.battle-enter,.battle-companions').forEach(n=>n.remove());
   $('battleLocation').textContent=B.enemy.training?(B.enemy.practiceGuard?'타이밍 방어 연습 · 보상 없음':'마법 연습 · 보상 없음'):zones[s.zone].name+(B.enemy.boss?' · 봉인된 기운':' · 야생의 기척');
   $('btitle').textContent=B.enemy.name;
   $('playerTrait').textContent=`Lv.${s.level} · ${elements[s.element].label}`;
   $('enemyTrait').textContent=CombatRules.names[profile.element]+' 속성';
   $('actionCaption').textContent='';
+  renderBattleCompanions();
   const intro=document.createElement('div');intro.className='battle-enter';intro.textContent=B.enemy.boss?'봉인의 기운':'별빛의 인도';root.querySelector('.arena').append(intro);
   if(B.enemy.practiceGuard)intro.remove();else setTimeout(()=>intro.remove(),950);
   setCommandLabel(document.querySelector('[data-act="attack"]'),'지팡이 공격','1');
@@ -40,11 +44,12 @@ function showBattleTag(target,text){
   const n=damagePopup(text,r.left+r.width/2-b.left,r.top-b.top+20);n.classList.add('tag');
 }
 function updateBattlePresentation(){
+  syncBattleCompanions();
   const root=$('battle'),ready=!B.resolving&&B.pg>=100&&!B.playerStatus.freeze;
   if(ready&&!B.readyNotified){sound14.effect('ready');B.readyNotified=true;}
   if(B.pg<100)B.readyNotified=false;
   root.dataset.ready=String(ready);root.dataset.danger=String(s.hp<=25);
-  $('readyText').textContent=B.playerStatus.freeze?'빙결 · 잠시 대기':B.resolving?'마법이 흐르는 중':ready?'행동할 수 있어요':`마력 모으는 중 ${Math.floor(B.pg)}%`;
+  $('readyText').textContent=B.playerStatus.freeze?'얼음에 갇혔어요':B.resolving?'마법이 흐릅니다':ready?'무엇을 할까요?':'마력을 모으는 중';
   const spell=selectedSpell();
   $('spellPreview').textContent=spell?`${spell.name} · 예상 ${CombatRules.damage(spell,s,B.enemy,gearStats().magic)} 피해`:'지팡이로도 싸울 수 있어요';
   const queue=$('queueAction');queue.disabled=!!B.resolving;
@@ -102,3 +107,17 @@ window.addEventListener('keydown',event=>{
   if(event.key.toLowerCase()==='q'){event.preventDefault();$('queueAction').click();}
   if(event.key==='Escape'&&B.queued){B.queued=null;updateBattleUI();}
 });
+
+function renderBattleCompanions(){
+  const group=document.createElement('div');group.className='battle-companions';group.setAttribute('aria-hidden','true');
+  for(const p of activePets()){
+    const actor=document.createElement('div');actor.className='companion-actor';actor.id='stage-pet-'+p.id;actor.dataset.petId=p.id;
+    actor.style.setProperty('--pet-h',(p.id==='golem'?76:p.evolution?70:60)+'px');actor.dataset.ko=String(p.hp===0);
+    const image=document.createElement('img');image.src=petImage(p);image.alt='';actor.append(image);group.append(actor);
+  }
+  $('battle').querySelector('.arena').append(group);
+}
+function syncBattleCompanions(){
+  for(const p of activePets()){const actor=$('stage-pet-'+p.id);if(actor)actor.dataset.ko=String(p.hp===0);}
+}
+function animateBattleCompanion(id,kind){const actor=$('stage-pet-'+id);if(actor)motion(actor,kind);}
