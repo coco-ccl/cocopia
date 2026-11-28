@@ -16,12 +16,13 @@ function startBattle(enemy){
 }
 
 function endBattle(win){
-  const enemy = B.enemy;
+  const enemy = B.enemy,lessonBasic=!!B.lessonBasic;
   const before={pin:s.pin,xp:s.xp,mp:s.mp,level:s.level,loot:s.loot||0};
   const previousLevel162=s.level;
   B = null;
   $('battle').classList.add('hidden');
   if(enemy.training){
+    if(enemy.lessonId==='runeBasics'){updateUI();finishLessonPractice(win,lessonBasic);return;}
     presentBattleResult(win,enemy,before);
     updateUI(); save(); log(win?'연습 완료! 보상과 퀘스트 변화는 없습니다.':'연습 종료. 양호실에서 회복할 수 있어요.'); return;
   }
@@ -151,8 +152,8 @@ function playerAction(kind){
   if(kind==='capture'){attemptCapture();return;}
   B.queued=null;
   if(kind==='flee'){
-    B=null; $('battle').classList.add('hidden'); s.px=Math.max(40,s.px-40);
-    updateUI(); save(); log('전투에서 도망쳤습니다.'); return;
+    const lesson=B.enemy.lessonId;B=null; $('battle').classList.add('hidden'); s.px=Math.max(40,s.px-40);
+    updateUI(); save(); log('전투에서 도망쳤습니다.');if(lesson==='runeBasics')showLessonPractice('실습은 이어서 도전할 수 있어요.'); return;
   }
   let damage=0,label='',spell=null;
   if(kind==='attack'){damage=12+s.level*2+gearStats().attack;label='지팡이 공격';}
@@ -179,6 +180,7 @@ function playerAction(kind){
     $('bl').textContent=label+' 준비 중…';updateBattleUI();
     setTimeout(()=>{
       if(B!==current)return;
+      if(B.enemy.lessonId==='runeBasics'&&spell?.id==='basic')B.lessonBasic=true;
       B.hp=Math.max(0,B.hp-damage);
       if(spell?.status)CombatRules.applyStatus(B.enemyStatus,spell.status);
       battleImpact($('ea'),spell?'spell':'attack');

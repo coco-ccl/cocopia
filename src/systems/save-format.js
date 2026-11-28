@@ -1,13 +1,16 @@
 /* Pure, versioned save migration. Unknown fields are retained for forward compatibility. */
 const PetMigrationRules=typeof module!=='undefined'?require('./pet-rules.js'):PetRules;
+const LessonMigrationRules=typeof module!=='undefined'?require('./lesson-rules.js'):LessonRules;
 const SaveFormat = (() => {
   const key = 'starlight-demo-v4';
   function migrate(saved, defaults) {
     if (!saved || typeof saved !== 'object' || !saved.started) return defaults;
-    const state = { ...defaults, ...saved, schemaVersion: 18 };
+    const state = { ...defaults, ...saved, schemaVersion: 19 };
     for (const field of ['spells','defeated','pets','gear','clues15']) {
       state[field] = Array.isArray(state[field]) ? state[field] : [];
     }
+    state.lessons=state.lessons&&typeof state.lessons==='object'&&!Array.isArray(state.lessons)?{...state.lessons}:{};
+    state.lessons.runeBasics=LessonMigrationRules.normalize(state.lessons.runeBasics);
     state.spells = state.spells.filter(id => ['basic','advanced','lunar'].includes(id));
     state.pets = PetMigrationRules.normalizeRoster(state.pets);
     state.equipped = state.equipped && typeof state.equipped === 'object' && !Array.isArray(state.equipped) ? state.equipped : {};

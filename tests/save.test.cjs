@@ -8,7 +8,7 @@ test('legacy state and unknown fields survive migration and round trip',()=>{
   else assert.deepEqual(migrated[key],legacy[key]);
  }
  assert.equal(migrated.pets[0].hp,66);assert.equal(migrated.pets[0].mp,26);
- assert.equal(migrated.selectedSpell,'advanced');assert.equal(migrated.schemaVersion,18);
+ assert.equal(migrated.selectedSpell,'advanced');assert.equal(migrated.schemaVersion,19);
  assert.deepEqual(format.migrate(JSON.parse(JSON.stringify(migrated)),defaults),migrated);
 });
 test('older saves receive safe defaults; invalid optional fields do not crash',()=>{

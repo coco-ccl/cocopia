@@ -1,4 +1,4 @@
-# V18.2 소스 구조
+# V19 소스 구조
 
 기존 66KB 단일 파일을 시스템별 파일로 분리했다. 원본은 Git의 `Import Starlight Academy V16.3 baseline` 커밋에 보존한다.
 
@@ -18,12 +18,13 @@
 | portraits, render, field-assets | 초상화·걷기·필드·배경·에셋 연결 |
 | combat-rules, combat | 순수 전투 규칙, ATB·선택·상태 이상·애니메이션 |
 | pet-rules, pets, capture, inventory | 펫 독립 게이지·성장·동행, 상점·장비·물약 |
+| lesson-rules, lessons | 룬/수료 순수 규칙, 선택 수업·실습·수료 기록 UI |
 | audio, recovery, loop | 합성 음악·설정, 안전 지역 회복, 프레임 갱신 |
 
 ## 저장 계약
 
 - 키는 `starlight-demo-v4`, 오디오 키는 `starlight-audio-v14` 그대로다.
-- `schemaVersion:18`, `selectedSpell`을 추가한다. 기존 필드 및 알 수 없는 필드는 유지한다.
+- `schemaVersion:19`, `selectedSpell`과 독립 수업 진행 `lessons`를 사용한다. 기존 필드 및 알 수 없는 필드는 유지한다.
 - 기존 마법 ID `basic`, `advanced`, `lunar`를 사용한다. 선택값이 없으면 보유한 최상위 마법을 기본 선택한다.
 - 오래된 누락 필드에는 기본값을 적용하고 잘못된 배열·수치·좌표를 정리한다.
 - JSON 파싱이 불가능한 원문은 가능한 경우 `starlight-demo-v4-recovery`에 한 번 보관한다.
@@ -58,3 +59,5 @@ V18 펫 규칙은 `PetRules` API로 분리했다. 저장 마이그레이션에�
 V18.1의 `combat-presentation.js`는 combat 다음에 로드한다. 스타일은 game.css 다음 battle.css를 로드하며 빌드가 두 파일을 모두 내장한다. 예약/준비/타이밍 방어는 전투 인스턴스 B에만 존재한다. 상세 계약은 BATTLE_REWORK.md를 참고한다.
 
 V18.2는 같은 presentation 모듈에 전장 동료 표시와 마법서 이미지 decode를 추가한다. 장식용 동료는 aria-hidden이며 실제 조작과 자원 표시는 기존 pets UI를 사용한다. 모듈 수와 저장 계약은 유지한다.
+
+V19는 런타임 소스 28개다. lesson-rules는 저장 마이그레이션 전에, lessons는 field-assets 뒤/game 진입점 전에 로드한다. V19 저장은 독립 lessons.runeBasics 필드에 단계·룬 진행·실수·최소 실수 기록을 저장한다. 전투의 lessonBasic 플래그와 게이지는 저장하지 않는다. 실습 완료/도망은 lessonId에 한해 수업 UI로 돌아가며 기존 스토리/일반 연습 분기는 유지한다.

@@ -88,6 +88,7 @@ function interactObject(o){
       ], 'teacher');
       return;
     }
+    if(s.spells.includes('basic')){openRuneLesson();return;}
     showDialog('엘라 선생님', '집중해요. 마법은 재능보다 마음가짐이 중요하답니다.', [['닫기', closeDialog]], 'teacher');
     return;
   }

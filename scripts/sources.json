@@ -2,6 +2,7 @@
   "src/systems/platform.js",
   "src/systems/data.js",
   "src/systems/pet-rules.js",
+  "src/systems/lesson-rules.js",
   "src/systems/save-format.js",
   "src/systems/state.js",
   "src/systems/world.js",
@@ -24,5 +25,6 @@
   "src/systems/episode2.js",
   "src/systems/recovery.js",
   "src/systems/field-assets.js",
+  "src/systems/lessons.js",
   "src/game.js"
 ]

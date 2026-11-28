@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 마법학교 V18.2</title>
+<title>별빛 마법학교 V19.0</title>
 <link rel="stylesheet" href="./src/game.css">
 <link rel="stylesheet" href="./src/battle.css">
 </head>
@@ -12,7 +12,7 @@
   <header>
     <div>
       <h1>✦ 별빛 마법학교</h1>
-      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V18.2 · 전투 리뉴얼</small>
+      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V19.0 · 전투 리뉴얼</small>
     </div>
     <button id="reset">새 게임</button>
   </header>
@@ -86,7 +86,7 @@
           </div>
         </div>
 
-        <div id="modal" class="overlay hidden">
+        <div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mt" aria-describedby="md">
           <div class="dialog">
             <div class="dialog-inner">
               <div class="portrait-frame" id="mportrait"></div>
@@ -184,6 +184,7 @@
 <script src="./src/systems/platform.js"></script>
 <script src="./src/systems/data.js"></script>
 <script src="./src/systems/pet-rules.js"></script>
+<script src="./src/systems/lesson-rules.js"></script>
 <script src="./src/systems/save-format.js"></script>
 <script src="./src/systems/state.js"></script>
 <script src="./src/systems/world.js"></script>
@@ -206,6 +207,7 @@
 <script src="./src/systems/episode2.js"></script>
 <script src="./src/systems/recovery.js"></script>
 <script src="./src/systems/field-assets.js"></script>
+<script src="./src/systems/lessons.js"></script>
 <script src="./src/game.js"></script>
 </body>
 </html>

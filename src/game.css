@@ -307,3 +307,31 @@ header button{padding:12px 18px!important;border-radius:16px!important;backgroun
  .pet-vitals{font-size:9px}
  #battle .pet-battle-actions button{padding:5px 3px;font-size:10px}
 }
+
+/* V19: a classroom lesson laid out like an exercise page. */
+#modal.lesson-dialog .dialog{width:min(850px,96%)!important;max-height:96%;overflow:auto;padding:22px!important}
+#modal.lesson-dialog .dialog-inner{align-items:center!important}
+#modal.lesson-dialog .dialog-text{min-width:0}
+#modal.lesson-dialog h2{font-size:25px!important;line-height:1.35}
+#modal.lesson-dialog #md{font-size:15px!important;line-height:1.65!important}
+#modal.lesson-dialog .actions{flex-wrap:wrap;gap:8px}
+#modal.lesson-dialog .actions button{font-size:14px!important;min-height:44px;padding:10px 14px!important}
+#lessonBoard{padding:12px 0;border-top:1px solid #ac8e5d80;margin:12px 0}
+#modal.lesson-dialog .lesson-progress{font-size:13px!important;line-height:1.6!important;margin:0 0 10px;color:#68466b!important}
+.lesson-path{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 14px}
+.lesson-path li{flex:1;text-align:center;padding:9px 3px;border-bottom:2px solid #b89d7d;font-size:13px;color:#8a775f}
+.lesson-path li.done{border-color:#7a6550;background:#e3d6b2;color:#514535}
+.lesson-runes{display:flex;gap:10px}
+#modal.lesson-dialog .lesson-runes button{flex:1;min-width:0;min-height:78px;padding:10px 6px;background:linear-gradient(#fff5d8,#e2c99c);color:#5b3d64;border:1px solid #9f7859;border-radius:8px;font-size:14px;box-shadow:inset 0 0 0 3px #fff5dd77,0 3px 5px #7a5e4320}
+.lesson-runes button span{display:block;font-size:28px;line-height:1.3;margin-bottom:5px}
+#modal.lesson-dialog button:focus-visible{outline:3px solid #71558e;outline-offset:3px}
+@media(max-width:760px){
+ #modal.lesson-dialog{position:fixed;inset:8px;z-index:100;padding:0!important;align-items:center!important}
+ #modal.lesson-dialog .dialog{width:100%;max-height:100%;padding:18px!important;border-radius:14px}
+ #modal.lesson-dialog .dialog-inner{display:block}
+ #modal.lesson-dialog #mportrait{display:none}
+ #modal.lesson-dialog h2{font-size:22px!important}
+ #modal.lesson-dialog #md{font-size:14px!important}
+ #modal.lesson-dialog .actions button{flex:1 1 auto}
+ .lesson-runes{gap:8px}
+}

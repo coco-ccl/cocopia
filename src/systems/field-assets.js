@@ -17,6 +17,6 @@ const petImages={};
 
 for(const [id,path]of Object.entries(petArt)){petImages[id]=new Image();petImages[id].src=path;}
 
-const combatArtwork={forest:'./assets/backgrounds/forest-battle.png',cave:'./assets/backgrounds/cave.webp',archive:'./assets/backgrounds/archive.webp'};
+const combatArtwork={class:'./assets/backgrounds/class.webp',forest:'./assets/backgrounds/forest-battle.png',cave:'./assets/backgrounds/cave.webp',archive:'./assets/backgrounds/archive.webp'};
 
 const commandArtwork={book:'./assets/ui/command-grimoire.png'};

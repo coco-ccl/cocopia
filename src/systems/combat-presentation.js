@@ -9,7 +9,7 @@ function setCommandLabel(button,label,key){
 function setupBattlePresentation(){
   dismissBattleResult();
   const root=$('battle'),profile=CombatRules.profile(B.enemy);
-  const terrain=B.enemy.training?'forest':s.zone==='cave'?'cave':s.zone==='archive'?'archive':'forest';
+  const terrain=B.enemy.lessonId?'class':B.enemy.training?'forest':s.zone==='cave'?'cave':s.zone==='archive'?'archive':'forest';
   const current=B,scene=new Image();scene.src=new URL(combatArtwork[terrain],document.baseURI).href;
   root.dataset.artReady='false';root.style.setProperty('--battle-art',`url("${scene.src}")`);
   scene.decode().then(()=>{if(B===current)root.dataset.artReady='true';}).catch(()=>{if(B===current)root.dataset.artReady='error';});
@@ -18,7 +18,7 @@ function setupBattlePresentation(){
   book.decode().then(()=>{if(B===current)root.dataset.bookReady='true';}).catch(()=>{if(B===current)root.dataset.bookReady='error';});
   root.dataset.enemyKind=B.enemy.boss?'boss':'slime';root.dataset.ready='false';root.classList.remove('is-impacting');
   root.querySelectorAll('.spell-fx,.strike-fx,.hitnum,.battle-enter,.battle-companions').forEach(n=>n.remove());
-  $('battleLocation').textContent=B.enemy.training?(B.enemy.practiceGuard?'타이밍 방어 연습 · 보상 없음':'마법 연습 · 보상 없음'):zones[s.zone].name+(B.enemy.boss?' · 봉인된 기운':' · 야생의 기척');
+  $('battleLocation').textContent=B.enemy.lessonId?'마법 교실 · 기본 마법을 쓰고 승리하세요':B.enemy.training?(B.enemy.practiceGuard?'타이밍 방어 연습 · 보상 없음':'마법 연습 · 보상 없음'):zones[s.zone].name+(B.enemy.boss?' · 봉인된 기운':' · 야생의 기척');
   $('btitle').textContent=B.enemy.name;
   $('playerTrait').textContent=`Lv.${s.level} · ${elements[s.element].label}`;
   $('enemyTrait').textContent=CombatRules.names[profile.element]+' 속성';

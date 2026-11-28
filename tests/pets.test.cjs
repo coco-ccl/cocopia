@@ -8,7 +8,7 @@ test('V16/V17 pet migration keeps IDs, XP and selection, and initializes full re
  const pet=migrated.pets[0];pet.hp=0;pet.mp=0;pet.evolution=1;pet.bond=3;
  const next=save.migrate(JSON.parse(JSON.stringify(migrated)),{});
  assert.deepEqual(next,migrated);assert.equal(next.pets[0].hp,0);
- assert.equal(next.schemaVersion,18);assert.equal(next.captureSeals,3);assert.equal(next.petFood,3);
+ assert.equal(next.schemaVersion,19);assert.equal(next.captureSeals,3);assert.equal(next.petFood,3);
 });
 test('normalization rejects invalid/duplicate species and caps selected companions at two',()=>{
  const roster=rules.normalizeRoster([null,{id:'bad'},{id:'slime',xp:-4,active:true},{id:'slime',active:true},{id:'golem',active:true},{id:'frostSlime',active:true,hp:9999,mp:-3}]);

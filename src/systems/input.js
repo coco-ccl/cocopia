@@ -7,7 +7,7 @@ $('magic').onclick = ()=>{
   if(s.spells.includes('basic')) list.push(`${elements[s.element].emoji} ${elements[s.element].spell} · MP 8`);
   if(s.spells.includes('advanced')) list.push('✦ 별빛 폭발 · MP 8');
   if(s.spells.includes('lunar')) list.push('☾ 달빛 심판 · MP 8');
-  const actions=[['닫기',closeDialog]];
+  const actions=[['마법 수업 기록',openLessonRecord],['닫기',closeDialog]];
   if(s.spells.includes('basic')&&safe162.has(s.zone)){
     actions.unshift(['서리 슬라임 연습 (보상 없음)',()=>{closeDialog();startBattle({id:'frostSlime',name:'서리 슬라임',training:true});}]);
     actions.unshift(['타이밍 방어 연습',()=>{closeDialog();startBattle({id:'frostSlime',name:'서리 슬라임',training:true,practiceGuard:true});}]);
