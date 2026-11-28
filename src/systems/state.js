@@ -8,7 +8,8 @@ function freshState(){
   };
 }
 
-let s = SaveFormat.load(localStorage, freshState());
+let s;
+try{s=SaveFormat.load(localStorage,freshState());}catch{s=freshState();}
 function normalizeQuest(){ if(s.quest===6 && s.spells.includes('advanced')) s.quest=7; if(s.quest===1 && s.spells.includes('basic')) s.quest=2; }
 normalizeQuest();
 
