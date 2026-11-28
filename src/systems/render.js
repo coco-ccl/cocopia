@@ -181,7 +181,7 @@ function drawCharacter(x,y,color,icon,isPlayer=false){
 }
 
 function drawEnemy(o){
- const img=o.id==='archiveBoss'&&fieldSprites163.archiveBoss.naturalWidth?fieldSprites163.archiveBoss:monsterImages[o.id==='archiveBoss'?'archiveBoss':o.boss?'golem':'slime'];
+ const img=o.id==='archiveBoss'&&fieldSprites163.archiveBoss.naturalWidth?fieldSprites163.archiveBoss:monsterImages[o.id==='frostSlime'?'frostSlime':o.id==='archiveBoss'?'archiveBoss':o.boss?'golem':'slime'];
  if(img?.complete&&img.naturalWidth){const h=o.id==='archiveBoss'?140:o.boss?112:53,w=h*img.naturalWidth/img.naturalHeight,bob=Math.sin(walkTick*2.8+o.x)*2;ellipse(o.x,o.y,w*.32,6,'#1d2e2855');ctx.drawImage(img,o.x-w/2,o.y-h+bob,w,h);outlinedText(o.name,o.x,o.y+24,13,'#fff0ca');return;}
 
   ellipse(o.x,o.y,25,8,'#1d2e2860');

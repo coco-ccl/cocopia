@@ -3,8 +3,12 @@ const format=require('../src/systems/save-format.js'); const legacy=require('./f
 const defaults={started:false,element:'fire',hp:100,mp:50,level:1,quest:0,name:'신입생',spells:[],pets:[],gear:[],defeated:[],equipped:{}};
 test('legacy state and unknown fields survive migration and round trip',()=>{
  const migrated=format.migrate({...legacy,future:{value:42}},defaults);
- for(const key of Object.keys(legacy))assert.deepEqual(migrated[key],legacy[key]);
- assert.equal(migrated.selectedSpell,'advanced');assert.equal(migrated.schemaVersion,17);
+ for(const key of Object.keys(legacy)){
+  if(key==='pets'){for(const [i,p]of legacy.pets.entries())for(const field of Object.keys(p))assert.deepEqual(migrated.pets[i][field],p[field]);}
+  else assert.deepEqual(migrated[key],legacy[key]);
+ }
+ assert.equal(migrated.pets[0].hp,66);assert.equal(migrated.pets[0].mp,26);
+ assert.equal(migrated.selectedSpell,'advanced');assert.equal(migrated.schemaVersion,18);
  assert.deepEqual(format.migrate(JSON.parse(JSON.stringify(migrated)),defaults),migrated);
 });
 test('older saves receive safe defaults; invalid optional fields do not crash',()=>{

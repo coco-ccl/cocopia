@@ -1,5 +1,5 @@
 function startBattle(enemy){
-  pending = null; moveTarget = null; moveQueue = [];
+  pending = null; moveTarget = null; moveQueue = []; keys.clear();
   B = { enemy, hp: enemy.id==='archiveBoss'?180:enemy.boss ? 120 : 42, max: enemy.id==='archiveBoss'?180:enemy.boss ? 120 : 42, pg:0, eg:0, guard:false, turns:0, enemyStatus:{}, playerStatus:{} };
   $('battle').classList.remove('hidden');
   $('pn').textContent = s.name;
@@ -64,7 +64,7 @@ function updateBattleUI(){
   $('egauge').style.width = B.eg+'%';
   updateCombatDetails();
   document.querySelectorAll('[data-act]').forEach(btn => {
-    btn.disabled = B.resolving || B.pg < 100 || !!B.playerStatus.freeze || (btn.dataset.act==='spell' && (!selectedSpell() || s.mp<selectedSpell().cost)) || (btn.dataset.act==='potion' && (!s.potions || s.hp>=100)) || (btn.dataset.act==='manaPotion' && (!s.manaPotions || s.mp>=50));
+    btn.disabled = B.resolving || B.pg < 100 || !!B.playerStatus.freeze || (btn.dataset.act==='spell' && (!selectedSpell() || s.mp<selectedSpell().cost)) || (btn.dataset.act==='potion' && (!s.potions || s.hp>=100)) || (btn.dataset.act==='manaPotion' && (!s.manaPotions || s.mp>=50)) || (btn.dataset.act==='capture' && !!PetRules.captureReason(s,B));
   });
 }
 
@@ -118,6 +118,10 @@ function updateCombatDetails(){
     button.setAttribute('aria-pressed',String(button.dataset.spell===spell?.id));
     button.disabled=!!B.resolving;
   });
+  const capture=document.querySelector('[data-act="capture"]');
+  capture.textContent=`포획 · 부적 ${s.captureSeals}`;capture.title=PetRules.captureReason(s,B)||`성공 확률 ${Math.round(PetRules.captureChance(B)*100)}%`;
+  $('captureHint').classList.toggle('hidden',!PetRules.captureId(B.enemy)||!!B.enemy.training);
+  $('captureHint').textContent='포획: '+capture.title;
   const cast=document.querySelector('[data-act="spell"]');
   cast.textContent=spell?`${spell.name} 시전 · MP ${spell.cost}`:'배운 마법 없음';
   $('pa').classList.toggle('is-frozen',!!B.playerStatus.freeze);
@@ -125,7 +129,8 @@ function updateCombatDetails(){
 }
 function playerAction(kind){
   if(!B || B.resolving || B.pg<100 || B.playerStatus.freeze) return;
-  if(!['attack','spell','potion','manaPotion','guard','flee'].includes(kind))return;
+  if(!['attack','spell','potion','manaPotion','guard','flee','capture'].includes(kind))return;
+  if(kind==='capture'){attemptCapture();return;}
   if(kind==='flee'){
     B=null; $('battle').classList.add('hidden'); s.px=Math.max(40,s.px-40);
     updateUI(); save(); log('전투에서 도망쳤습니다.'); return;
@@ -173,7 +178,7 @@ function advanceBattle(dt){
   if(playerDot){hitAt($('pa'),playerDot);updateUI();}
   if(s.hp===0){endBattle(false);return;}
   if(B.hp===0){endBattle(true);return;}
-  for(const p of B.petTurns||[])p.g=Math.min(100,p.g+dt*38);
+  for(const turn of B.petTurns||[]){if(s.pets.find(p=>p.id===turn.id)?.hp>0)turn.g=Math.min(100,turn.g+dt*38);}
   if(!playerFrozen)B.pg=Math.min(100,B.pg+dt*48);
   if(!enemyFrozen)B.eg=Math.min(100,B.eg+dt*(B.enemy.boss?30:25));
   if(B.eg>=100){
@@ -186,6 +191,7 @@ function advanceBattle(dt){
     setTimeout(()=>{
       if(B!==current)return;
       s.hp=Math.max(0,s.hp-damage);
+      hurtPets(damage,intent.special);
       // Defending also blocks special status and mana drain.
       if(!guarded){CombatRules.applyStatus(B.playerStatus,intent.status);s.mp=Math.max(0,s.mp-intent.drain);}
       $('bl').textContent=`${B.enemy.name}의 ${intent.label}! ${damage} 피해${guarded?' · 방어 성공':''}`;

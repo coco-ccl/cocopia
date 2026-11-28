@@ -1,4 +1,4 @@
-# V17 소스 구조
+# V18 소스 구조
 
 기존 66KB 단일 파일을 시스템별 파일로 분리했다. 원본은 Git의 `Import Starlight Academy V16.3 baseline` 커밋에 보존한다.
 
@@ -17,13 +17,13 @@
 | quests, episode2 | 두 에피소드의 기존 진행과 보상 |
 | portraits, render, field-assets | 초상화·걷기·필드·배경·에셋 연결 |
 | combat-rules, combat | 순수 전투 규칙, ATB·선택·상태 이상·애니메이션 |
-| pets, inventory | 펫 독립 게이지·성장·동행, 상점·장비·물약 |
+| pet-rules, pets, capture, inventory | 펫 독립 게이지·성장·동행, 상점·장비·물약 |
 | audio, recovery, loop | 합성 음악·설정, 안전 지역 회복, 프레임 갱신 |
 
 ## 저장 계약
 
 - 키는 `starlight-demo-v4`, 오디오 키는 `starlight-audio-v14` 그대로다.
-- `schemaVersion:17`, `selectedSpell`을 추가한다. 기존 필드 및 알 수 없는 필드는 유지한다.
+- `schemaVersion:18`, `selectedSpell`을 추가한다. 기존 필드 및 알 수 없는 필드는 유지한다.
 - 기존 마법 ID `basic`, `advanced`, `lunar`를 사용한다. 선택값이 없으면 보유한 최상위 마법을 기본 선택한다.
 - 오래된 누락 필드에는 기본값을 적용하고 잘못된 배열·수치·좌표를 정리한다.
 - JSON 파싱이 불가능한 원문은 가능한 경우 `starlight-demo-v4-recovery`에 한 번 보관한다.
@@ -38,7 +38,7 @@ V16.3 저장 fixture를 모든 기존 필드와 비교하고 재접속한다. �
 
 ## 이미지 에셋 구조
 
-V16.3의 33개 파일을 보존하고 신규 PNG 5개를 추가했다. 총 38개다.
+V16.3의 33개 파일을 보존하고 V17 신규 PNG 5개와 V18 펫 PNG 4개를 추가했다. 총 42개다.
 
 | 디렉터리 | 개수 | 용도 |
 | --- | ---: | --- |
@@ -48,5 +48,8 @@ V16.3의 33개 파일을 보존하고 신규 PNG 5개를 추가했다. 총 38개
 | assets/monsters | 4 | 슬라임·골렘·파수꾼 및 신규 연습 서리 슬라임 |
 | assets/legacy | 2 | 이전 세라/파수꾼 이미지 보존 |
 | assets/items | 1 | 신규 지팡이 아이콘 |
+| assets/pets | 4 | 서리콩 기본 모습과 세 종류 진화 전용 이미지 |
 
 지역 ID/충돌/입력은 논리 960×580 좌표를 쓰며 Canvas backing store만 1920×1160이다. 초상화·전투 이미지와 작은 필드 스프라이트는 별도로 선택한다. 마법 효과는 기존 CSS 입자와 문양을 마법별 색·심볼로 구분한다.
+
+V18 펫 규칙은 `PetRules` API로 분리했다. 저장 마이그레이션에서 사용하므로 save-format보다 먼저 로드한다. capture는 pets 다음에 로드하며 퀘스트·전투 보상을 변경하지 않고 독립적으로 포획을 처리한다. 상세 저장/육성 계약은 V18_DESIGN.md를 따른다. 개발 서버는 scripts/dev.cjs이며 런타임 의존성 없이 Node로 제공한다.

@@ -6,10 +6,16 @@
 - 이미지 생성 기능이 사용 가능하면 배경/SD/초상화/전투 이미지를 용도별로 별도 제작. 투명 가장자리 확인, 작은 필드 크기에서 실제 비교. 원작 IP 에셋 복제 금지. assets/manifest.json에 경로·MIME·크기·SHA256 갱신, 빌드 유지. 테스트의 에셋 개수는 추가에 맞춰 수정.
 - 대규모 리팩토링 전에 브라우저 회귀 테스트 구축. 신규 게임, 저장 로드, 10개 지역 렌더링, 출입구·미니맵, 두 에피소드, 상점, 펫, 회복, 전투를 확인.
 - 변경마다 npm run check, npm test, npm run build. 가능한 경우 Chromium/Playwright 실제 테스트 및 스크린샷. 실패와 미검증 항목을 명시.
-- 사용자 승인 없이 밸런스/스토리 대폭 변경 금지. 다음 목표는 V17 전투 고도화.
+- 사용자 승인 없이 밸런스/스토리 대폭 변경 금지. V17 전투와 V18 펫 육성이 구현되어 있다. 현재 설계와 로드맵을 확인한다.
 
 ## V17 소스 안내
 - src/game.js는 초기화 진입점이다. 시스템 위치와 공유 스코프 계약은 docs/ARCHITECTURE.md, 로드 순서는 scripts/sources.json을 참고한다.
 - 전투 규칙은 src/systems/combat-rules.js, 전투 UI/진행은 combat.js, 저장 마이그레이션은 save-format.js에 있다.
 - 런타임 소스를 추가하면 index.html과 scripts/sources.json의 순서를 함께 갱신한다.
 - npm run test:e2e로 실제 Chrome/Chromium을 검증한다. CHROME_PATH 또는 PLAYWRIGHT_BUNDLED_CHROMIUM 설정은 README 참고.
+
+## V18 펫 안내
+- 순수 규칙은 pet-rules.js, 관리/전투 표시는 pets.js, 야생 포획은 capture.js에 있다.
+- 저장 스키마는 18, 저장 키는 유지한다. hp/mp 0과 진화 상태를 재접속 때 초기화하지 않는다.
+- 포획은 퀘스트 보스/연습/보유 종을 제외하며 처치 보상을 지급하지 않는다. 최대 동행 2마리를 유지한다.
+- 상세 수치는 docs/V18_DESIGN.md, 생성 이미지와 최종 프롬프트는 docs/V18_ASSETS.md를 참고한다.

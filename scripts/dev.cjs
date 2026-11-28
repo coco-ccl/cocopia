@@ -29,9 +29,10 @@ async function isSameGame(url,root=ROOT){
   try{
     const response=await fetch(url,{signal:AbortSignal.timeout(2000)});
     const id=response.headers.get('X-Starlight-Project');
+    const html=await response.text();
     if(id)return id===fingerprint(root);
     // Older V17 Python servers have no project header.
-    const html=await response.text();return html.includes('<title>별빛 마법학교 V')&&html.includes('./src/game.js');
+    return html.includes('<title>별빛 마법학교 V')&&html.includes('./src/game.js');
   }catch{return false;}
 }
 if(require.main===module){
@@ -45,7 +46,7 @@ if(require.main===module){
         else{console.error(`${port}번 포트를 다른 프로그램이 사용 중입니다.\n다른 포트 사용: PORT=8001 npm run dev\n포트가 달라지면 저장 공간도 달라집니다.`);process.exitCode=1;}
       }else{console.error(error.message);process.exitCode=1;}
     });
-    server.listen(port,()=>console.log(`별빛 마법학교\n${url}\n종료: Ctrl+C`));
+    server.listen(port,'127.0.0.1',()=>console.log(`별빛 마법학교\n${url}\n종료: Ctrl+C`));
   }
 }
 module.exports={createServer,isSameGame};

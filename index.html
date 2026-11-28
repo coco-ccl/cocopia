@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 마법학교 V17</title>
+<title>별빛 마법학교 V18</title>
 <link rel="stylesheet" href="./src/game.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header>
     <div>
       <h1>✦ 별빛 마법학교</h1>
-      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V17 · 마법 전투 업데이트</small>
+      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V18 · 마법 동료 업데이트</small>
     </div>
     <button id="reset">새 게임</button>
   </header>
@@ -124,6 +124,7 @@
           </div>
           <p id="enemyIntent" class="combat-detail"></p>
           <p id="combatStatus" class="combat-detail" role="status"></p>
+          <p id="captureHint" class="combat-detail"></p>
           <div id="spellChoices" class="spell-choices" role="group" aria-label="사용할 마법 선택"></div>
           <div id="petBattle" class="pet-battle"></div><div id="bl" class="battlelog"></div>
           <div class="actions" style="margin-top:10px">
@@ -133,6 +134,7 @@
             <button data-act="manaPotion">마나 물약</button>
             <button data-act="guard">방어</button>
             <button data-act="flee">도망</button>
+            <button data-act="capture">포획</button>
           </div>
         </div>
       </div>
@@ -175,6 +177,7 @@
 
 <script src="./src/systems/platform.js"></script>
 <script src="./src/systems/data.js"></script>
+<script src="./src/systems/pet-rules.js"></script>
 <script src="./src/systems/save-format.js"></script>
 <script src="./src/systems/state.js"></script>
 <script src="./src/systems/world.js"></script>
@@ -189,6 +192,7 @@
 <script src="./src/systems/loop.js"></script>
 <script src="./src/systems/hud.js"></script>
 <script src="./src/systems/pets.js"></script>
+<script src="./src/systems/capture.js"></script>
 <script src="./src/systems/inventory.js"></script>
 <script src="./src/systems/navigation.js"></script>
 <script src="./src/systems/audio.js"></script>

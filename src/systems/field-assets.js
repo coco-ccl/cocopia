@@ -11,3 +11,8 @@ PORTRAITS.nurse='./assets/portraits/nurse.png';
 monsterArt.frostSlime='./assets/monsters/frostSlime.png';
 monsterImages.frostSlime=new Image(); monsterImages.frostSlime.src=monsterArt.frostSlime;
 const itemArt={wand:'./assets/items/wand.png'};
+
+const petArt={frostSlime:'./assets/pets/frostSlime.png',frostSlimeEvolved:'./assets/pets/frostSlime-evolved.png',slimeEvolved:'./assets/pets/slime-evolved.png',golemEvolved:'./assets/pets/golem-evolved.png'};
+const petImages={};
+
+for(const [id,path]of Object.entries(petArt)){petImages[id]=new Image();petImages[id].src=path;}

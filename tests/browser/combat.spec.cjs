@@ -95,6 +95,7 @@ test('V17 화면 스크린샷과 생성 에셋 alpha 검증',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.screenshot({path:'test-results/v17-mobile.png',fullPage:true});
  await expect(page.locator('[data-act="attack"]')).toBeInViewport();
+ await expect(page.locator('[data-act="capture"]')).toBeInViewport();
  await page.locator('[data-act="attack"]').click();await settled(page);
  expect(await page.evaluate(()=>B.hp)).toBeLessThan(120);
 });

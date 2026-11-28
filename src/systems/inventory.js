@@ -12,6 +12,7 @@ function shopPanel(shop){
  card('회복 물약','♥','HP 45 회복 · '+s.potions+'개',shop?[['8핀 구매',()=>{if(s.pin<8)return;s.pin-=8;s.potions++;refresh();},s.pin<8],['4핀 판매',()=>{if(!s.potions)return;s.potions--;s.pin+=4;refresh();},!s.potions]]:[['사용',()=>{if(s.potions&&s.hp<100){s.potions--;s.hp=Math.min(100,s.hp+45);refresh();}},!s.potions||s.hp>=100]]);
  card('마나 물약','✦','MP 25 회복 · '+s.manaPotions+'개',shop?[['10핀 구매',()=>{if(s.pin<10)return;s.pin-=10;s.manaPotions++;refresh();},s.pin<10],['5핀 판매',()=>{if(!s.manaPotions)return;s.manaPotions--;s.pin+=5;refresh();},!s.manaPotions]]:[['사용',()=>{if(s.manaPotions&&s.mp<50){s.manaPotions--;s.mp=Math.min(50,s.mp+25);refresh();}},!s.manaPotions||s.mp>=50]]);
  card('마력 결정','◇','몬스터 드롭 · '+(s.loot||0)+'개',shop?[['6핀 판매',()=>{if(!s.loot)return;s.loot--;s.pin+=6;refresh();},!s.loot]]:[]);
+ if(!shop){card('펫 먹이','♣','HP 20 · MP 8 · 친밀도 +1 · '+s.petFood+'개',[['펫 관리',()=>{closeDialog();openPets();}]]);card('포획 부적','✧','입학 시험 완료 후 야생 상대 HP 35% 이하에서 사용 · '+s.captureSeals+'개',[]);}
  $('md').after(grid);
 }
 function openShop(){shopPanel(true);}

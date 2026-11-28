@@ -264,5 +264,33 @@
     "width": 128,
     "height": 85,
     "sha256": "3b43e0827daf34151fe18f547f2840c2aca810bc6ca863e09592bc10c997a149"
+  },
+  {
+    "path": "assets/pets/frostSlime-evolved.png",
+    "mime": "image/png",
+    "width": 256,
+    "height": 234,
+    "sha256": "582e73b99dde130e51d98652691a491548d3c28fdc7ab969915c610485c6de24"
+  },
+  {
+    "path": "assets/pets/frostSlime.png",
+    "mime": "image/png",
+    "width": 256,
+    "height": 229,
+    "sha256": "b0d43788420d3ad5dd5c6669b51c0b49418e8b6f39396fd22c7abb74bbe0fc49"
+  },
+  {
+    "path": "assets/pets/golem-evolved.png",
+    "mime": "image/png",
+    "width": 256,
+    "height": 249,
+    "sha256": "8c2de64108cf4e95d1c6fff5398087fff523b512b88e8c2fff259b04ecde798e"
+  },
+  {
+    "path": "assets/pets/slime-evolved.png",
+    "mime": "image/png",
+    "width": 256,
+    "height": 234,
+    "sha256": "ae6b5fca2e984f75f4073b6e631c00f94202a9c4902d2d56d0afd066c41e20e1"
   }
 ]

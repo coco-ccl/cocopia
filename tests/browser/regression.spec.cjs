@@ -38,7 +38,11 @@ test('신규 게임 속성 선택 · 실제 안내 이동 · 저장 후 재접�
 test('V16.3 저장 호환 · 기존 필드 보존', async ({ page }) => {
   await load(page);
   const state = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY);
-  for (const key of Object.keys(legacy)) expect(state[key]).toEqual(legacy[key]);
+  for (const key of Object.keys(legacy)) {
+    if(key==='pets'){for(const [i,pet]of legacy.pets.entries())expect(state.pets[i]).toMatchObject(pet);}
+    else expect(state[key]).toEqual(legacy[key]);
+  }
+  expect(state.pets[0]).toMatchObject({hp:66,mp:26,evolution:0,bond:0});
   await page.reload();
   await expect(page.locator('#hudZone')).toHaveText('마법 도서관');
 });
@@ -51,7 +55,7 @@ test('10개 지역 이미지 · Canvas · 출입구 · 미니맵', async ({ page
     const info = await page.evaluate(() => {
       drawScene(); return { width: canvas.width, height: canvas.height, name: zones[s.zone].name,
         doors: zones[s.zone].objects.filter(o => o.type === 'door').every(o => !!zones[o.to]),
-        minimap: document.querySelector('.mini-map-box').style.backgroundImage };
+        minimap: getComputedStyle(document.querySelector('.mini-map-box')).backgroundImage };
     });
     expect(info.width).toBe(1920); expect(info.height).toBe(1160); expect(info.doors).toBe(true);
     expect(info.minimap).toContain('url('); await expect(page.locator('#hudZone')).toHaveText(info.name);
@@ -80,8 +84,8 @@ test('상점 구매 · 장비 착용과 판매 · 물약 · 펫 동행', async (
   expect(await page.evaluate(() => s.equipped)).toEqual({});
   await page.getByRole('button', { name:'닫기', exact:true }).click();
   await page.locator('#petBtn').click();
-  await page.locator('.pet-card').filter({ hasText:'이끼콩' }).getByRole('button').click();
-  await page.locator('.pet-card').filter({ hasText:'수정돌이' }).getByRole('button').click();
+  await page.locator('.pet-card').filter({ hasText:'이끼콩' }).getByRole('button',{name:'입양하기',exact:true}).click();
+  await page.locator('.pet-card').filter({ hasText:'수정돌이' }).getByRole('button',{name:'입양하기',exact:true}).click();
   expect(await page.evaluate(() => activePets().length)).toBe(2);
   await page.getByRole('button', { name:'닫기', exact:true }).click();
   await talk(page, 'infirmary', 'nurse');

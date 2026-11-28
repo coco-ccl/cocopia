@@ -1,6 +1,7 @@
 [
   "src/systems/platform.js",
   "src/systems/data.js",
+  "src/systems/pet-rules.js",
   "src/systems/save-format.js",
   "src/systems/state.js",
   "src/systems/world.js",
@@ -15,6 +16,7 @@
   "src/systems/loop.js",
   "src/systems/hud.js",
   "src/systems/pets.js",
+  "src/systems/capture.js",
   "src/systems/inventory.js",
   "src/systems/navigation.js",
   "src/systems/audio.js",
