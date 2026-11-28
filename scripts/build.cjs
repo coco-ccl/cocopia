@@ -8,6 +8,7 @@ for (const a of JSON.parse(read('assets/manifest.json'))) {
 }
 const html = read('index.html')
   .replace('<link rel="stylesheet" href="./src/game.css">', () => '<style>' + read('src/game.css') + '</style>')
+  .replace('<link rel="stylesheet" href="./src/battle.css">', () => '<style>' + read('src/battle.css') + '</style>')
   .replace(/<script src="\.\/src\/[^"]+"><\/script>\s*/g, '')
   .replace('</body>', () => '<script>\n' + js + '\n</script>\n</body>');
 fs.mkdirSync('dist', { recursive: true });

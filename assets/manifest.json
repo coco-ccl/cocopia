@@ -292,5 +292,12 @@
     "width": 256,
     "height": 234,
     "sha256": "ae6b5fca2e984f75f4073b6e631c00f94202a9c4902d2d56d0afd066c41e20e1"
+  },
+  {
+    "path": "assets/backgrounds/forest-battle.png",
+    "mime": "image/png",
+    "width": 1280,
+    "height": 720,
+    "sha256": "3608c35e969c18b576ed593f3ab48ed9a1b824c2989ea11bb13f0021ccb97233"
   }
 ]

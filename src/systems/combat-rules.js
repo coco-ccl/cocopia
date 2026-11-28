@@ -50,6 +50,7 @@ const CombatRules = (() => {
     }
     return damage;
   }
-  return { names, statusNames, profile, spells, affinity, damage, intent, applyStatus, tickStatuses };
+  function perfectGuard(remaining){return Number.isFinite(remaining)&&remaining>0&&remaining<=.35;}
+  return { perfectGuard, names, statusNames, profile, spells, affinity, damage, intent, applyStatus, tickStatuses };
 })();
 if (typeof module !== 'undefined') module.exports = CombatRules;

@@ -50,6 +50,7 @@ function log(t){
 }
 
 function showDialog(title, body, actions, portraitKey='player'){
+  dismissBattleResult();
   modal = true;
   $('modal').classList.remove('pet-dialog');
   keys.clear();

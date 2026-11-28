@@ -8,8 +8,11 @@ $('magic').onclick = ()=>{
   if(s.spells.includes('advanced')) list.push('✦ 별빛 폭발 · MP 8');
   if(s.spells.includes('lunar')) list.push('☾ 달빛 심판 · MP 8');
   const actions=[['닫기',closeDialog]];
-  if(s.spells.includes('basic')&&safe162.has(s.zone))actions.unshift(['서리 슬라임 연습 (보상 없음)',()=>{closeDialog();startBattle({id:'frostSlime',name:'서리 슬라임',training:true});}]);
-  showDialog('마법책', (list.length?list.join('\n'):'아직 배운 마법이 없습니다.')+'\n\n불꽃 → 대지 → 얼음 → 불꽃: 유리하면 피해 +20%, 불리하면 −15%.\n기본 마법: 화상(2×4초), 빙결(1.5초), 중독(1×4초). 방어는 다음 공격 피해를 줄이고 상태 이상을 막습니다.', actions, 'player');
+  if(s.spells.includes('basic')&&safe162.has(s.zone)){
+    actions.unshift(['서리 슬라임 연습 (보상 없음)',()=>{closeDialog();startBattle({id:'frostSlime',name:'서리 슬라임',training:true});}]);
+    actions.unshift(['타이밍 방어 연습',()=>{closeDialog();startBattle({id:'frostSlime',name:'서리 슬라임',training:true,practiceGuard:true});}]);
+  }
+  showDialog('마법책', (list.length?list.join('\n'):'아직 배운 마법이 없습니다.')+'\n\n타이밍 연습: 큰 공격의 마지막 빛에 맞춰 방어하면 바로 반격할 수 있어요. 연습도 HP·MP와 아이템을 소모하며 보상은 없어요.\n\n불꽃 → 대지 → 얼음 → 불꽃: 유리하면 피해 +20%, 불리하면 −15%.\n기본 마법: 화상(2×4초), 빙결(1.5초), 중독(1×4초). 방어는 다음 공격 피해를 줄이고 상태 이상을 막습니다.', actions, 'player');
 };
 $('map').onclick = ()=>{
   if(B || modal) return;

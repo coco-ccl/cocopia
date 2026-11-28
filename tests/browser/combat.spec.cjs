@@ -8,7 +8,7 @@ async function battle(page, enemy='boss'){
  await page.evaluate(enemy=>startBattle(enemy==='boss'?zones.cave.objects.find(o=>o.id==='boss'):zones.forest.objects.find(o=>o.id===enemy)),enemy);
 }
 async function ready(page){await page.evaluate(()=>{B.pg=100;B.eg=0;updateBattleUI();});}
-async function settled(page){await expect.poll(()=>page.evaluate(()=>!B||!B.resolving)).toBeTruthy();}
+async function settled(page){await expect.poll(()=>page.evaluate(()=>!B||(!B.resolving&&!B.windup))).toBeTruthy();}
 test('습득한 마법 모두 선택 · 각각 MP 8 · 고유 효과 · 재접속 선택 유지',async({page})=>{
  await setup(page);await battle(page);
  // Keep a durable target so all three effects can be inspected in one battle.

@@ -33,3 +33,7 @@ test('enemy special pattern is telegraphed every third turn', () => {
   assert.equal(rules.intent({id:'archiveBoss'},2).drain,4);
   assert.equal(rules.intent({id:'archiveBoss'},3).drain,0);
 });
+test('perfect guard is available only inside the final active 350ms',()=>{
+  assert.equal(rules.perfectGuard(.35),true);assert.equal(rules.perfectGuard(.1),true);
+  for(const remaining of [.351,1.2,0,-1,NaN,Infinity,undefined])assert.equal(rules.perfectGuard(remaining),false);
+});

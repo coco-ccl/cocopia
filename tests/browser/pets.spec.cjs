@@ -10,7 +10,7 @@ async function begin(page,id='frostSlime'){
  await page.evaluate(id=>{setZone('forest',[650,450]);startBattle(zones.forest.objects.find(o=>o.id===id));},id);
 }
 async function ready(page){await page.evaluate(()=>{B.pg=100;B.eg=0;updateBattleUI();});}
-async function settled(page){await expect.poll(()=>page.evaluate(()=>!B||!B.resolving)).toBeTruthy();}
+async function settled(page){await expect.poll(()=>page.evaluate(()=>!B||(!B.resolving&&!B.windup))).toBeTruthy();}
 const card=(page,id)=>page.locator(`.pet-card[data-pet-id="${id}"]`);
 test('구 저장의 펫 기본값 · 새 저장의 기절/MP/진화 유지',async({page})=>{
  await setup(page);expect(await page.evaluate(()=>s.pets[0])).toMatchObject({id:'slime',xp:45,active:true,hp:66,mp:26,bond:0,evolution:0});
@@ -72,9 +72,12 @@ test('야생 포획 성공 · 부적 1개 · 보상/퀘스트 불변 · 포획 �
  await page.reload();expect(await page.evaluate(()=>s.pets[0].id)).toBe('frostSlime');
 });
 test('포획 실패·중복 시도 방지 · 보스/연습/미해금 차단',async({page})=>{
- await setup(page,{pets:[],captureSeals:2},.99);await begin(page);await page.evaluate(()=>{B.hp=10;B.pg=100;updateBattleUI();});
- await page.locator('[data-act="capture"]').click();await page.evaluate(()=>attemptCapture());await settled(page);
- expect(await page.evaluate(()=>[s.captureSeals,s.pets.length])).toEqual([1,0]);
+ await setup(page,{pets:[],captureSeals:2},.99);
+ await page.clock.install({time:new Date('2026-11-28T00:00:00Z')});await page.clock.pauseAt(new Date('2026-11-28T00:00:01Z'));
+ await begin(page);await page.evaluate(()=>{last=performance.now();B.hp=10;B.pg=100;updateBattleUI();});
+ await page.evaluate(()=>{B.queued={kind:'spell',spellId:'basic'};});
+ await page.locator('[data-act="capture"]').click();await page.evaluate(()=>attemptCapture());await page.clock.runFor(800);await settled(page);
+ expect(await page.evaluate(()=>[s.captureSeals,s.pets.length])).toEqual([1,0]);expect(await page.evaluate(()=>B.queued)).toBe(null);
  await expect(page.locator('#bl')).toContainText('포획 실패');
  for(const enemy of [{id:'boss',name:'골렘',boss:true},{id:'frostSlime',name:'연습',training:true}]){
   await page.evaluate(enemy=>{startBattle(enemy);B.hp=1;B.pg=100;updateBattleUI();},enemy);

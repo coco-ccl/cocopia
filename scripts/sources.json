@@ -11,6 +11,7 @@
   "src/systems/portraits.js",
   "src/systems/combat-rules.js",
   "src/systems/combat.js",
+  "src/systems/combat-presentation.js",
   "src/systems/input.js",
   "src/systems/render.js",
   "src/systems/loop.js",

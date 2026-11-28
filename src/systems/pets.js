@@ -115,8 +115,8 @@ function petAttack(id,kind='skill'){
   if(p.mp<cost)return;
   turn.g=0;p.mp-=cost;save();
   const damage=kind==='skill'?max.power:4+2*(petLevel(p)-1),label=kind==='skill'?PetRules.skill(p):'작은 공격';
-  const current=B;B.resolving=true;$('bl').textContent=PetRules.name(p)+'의 '+label+'!';updateBattleUI();
-  setTimeout(()=>{if(B!==current)return;B.hp=Math.max(0,B.hp-damage);motion($('ea'),'hurt');hitAt($('ea'),damage);$('bl').textContent=label+'! '+damage+' 피해';B.resolving=false;if(B.hp===0)endBattle(true);else updateBattleUI();},350);
+  const current=B;B.resolving=true;announceBattleAction(PetRules.name(p)+' · '+label);$('bl').textContent=PetRules.name(p)+'의 '+label+'!';updateBattleUI();
+  setTimeout(()=>{if(B!==current)return;B.hp=Math.max(0,B.hp-damage);battleImpact($('ea'),'pet');motion($('ea'),'hurt');hitAt($('ea'),damage);$('bl').textContent=label+'! '+damage+' 피해';B.resolving=false;if(B.hp===0)endBattle(true);else updateBattleUI();},350);
 }
 function hurtPets(power,special){
   for(const turn of B.petTurns){

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 마법학교 V18</title>
+<title>별빛 마법학교 V18.1</title>
 <link rel="stylesheet" href="./src/game.css">
+<link rel="stylesheet" href="./src/battle.css">
 </head>
 <body>
 <main>
   <header>
     <div>
       <h1>✦ 별빛 마법학교</h1>
-      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V18 · 마법 동료 업데이트</small>
+      <small>EPISODE 01 · 신입 마법사의 입학 시험 · V18.1 · 전투 리뉴얼</small>
     </div>
     <button id="reset">새 게임</button>
   </header>
@@ -98,45 +99,44 @@
           </div>
         </div>
 
-        <div id="battle" class="battle hidden">
-          <div>
-            <h3 id="btitle" style="margin:0 0 8px;color:#f2d195">마법 전투</h3>
+        <div id="battle" class="battle hidden" role="dialog" aria-modal="true" tabindex="-1" aria-label="마법 전투">
+          <div class="battle-topbar">
+            <div><div class="battle-kicker" id="battleLocation">별빛 숲</div><h3 id="btitle">마법 전투</h3></div>
+            <div class="battle-top-note"><strong>별빛 마법학교</strong><br>마법을 고르고, 적의 움직임을 읽으세요</div>
           </div>
           <div class="arena">
-            <div class="fighter">
-              <div id="pa" class="avatar"></div>
-              <b id="pn"></b>
-              <p id="bhp"></p>
-              <div class="bar"><i id="bhealth"></i></div>
-              <p id="bmp"></p>
-              <div class="bar mp"><i id="bmana"></i></div>
-              <p>행동 게이지</p>
-              <div class="bar gauge"><i id="bgauge"></i></div>
-            </div>
-            <div class="fighter">
-              <div id="ea" class="avatar"></div>
-              <b id="en"></b>
-              <p id="ehp"></p>
-              <div class="bar"><i id="ehealth"></i></div>
-              <p>행동 게이지</p>
-              <div class="bar gauge"><i id="egauge"></i></div>
-            </div>
+            <section class="fighter player-fighter" aria-label="마법사 상태">
+              <div class="fighter-info">
+                <div class="fighter-name"><b id="pn"></b><small id="playerTrait"></small></div>
+                <div class="vital-row"><div class="bar"><i id="bhealth"></i></div><p id="bhp"></p></div>
+                <div class="vital-row"><div class="bar mp"><i id="bmana"></i></div><p id="bmp"></p></div>
+              </div>
+              <div class="actor-ground"></div><div id="pa" class="avatar"></div>
+            </section>
+            <section class="fighter enemy-fighter" aria-label="상대 상태">
+              <div class="fighter-info">
+                <div class="fighter-name"><b id="en"></b><small id="enemyTrait"></small></div>
+                <div class="vital-row"><div class="bar"><i id="ehealth"></i></div><p id="ehp"></p></div>
+                <div class="vital-row"><div class="bar gauge"><i id="egauge"></i></div><p>행동 준비</p></div>
+                <p id="enemyIntent" class="intent-label"></p>
+              </div>
+              <div class="actor-ground"></div><div id="ea" class="avatar"></div>
+            </section>
+            <div id="windup" class="windup hidden" role="status"><b id="windupName"></b><p id="windupHint"></p><div class="windup-track"><i id="windupFill"></i></div></div>
+            <div id="actionCaption" class="arena-caption"></div>
           </div>
-          <p id="enemyIntent" class="combat-detail"></p>
-          <p id="combatStatus" class="combat-detail" role="status"></p>
-          <p id="captureHint" class="combat-detail"></p>
-          <div id="spellChoices" class="spell-choices" role="group" aria-label="사용할 마법 선택"></div>
-          <div id="petBattle" class="pet-battle"></div><div id="bl" class="battlelog"></div>
-          <div class="actions" style="margin-top:10px">
-            <button data-act="attack">지팡이 공격</button>
-            <button data-act="spell">마법</button>
-            <button data-act="potion">회복 물약</button>
-            <button data-act="manaPotion">마나 물약</button>
-            <button data-act="guard">방어</button>
-            <button data-act="flee">도망</button>
-            <button data-act="capture">포획</button>
+          <div class="combat-console">
+            <div class="combat-statusline"><div class="ready-block"><span id="readyText">마력 모으는 중</span><div class="bar gauge"><i id="bgauge"></i></div></div><p id="combatStatus" role="status"></p></div>
+            <div class="section-label"><span>펼쳐진 마법책</span><span id="spellPreview">마법을 선택하세요</span></div>
+            <div id="spellChoices" class="spell-choices" role="group" aria-label="사용할 마법 선택"></div>
+            <div class="core-actions">
+              <button data-act="attack">지팡이 공격</button><button data-act="spell">마법 시전</button><button data-act="guard">방어</button><button id="queueAction" aria-pressed="false">다음 행동 예약</button>
+            </div>
+            <div class="support-row"><div id="petBattle" class="pet-battle"></div><div class="item-actions"><button data-act="potion">회복 물약</button><button data-act="manaPotion">마나 물약</button><button data-act="capture">포획</button><button data-act="flee">도망</button></div></div>
+            <div class="battle-footer"><div id="bl" class="battlelog" role="status"></div><p id="captureHint" class="combat-detail"></p></div>
           </div>
         </div>
+        <section id="battleResult" class="battle-result hidden" role="status"><div class="result-kicker" id="resultKicker"></div><h3 id="resultTitle"></h3><p id="resultDetails"></p><button id="dismissResult">계속 모험하기</button></section>
       </div>
 
       <div class="bottom">
@@ -187,6 +187,7 @@
 <script src="./src/systems/portraits.js"></script>
 <script src="./src/systems/combat-rules.js"></script>
 <script src="./src/systems/combat.js"></script>
+<script src="./src/systems/combat-presentation.js"></script>
 <script src="./src/systems/input.js"></script>
 <script src="./src/systems/render.js"></script>
 <script src="./src/systems/loop.js"></script>

@@ -1,0 +1,104 @@
+/* Presentation and optional input buffering. No persistent combat state is added. */
+let battleResultTimer;
+function dismissBattleResult(){clearTimeout(battleResultTimer);$('battleResult').classList.add('hidden');}
+function setCommandLabel(button,label,key){
+  if(button.dataset.label===label)return;button.dataset.label=label;button.replaceChildren();
+  if(key){const hint=document.createElement('span');hint.className='key';hint.textContent=key;hint.setAttribute('aria-hidden','true');button.append(hint);}
+  button.append(document.createTextNode(label));
+}
+function setupBattlePresentation(){
+  dismissBattleResult();
+  const root=$('battle'),profile=CombatRules.profile(B.enemy);
+  const terrain=B.enemy.training?'forest':s.zone==='cave'?'cave':s.zone==='archive'?'archive':'forest';
+  const current=B,scene=new Image();scene.src=new URL(combatArtwork[terrain],document.baseURI).href;
+  root.dataset.artReady='false';root.style.setProperty('--battle-art',`url("${scene.src}")`);
+  scene.decode().then(()=>{if(B===current)root.dataset.artReady='true';}).catch(()=>{if(B===current)root.dataset.artReady='error';});
+  root.dataset.enemyKind=B.enemy.boss?'boss':'slime';root.dataset.ready='false';root.classList.remove('is-impacting');
+  root.querySelectorAll('.spell-fx,.strike-fx,.hitnum,.battle-enter').forEach(n=>n.remove());
+  $('battleLocation').textContent=B.enemy.training?(B.enemy.practiceGuard?'타이밍 방어 연습 · 보상 없음':'마법 연습 · 보상 없음'):zones[s.zone].name+(B.enemy.boss?' · 봉인된 기운':' · 야생의 기척');
+  $('btitle').textContent=B.enemy.name;
+  $('playerTrait').textContent=`Lv.${s.level} · ${elements[s.element].label}`;
+  $('enemyTrait').textContent=CombatRules.names[profile.element]+' 속성';
+  $('actionCaption').textContent='';
+  const intro=document.createElement('div');intro.className='battle-enter';intro.textContent=B.enemy.boss?'봉인의 기운':'별빛의 인도';root.querySelector('.arena').append(intro);
+  if(B.enemy.practiceGuard)intro.remove();else setTimeout(()=>intro.remove(),950);
+  setCommandLabel(document.querySelector('[data-act="attack"]'),'지팡이 공격','1');
+  setCommandLabel(document.querySelector('[data-act="guard"]'),'방어','3');
+}
+function announceBattleAction(label){
+  const current=B;$('actionCaption').textContent=label;
+  setTimeout(()=>{if(B===current)$('actionCaption').textContent='';},1000);
+}
+function battleImpact(target,kind='attack'){
+  const root=$('battle'),r=target.getBoundingClientRect(),b=root.getBoundingClientRect();
+  const fx=document.createElement('div');fx.className='strike-fx';fx.style.setProperty('--strike-x',(r.left+r.width/2-b.left)+'px');fx.style.setProperty('--strike-y',(r.top+r.height*.45-b.top)+'px');root.append(fx);
+  root.classList.remove('is-impacting');void root.offsetWidth;root.classList.add('is-impacting');
+  const current=B;setTimeout(()=>{fx.remove();if(B===current)root.classList.remove('is-impacting');},220);
+}
+function showBattleTag(target,text){
+  const r=target.getBoundingClientRect(),b=$('battle').getBoundingClientRect();
+  const n=damagePopup(text,r.left+r.width/2-b.left,r.top-b.top+20);n.classList.add('tag');
+}
+function updateBattlePresentation(){
+  const root=$('battle'),ready=!B.resolving&&B.pg>=100&&!B.playerStatus.freeze;
+  if(ready&&!B.readyNotified){sound14.effect('ready');B.readyNotified=true;}
+  if(B.pg<100)B.readyNotified=false;
+  root.dataset.ready=String(ready);root.dataset.danger=String(s.hp<=25);
+  $('readyText').textContent=B.playerStatus.freeze?'빙결 · 잠시 대기':B.resolving?'마법이 흐르는 중':ready?'행동할 수 있어요':`마력 모으는 중 ${Math.floor(B.pg)}%`;
+  const spell=selectedSpell();
+  $('spellPreview').textContent=spell?`${spell.name} · 예상 ${CombatRules.damage(spell,s,B.enemy,gearStats().magic)} 피해`:'지팡이로도 싸울 수 있어요';
+  const queue=$('queueAction');queue.disabled=!!B.resolving;
+  queue.setAttribute('aria-pressed',String(!!B.queued));
+  queue.textContent=B.queued?`${B.queued.kind==='spell'?(CombatRules.spells(s).find(x=>x.id===B.queued.spellId)?.name||'마법'):B.queued.kind==='guard'?'방어':'지팡이 공격'} 예약 취소`:'다음 행동 예약';
+  const windup=$('windup');windup.classList.toggle('hidden',!B.windup);
+  if(B.windup){
+    const perfect=CombatRules.perfectGuard(B.windup.remaining);
+    $('windupName').textContent=B.windup.intent.label+' 준비 중';
+    $('windupHint').textContent=B.guard?'방어 중 · 공격을 막아냅니다':perfect?'지금 방어! 반격 기회':'마지막 빛에 맞춰 방어하세요';
+    $('windupFill').style.width=(B.windup.remaining/1.2*100)+'%';
+    windup.classList.toggle('perfect-window',perfect);
+  }
+}
+function queueBattleAction(kind='spell'){
+  if(!B||B.resolving||!['attack','spell','guard'].includes(kind))return;
+  const spell=selectedSpell();
+  if(kind==='spell'&&(!spell||s.mp<spell.cost)){$('bl').textContent='마나가 부족해요. 지팡이 공격을 사용하세요.';return;}
+  B.queued={kind,spellId:spell?.id};updateBattleUI();
+}
+function executeBattleQueue(){
+  if(!B||B.resolving||B.pg<100||B.playerStatus.freeze||!B.queued)return;
+  const queued=B.queued;B.queued=null;
+  if(queued.kind==='spell'){
+    const spell=CombatRules.spells(s).find(x=>x.id===queued.spellId);
+    if(!spell||s.mp<spell.cost){$('bl').textContent='마나가 부족해 예약을 해제했어요.';updateBattleUI();return;}
+    s.selectedSpell=spell.id;
+  }
+  playerAction(queued.kind);
+}
+function presentResult(kicker,title,details){
+  dismissBattleResult();$('resultKicker').textContent=kicker;$('resultTitle').textContent=title;$('resultDetails').textContent=details;
+  $('battleResult').classList.remove('hidden');battleResultTimer=setTimeout(dismissBattleResult,6000);
+}
+function presentBattleResult(win,enemy,before){
+  if(enemy.training){presentResult('마법 연습',win?'한 걸음 더 능숙해졌어요':'다시 도전할 수 있어요','연습은 보상과 퀘스트 변화가 없어요. 소모한 자원은 회복해 주세요.');return;}
+  if(!win){presentResult('학교로 귀환','잠시 쉬어가도 괜찮아요','체력과 마나를 회복했어요. 기절한 동료는 펫 센터에서 치료할 수 있어요.');return;}
+  const loot=(s.loot||0)-before.loot;
+  presentResult(s.level>before.level?'성장 · Lv.'+s.level:'전투 승리',enemy.name+'을 물리쳤어요',`+${s.pin-before.pin}핀  ·  +${s.xp-before.xp} 경험치${loot?'  ·  마력 결정 +'+loot:''}${s.level>before.level?'  ·  레벨업! HP·MP 회복':s.mp>before.mp?'  ·  MP +'+(s.mp-before.mp):'  ·  MP 최대'}`);
+}
+$('dismissResult').onclick=dismissBattleResult;
+$('queueAction').onclick=()=>{if(!B)return;if(B.queued){B.queued=null;updateBattleUI();}else queueBattleAction(selectedSpell()?'spell':'attack');};
+window.addEventListener('keydown',event=>{
+  if(!B||event.repeat||event.target.closest?.('input,textarea,select'))return;
+  if(event.key==='Tab'){
+    const controls=[...$('battle').querySelectorAll('button:not(:disabled)')].filter(n=>n.getClientRects().length);
+    if(!controls.length){event.preventDefault();return;}
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&(document.activeElement===first||document.activeElement===$('battle'))){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&(document.activeElement===last||document.activeElement===$('battle'))){event.preventDefault();first.focus();}
+    return;
+  }
+  const command={'1':'attack','2':'spell','3':'guard'}[event.key];
+  if(command){event.preventDefault();if(B.pg>=100||(command==='guard'&&B.windup))playerAction(command);else queueBattleAction(command);}
+  if(event.key.toLowerCase()==='q'){event.preventDefault();$('queueAction').click();}
+  if(event.key==='Escape'&&B.queued){B.queued=null;updateBattleUI();}
+});
