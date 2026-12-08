@@ -75,8 +75,8 @@ test('포획 실패·중복 시도 방지 · 보스/연습/미해금 차단',asy
  await setup(page,{pets:[],captureSeals:2},.99);
  await page.clock.install({time:new Date('2026-11-28T00:00:00Z')});await page.clock.pauseAt(new Date('2026-11-28T00:00:01Z'));
  await begin(page);await page.evaluate(()=>{last=performance.now();B.hp=10;B.pg=100;updateBattleUI();});
- await page.evaluate(()=>{B.queued={kind:'spell',spellId:'basic'};});
- await page.locator('[data-act="capture"]').click();await page.evaluate(()=>attemptCapture());await page.clock.runFor(800);await settled(page);
+ // Queue and manual capture in one task: no battle frame can consume the queue first.
+ await page.evaluate(()=>{B.queued={kind:'spell',spellId:'basic'};document.querySelector('[data-act="capture"]').click();attemptCapture();});await page.clock.runFor(800);await settled(page);
  expect(await page.evaluate(()=>[s.captureSeals,s.pets.length])).toEqual([1,0]);expect(await page.evaluate(()=>B.queued)).toBe(null);
  await expect(page.locator('#bl')).toContainText('포획 실패');
  for(const enemy of [{id:'boss',name:'골렘',boss:true},{id:'frostSlime',name:'연습',training:true}]){
