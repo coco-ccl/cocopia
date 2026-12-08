@@ -20,9 +20,20 @@
   <div class="layout">
     <div>
       <div class="stage">
-        <canvas id="field" width="960" height="580" aria-label="별빛 마법학교 게임 화면"></canvas>
+        <canvas id="field" tabindex="0" width="960" height="580" aria-label="별빛 마법학교 게임 화면"></canvas>
 
         <div class="hud-layer">
+          <div class="quest-card parchment" id="questCard">
+            <h3>메인 퀘스트</h3>
+            <div class="quest-title" id="hudQuestTitle">입학의 첫걸음</div>
+            <div class="quest-desc" id="hudQuestDesc"></div>
+            <div class="quest-progress" id="hudQuestProgress"></div>
+            <div class="mini-actions">
+              <button id="guideHud">목표로 이동</button>
+              <button id="hudInteractBtn">대화 / 조사</button>
+            </div>
+          </div>
+
           <div class="hud-top">
             <div class="hud-status panel">
               <div class="portrait-frame" id="hudPortrait"></div>
@@ -31,16 +42,18 @@
                 <div class="hud-sub" id="hudLevel">Lv. 1</div>
                 <div class="stat-row"><span>HP</span><div class="bar" style="flex:1"><i id="hudHealth"></i></div><b id="hudHpText">100/100</b></div>
                 <div class="stat-row"><span>MP</span><div class="bar mp" style="flex:1"><i id="hudMana"></i></div><b id="hudMpText">50/50</b></div>
+                <details class="hud-details"><summary>상세 정보</summary>
                 <div class="stat-row"><span>EXP</span><div class="bar exp" style="flex:1"><i id="hudExp"></i></div><b id="hudExpText">0%</b></div>
                 <div class="hud-currency">
                   <div class="chip" id="hudMoney">핀 0</div>
                   <div class="chip" id="hudGood">선행 0</div>
                   <div class="chip" id="hudPotion">물약 0</div>
                 </div>
+                </details>
               </div>
             </div>
             <div class="hud-menu">
-              <button class="menu-btn" id="hudQuestBtn"><div class="icon">✦</div><div class="label">퀘스트</div></button>
+              <button class="menu-btn" id="hudQuestBtn" aria-controls="questCard" aria-expanded="true"><div class="icon">✦</div><div class="label">퀘스트</div></button>
               <button class="menu-btn" id="hudBagBtn"><div class="icon">◈</div><div class="label">가방</div></button>
               <button class="menu-btn" id="hudMagicBtn"><div class="icon">✧</div><div class="label">마법</div></button>
               <button class="menu-btn" id="hudMapBtn"><div class="icon">⌖</div><div class="label">지도</div></button>
@@ -56,16 +69,7 @@
             </div>
           </div>
 
-          <div class="quest-card parchment">
-            <h3>메인 퀘스트</h3>
-            <div class="quest-title" id="hudQuestTitle">입학의 첫걸음</div>
-            <div class="quest-desc" id="hudQuestDesc"></div>
-            <div class="quest-progress" id="hudQuestProgress"></div>
-            <div class="mini-actions">
-              <button id="guideHud">목표로 이동</button>
-              <button id="hudInteractBtn">대화 / 조사</button>
-            </div>
-          </div>
+
 
           <div class="help-card panel">
             <h3>조작 방법</h3>

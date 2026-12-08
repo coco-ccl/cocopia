@@ -67,6 +67,7 @@ function clickMove(x,y,obj){
 }
 window.addEventListener('blur',()=>keys.clear());
 window.addEventListener('keydown', e=>{
+  if(modal) return;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D','e','E'].includes(e.key)) e.preventDefault();
   if(e.key==='e' || e.key==='E'){ if(!B && !modal){ const o=nearestInteractive(); if(o) interactObject(o); } return; }
   keys.add(e.key.toLowerCase());

@@ -5,6 +5,6 @@ function hookHudButtons(){
  const mirror=(from,to)=>{const a=$(from),b=$(to);if(a&&b)b.onclick=()=>a.click();};
  for(const [a,b] of [['guide','guideHud'],['interact','hudInteractBtn'],['interact','quickInteract'],['bag','hudBagBtn'],['bag','quickBag'],['magic','hudMagicBtn'],['magic','quickMagic'],['map','hudMapBtn'],['map','quickMap']]) mirror(a,b);
  $('hudResetBtn').onclick=()=>{if(B||modal)return;showDialog('설정','게임 진행 상황을 저장하거나 초기화할 수 있습니다.',[['저장',()=>{closeDialog();log('저장했습니다.')}],['새 게임',()=>{closeDialog();$('reset').click();}],['닫기',closeDialog]]);};
- $('hudQuestBtn').onclick=()=>document.querySelector('.quest-card').classList.toggle('hidden');
+ $('hudQuestBtn').onclick=()=>{const card=$('questCard');card.classList.toggle('hidden');$('hudQuestBtn').setAttribute('aria-expanded',String(!card.classList.contains('hidden')));};
 }
 

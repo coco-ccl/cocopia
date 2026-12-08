@@ -49,7 +49,9 @@ function log(t){
   }
 }
 
+let dialogReturnFocus = null;
 function showDialog(title, body, actions, portraitKey='player'){
+  if(!modal) dialogReturnFocus = document.activeElement;
   dismissBattleResult();
   modal = true;
   $('modal').classList.remove('pet-dialog','lesson-dialog');
@@ -68,12 +70,27 @@ function showDialog(title, body, actions, portraitKey='player'){
     area.appendChild(b);
   });
   $('modal').classList.remove('hidden');
+  area.querySelector('button')?.focus({preventScroll:true});
 }
 
 function closeDialog(){
   modal = false;
   $('modal').classList.add('hidden');
+  const target = dialogReturnFocus;
+  dialogReturnFocus = null;
+  (target && target !== document.body && target.isConnected && target.getClientRects().length ? target : canvas).focus({preventScroll:true});
+  keys.clear();
   updateUI();
   save();
 }
 
+
+// Keep keyboard navigation inside ordinary dialogs; lessons provide their own trap.
+window.addEventListener('keydown', event=>{
+  if(!modal || event.key!=='Tab' || $('modal').classList.contains('lesson-dialog')) return;
+  const buttons=[...$('modal').querySelectorAll('button:not(:disabled), input:not(:disabled)')].filter(el=>el.getClientRects().length);
+  if(!buttons.length) return;
+  const first=buttons[0], last=buttons[buttons.length-1];
+  if(event.shiftKey && (document.activeElement===first || !$('modal').contains(document.activeElement))){event.preventDefault();last.focus();}
+  else if(!event.shiftKey && (document.activeElement===last || !$('modal').contains(document.activeElement))){event.preventDefault();first.focus();}
+});
