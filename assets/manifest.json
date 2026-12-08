@@ -431,7 +431,7 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "c97d6e8802d0fe07359bc40e1174fbd4531f1715ba2e79ff58a72d027089077d"
+    "sha256": "42fd05a8e80f57778f7871f542d317992d08b59c2b316aa491d74ec667b76c7f"
   },
   {
     "path": "assets/redesign02/earth-male-battle.png",
@@ -452,7 +452,7 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "65422bcdbb109199ca92b270e7b0ccd7a2fab055528c4fb8ea689e4bd9015890"
+    "sha256": "76e18aac2ac4a8710f5ce9d0b6472fe09c99609fbf24d2a44b957c98196dcbac"
   },
   {
     "path": "assets/redesign02/fire-female-battle.png",
@@ -473,7 +473,7 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "eedb42a095c7db8aaae7f2fdb792e639d334a32c83448b0285700cddb900cc7a"
+    "sha256": "211f3301b0faf4fa23cedcd1d1edf9fc18d90b8aff2a6ce896340f4ad05a7c18"
   },
   {
     "path": "assets/redesign02/fire-male-battle.png",
@@ -494,7 +494,7 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "205be9586cc02454a112f313bbfa9d54c524abea65919ead50583739335d4516"
+    "sha256": "c47720504e48158680d41c4c5ad8ec3ff33540aa25d49214805aaf2df41566e9"
   },
   {
     "path": "assets/redesign02/ice-female-battle.png",
@@ -515,7 +515,7 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "93ad915a41afc1579e437b6761b75814edf75e3030e1ebad0e4a224e2a13e375"
+    "sha256": "fe6109a63e061bd13206e8a6246f2cf6f2df06532d5c1076db8eba585f91ae42"
   },
   {
     "path": "assets/redesign02/ice-male-battle.png",
@@ -536,6 +536,6 @@
     "mime": "image/png",
     "width": 768,
     "height": 1280,
-    "sha256": "a27b8008c06fe303477fcd034f5ee572363349784a9103a13162502febedc747"
+    "sha256": "71cd509b917d4c625df61449f5107b036fd51c86c1c39105d72dacf43720a346"
   }
 ]

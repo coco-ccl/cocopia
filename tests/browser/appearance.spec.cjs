@@ -89,5 +89,7 @@ test('방향키 실제 이동에서 여덟 방향을 바라본다',async({page})
   for(const key of keys)await page.keyboard.down(key);
   await expect.poll(()=>page.evaluate(()=>sdFacing)).toBe(facing);
   for(const key of keys)await page.keyboard.up(key);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(()=>sdFacing)).toBe(facing);
  }
 });
