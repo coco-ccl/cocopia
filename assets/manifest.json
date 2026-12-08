@@ -411,5 +411,131 @@
     "width": 1086,
     "height": 1448,
     "sha256": "51ba6da41916ecb0a5c8e7d6af2d9c2d3d57495a2443a40c1b081bf1a0073b3e"
+  },
+  {
+    "path": "assets/redesign02/earth-female-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "ed65e8aaa369884bf0953f4f7eae0e26828667fccc2853bb44cf73f4438a7da4"
+  },
+  {
+    "path": "assets/redesign02/earth-female-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "55daab30acbf5966336a9a6b183ddb51f90c412123ba5537164a1573d927bf43"
+  },
+  {
+    "path": "assets/redesign02/earth-female-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "c97d6e8802d0fe07359bc40e1174fbd4531f1715ba2e79ff58a72d027089077d"
+  },
+  {
+    "path": "assets/redesign02/earth-male-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "77a2587608b543ae4de9afab7a704c5c1d17ab9475e977a04a96f3c28127db53"
+  },
+  {
+    "path": "assets/redesign02/earth-male-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "0f2ecf7d7515319463dbae0cf9933a9c1cfd40c1e7a844d959fe3f469ed49019"
+  },
+  {
+    "path": "assets/redesign02/earth-male-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "65422bcdbb109199ca92b270e7b0ccd7a2fab055528c4fb8ea689e4bd9015890"
+  },
+  {
+    "path": "assets/redesign02/fire-female-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "d8829de162a1f97ea82fd4005e9c7cbb22784359e64e359a9801b5c9c6972910"
+  },
+  {
+    "path": "assets/redesign02/fire-female-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "fedcb57234f4437397332f80fc32db74e7f3cc8e0e6e9e55b12103b833b33d34"
+  },
+  {
+    "path": "assets/redesign02/fire-female-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "eedb42a095c7db8aaae7f2fdb792e639d334a32c83448b0285700cddb900cc7a"
+  },
+  {
+    "path": "assets/redesign02/fire-male-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "b0306929af5d815c44a5a130cc9d163177ba77b8a95fd0de40aa4dcf0f13a195"
+  },
+  {
+    "path": "assets/redesign02/fire-male-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "09b62fd83de4dd96f20e3672b095d64e19cd419d7cb6346cc3bd03c7c28c22f8"
+  },
+  {
+    "path": "assets/redesign02/fire-male-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "205be9586cc02454a112f313bbfa9d54c524abea65919ead50583739335d4516"
+  },
+  {
+    "path": "assets/redesign02/ice-female-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "6eb04dff63f7ac633399853f44482d62a91020311cb1974d0e456248ccf49f72"
+  },
+  {
+    "path": "assets/redesign02/ice-female-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "6ef17f743e91d03ff9ff5d7ea7957c6d1895b46cccd80e0c432ea76b6e7f111d"
+  },
+  {
+    "path": "assets/redesign02/ice-female-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "93ad915a41afc1579e437b6761b75814edf75e3030e1ebad0e4a224e2a13e375"
+  },
+  {
+    "path": "assets/redesign02/ice-male-battle.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 640,
+    "sha256": "43039226bc5a79279068b4bb886fe64005ce053ef61df83ac5822e37a48bbbd2"
+  },
+  {
+    "path": "assets/redesign02/ice-male-portrait.png",
+    "mime": "image/png",
+    "width": 520,
+    "height": 520,
+    "sha256": "3042552d1d8d63e87bf625446c260f277539701ef8127aa45bf57753cc6bbfde"
+  },
+  {
+    "path": "assets/redesign02/ice-male-walk.png",
+    "mime": "image/png",
+    "width": 768,
+    "height": 1280,
+    "sha256": "a27b8008c06fe303477fcd034f5ee572363349784a9103a13162502febedc747"
   }
 ]

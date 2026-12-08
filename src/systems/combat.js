@@ -7,7 +7,7 @@ function startBattle(enemy){
   $('battle').classList.remove('hidden');$('battle').focus({preventScroll:true});
   $('pn').textContent = s.name;
   $('en').textContent = enemy.name;
-  $('pa').innerHTML = `<img src="${(s.appearance==='male'?{fire:'./assets/sprites/student-male-pixel.png',ice:'./assets/sprites/student-male-ice.png',earth:'./assets/sprites/student-male-earth.png'}:{fire:'./assets/sprites/fire-pixel.png',ice:'./assets/sprites/ice-pixel.png',earth:'./assets/sprites/earth-pixel.png'})[s.element]}" alt="신입 마법사">`;
+  $('pa').innerHTML = `<img src="${(s.appearance==='male'?{fire:'./assets/redesign02/fire-male-battle.png',ice:'./assets/redesign02/ice-male-battle.png',earth:'./assets/redesign02/earth-male-battle.png'}:{fire:'./assets/redesign02/fire-female-battle.png',ice:'./assets/redesign02/ice-female-battle.png',earth:'./assets/redesign02/earth-female-battle.png'})[s.element]}" alt="신입 마법사">`;
   $('ea').innerHTML = portraitSvg(enemy.id==='frostSlime'?'frostSlime':enemy.id==='archiveBoss'?'archiveBoss':enemy.boss ? 'golem' : 'slime');
   renderSpellChoices();
   initPetBattle();

@@ -9,10 +9,7 @@ const PORTRAITS = {
 
 function portraitAsset(kind='player'){
   if(kind==='player'){
-    if(s.appearance==='male') return {fire:'./assets/portraits/student-male.png',ice:'./assets/portraits/student-male-ice.png',earth:'./assets/portraits/student-male-earth.png'}[s.element];
-    if(s.element==='ice') return PORTRAITS.player_ice;
-    if(s.element==='earth') return PORTRAITS.player_earth;
-    return PORTRAITS.player_fire;
+    return (s.appearance==='male'?{fire:'./assets/redesign02/fire-male-portrait.png',ice:'./assets/redesign02/ice-male-portrait.png',earth:'./assets/redesign02/earth-male-portrait.png'}:{fire:'./assets/redesign02/fire-female-portrait.png',ice:'./assets/redesign02/ice-female-portrait.png',earth:'./assets/redesign02/earth-female-portrait.png'})[s.element];
   }
   return PORTRAITS[kind] || PORTRAITS.player_fire;
 }
