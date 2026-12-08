@@ -137,6 +137,11 @@ function outlinedText(t,x,y,size,color='#fff2d2'){
 }
 
 const sdSprites = Object.fromEntries(Object.entries({"fire": "./assets/sprites/fire.webp", "ice": "./assets/sprites/ice.webp", "earth": "./assets/sprites/earth.webp", "principal": "./assets/sprites/principal.webp", "teacher": "./assets/sprites/teacher.webp", "guardian": "./assets/sprites/guardian.webp"}).map(([k,v])=>{const img=new Image();img.src=v;return [k,img]}));
+const pixelStudents=Object.fromEntries(Object.entries({fire:'./assets/sprites/fire-pixel.png',ice:'./assets/sprites/ice-pixel.png',earth:'./assets/sprites/earth-pixel.png'}).map(([key,src])=>{const image=new Image();image.src=src;return [key,image];}));
+// Opaque foot baselines measured per frame inside each source cell.
+const pixelWalkFeet={fire:[[443,443,443],[412,412,412],[413,413,413]],ice:[[447,447,448],[416,416,416],[418,418,418]],earth:[[444,444,444],[412,412,412],[415,415,415]]};
+const pixelWalk=Object.fromEntries(Object.entries({fire:'./assets/sprites/fire-pixel-walk.png',ice:'./assets/sprites/ice-pixel-walk.png',earth:'./assets/sprites/earth-pixel-walk.png'}).map(([key,src])=>{const image=new Image();image.src=src;return [key,image];}));
+const maleWalk=Object.fromEntries(Object.entries({fire:'./assets/sprites/student-male-fire-walk.png',ice:'./assets/sprites/student-male-ice-walk.png',earth:'./assets/sprites/student-male-earth-walk.png'}).map(([key,src])=>{const image=new Image();image.src=src;return [key,image];}));
 const walkAtlases={};
 walkAtlases.fire=new Image();walkAtlases.fire.src="./assets/sprites/fire_walk.webp";
 walkAtlases.ice=new Image();walkAtlases.ice.src="./assets/sprites/ice_walk.webp";
@@ -152,6 +157,18 @@ function drawSD(o){
   sdPrevX=o.x;sdPrevY=o.y;sdPrevZone=s.zone;
   const distance=Math.hypot(dx,dy), moving=distance>.05&&distance<35;
   if(moving){sdFacing=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');sdStep+=distance;}else sdStep=0;
+  const sheet=s.appearance==='male'?maleWalk[s.element]:pixelWalk[s.element];
+  if(sheet?.complete&&sheet.naturalWidth){
+   const row=sdFacing==='up'?2:sdFacing==='down'?0:1;
+   const col=moving?[1,0,2,0][Math.floor(sdStep/13)%4]:0;
+   const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/3,h=112,w=h*sw/sh;
+   ellipse(o.x,o.y+2,20,5,'#23302855');
+   ctx.save();ctx.translate(o.x,o.y);if(sdFacing==='right')ctx.scale(-1,1);
+   ctx.imageSmoothingEnabled=false;
+   const foot=s.appearance==='male'?[[372,374,374],[358,358,358],[360,360,362]][row][col]*sh/(1261/3):pixelWalkFeet[s.element][row][col];
+   ctx.drawImage(sheet,col*sw,row*sh,sw,sh,-w/2,-h*foot/sh,w,h);
+   ctx.restore();return true;
+  }
   const atlas=walkAtlases[s.element];
   if(atlas?.complete&&atlas.naturalWidth){
    const row=sdFacing==='up'?2:sdFacing==='down'?0:1;

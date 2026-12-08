@@ -9,6 +9,7 @@ const PORTRAITS = {
 
 function portraitAsset(kind='player'){
   if(kind==='player'){
+    if(s.appearance==='male') return {fire:'./assets/portraits/student-male.png',ice:'./assets/portraits/student-male-ice.png',earth:'./assets/portraits/student-male-earth.png'}[s.element];
     if(s.element==='ice') return PORTRAITS.player_ice;
     if(s.element==='earth') return PORTRAITS.player_earth;
     return PORTRAITS.player_fire;

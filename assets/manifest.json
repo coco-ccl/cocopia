@@ -306,5 +306,110 @@
     "width": 1024,
     "height": 379,
     "sha256": "338a086ea551422844b1c4afc14545c8cef424dd96f350abc233292812bf5671"
+  },
+  {
+    "path": "assets/sprites/fire-pixel.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "10b8c4c44c73c9aae96004166a638f919ada6e401f57f47ccd29af5ad2455598"
+  },
+  {
+    "path": "assets/sprites/ice-pixel.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "ededc49965cd5c864e368efc986040ef8051a59a334459fe26333ef6335575ee"
+  },
+  {
+    "path": "assets/sprites/earth-pixel.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "7fcfd5e626d271a76b1fbd294f39f023af3c56a4b544a2b9a6333071e86acac7"
+  },
+  {
+    "path": "assets/portraits/student-male.png",
+    "mime": "image/png",
+    "width": 1312,
+    "height": 1199,
+    "sha256": "24d037b670a5e04f5027707b0fe11875b7e69483302a97896e1f5adb610aed13"
+  },
+  {
+    "path": "assets/sprites/student-male-pixel.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "d75d3a31003aa021fbe2d56305b77040c9058912cd34409a4042bf4913c51cdb"
+  },
+  {
+    "path": "assets/sprites/fire-pixel-walk.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "77ac8aa2709649f9399b99e7943ee8614e052bbaad5c40be7ad5e822ba26f516"
+  },
+  {
+    "path": "assets/sprites/ice-pixel-walk.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "4ca411083eb72f8328b6648fd4c667c8bacf15610f151447fa434e406a5212c7"
+  },
+  {
+    "path": "assets/sprites/earth-pixel-walk.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "a9d43d4759d39e67615336e0506008ae0b2e4fc5556d38fea9346c498be9bc66"
+  },
+  {
+    "path": "assets/sprites/student-male-fire-walk.png",
+    "mime": "image/png",
+    "width": 1247,
+    "height": 1261,
+    "sha256": "3549a59eb59d6cafd50fc7c8394db12498f686a1e9936868bf878f91aca0c6ac"
+  },
+  {
+    "path": "assets/sprites/student-male-ice-walk.png",
+    "mime": "image/png",
+    "width": 1247,
+    "height": 1261,
+    "sha256": "e0e357cfdbf303e71a3195711b02e6a5faf9f2dd59207587975e2cb34d0b9a88"
+  },
+  {
+    "path": "assets/sprites/student-male-earth-walk.png",
+    "mime": "image/png",
+    "width": 1247,
+    "height": 1261,
+    "sha256": "cf28c3d0e73affe0da83cedc2574fab21d24cac322eb60331ac31fc508df6f37"
+  },
+  {
+    "path": "assets/portraits/student-male-ice.png",
+    "mime": "image/png",
+    "width": 1312,
+    "height": 1199,
+    "sha256": "da5bb681c1ecd90d250eb8cd0a7ddfdc4ea385708ea4cc14656eef80108e364a"
+  },
+  {
+    "path": "assets/portraits/student-male-earth.png",
+    "mime": "image/png",
+    "width": 1312,
+    "height": 1199,
+    "sha256": "9a445cc468500d79aa6518dadf261253b164a6e34a517dd7af2579d83f5a0e57"
+  },
+  {
+    "path": "assets/sprites/student-male-ice.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "66f402610d74a7a5f195f3da0c8721d6528a6c1a7626a7631f3c9eae5ed3d2db"
+  },
+  {
+    "path": "assets/sprites/student-male-earth.png",
+    "mime": "image/png",
+    "width": 1086,
+    "height": 1448,
+    "sha256": "51ba6da41916ecb0a5c8e7d6af2d9c2d3d57495a2443a40c1b081bf1a0073b3e"
   }
 ]

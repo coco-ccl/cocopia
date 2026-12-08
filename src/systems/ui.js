@@ -12,10 +12,10 @@ function updateUI(){
   $('health').style.width = s.hp+'%';
   $('mana').style.width = (s.mp*2)+'%';
   $('money').textContent = `핀 ${s.pin} · 선행 점수 ${s.good} · 물약 ${s.potions}`;
-  {const n=$('statusPortrait');if(n.dataset.element!==s.element){n.innerHTML=portraitSvg('player');n.dataset.element=s.element;}}
+  {const n=$('statusPortrait');if(n.dataset.element!==s.element+':'+s.appearance){n.innerHTML=portraitSvg('player');n.dataset.element=s.element+':'+s.appearance;}}
   $('quest').textContent = missions[s.quest] + (s.quest===2 ? ` (${s.kills}/3)` : '');
 
-  if($('hudPortrait')) {const n=$('hudPortrait');if(n.dataset.element!==s.element){n.innerHTML=portraitSvg('player');n.dataset.element=s.element;}}
+  if($('hudPortrait')) {const n=$('hudPortrait');if(n.dataset.element!==s.element+':'+s.appearance){n.innerHTML=portraitSvg('player');n.dataset.element=s.element+':'+s.appearance;}}
   if($('hudName')) $('hudName').textContent = s.name;
   if($('hudLevel')) $('hudLevel').textContent = `Lv. ${s.level} · ${el.label} 마법사`;
   if($('hudHealth')) $('hudHealth').style.width = s.hp + '%';

@@ -15,6 +15,7 @@ const SaveFormat = (() => {
     state.pets = PetMigrationRules.normalizeRoster(state.pets);
     state.equipped = state.equipped && typeof state.equipped === 'object' && !Array.isArray(state.equipped) ? state.equipped : {};
     if (!['fire','ice','earth'].includes(state.element)) state.element = 'fire';
+    if (!['female','male'].includes(state.appearance)) state.appearance = 'female';
     for (const field of ['hp','mp','level','xp','pin','good','potions','manaPotions','quest','kills','loot']) {
       if (!Number.isFinite(state[field])) state[field] = defaults[field] ?? 0;
       state[field] = Math.max(field === 'level' ? 1 : 0, Math.floor(state[field]));
