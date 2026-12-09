@@ -2,12 +2,14 @@ const fs = require('node:fs');
 const sources = require('./sources.json');
 const read = p => fs.readFileSync(p, 'utf8');
 let js = sources.map(p => `// ${p}\n${read(p)}`).join('\n');
+let css = read('src/game.css');
 for (const a of JSON.parse(read('assets/manifest.json'))) {
   const uri = 'data:' + a.mime + ';base64,' + fs.readFileSync(a.path).toString('base64');
   js = js.split('./' + a.path).join(uri);
+  css = css.split('../' + a.path).join(uri);
 }
 const html = read('index.html')
-  .replace('<link rel="stylesheet" href="./src/game.css">', () => '<style>' + read('src/game.css') + '</style>')
+  .replace('<link rel="stylesheet" href="./src/game.css">', () => '<style>' + css + '</style>')
   .replace('<link rel="stylesheet" href="./src/battle.css">', () => '<style>' + read('src/battle.css') + '</style>')
   .replace(/<script src="\.\/src\/[^"]+"><\/script>\s*/g, '')
   .replace('</body>', () => '<script>\n' + js + '\n</script>\n</body>');

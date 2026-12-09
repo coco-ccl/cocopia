@@ -105,6 +105,8 @@ test('오프라인 배포 HTML은 외부 에셋 요청 없이 실행',async({pag
  await page.goto('/dist/index.html');
  await page.getByRole('button',{name:'🔥 불꽃',exact:true}).click();
  await expect(page.locator('#hudName')).toHaveText('신입생');
+ const hudImages=await page.evaluate(()=>[getComputedStyle(document.querySelector('.quest-card'),'::before').backgroundImage,getComputedStyle(document.querySelector('#hudQuestBtn .icon')).backgroundImage]);
+ expect(hudImages.every(image=>image.startsWith('url("data:image/png;base64,'))).toBe(true);
  await page.evaluate(()=>{setZone('infirmary',[480,490]);});
  await expect.poll(()=>page.evaluate(()=>art.infirmary.naturalWidth)).toBeGreaterThan(0);
  expect(missing).toEqual([]);expect(errors).toEqual([]);

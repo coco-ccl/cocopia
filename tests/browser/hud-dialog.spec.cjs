@@ -39,3 +39,25 @@ test('긴 대사는 스크롤하고 대화 안에서 초점을 순환한다',asy
  await page.locator('#ma button').first().click();
  await expect(page.locator('#field')).toBeFocused();
 });
+for(const size of [{width:360,height:640},{width:390,height:844}]){
+ test(`모바일 필드 크기와 HUD 글자 여백 ${size.width}`,async({browser})=>{
+  const context=await browser.newContext({viewport:size,hasTouch:true,isMobile:true});
+  const page=await context.newPage();await page.goto('/');await page.locator('#ma button').first().tap();
+  const layout=await page.evaluate(()=>{
+   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+   const field=rect('#field'),quest=rect('#questCard'),status=rect('.hud-status');
+   const buttons=[...document.querySelectorAll('header .hud-menu button, #questCard button')].map(button=>{
+    const label=button.querySelector('.label')||button;const range=document.createRange();range.selectNodeContents(label);
+    const text=range.getBoundingClientRect(),box=button.getBoundingClientRect();
+    return {left:text.left-box.left,right:box.right-text.right,top:text.top-box.top,bottom:box.bottom-text.bottom,height:box.height};
+   });
+   return {fieldWidth:field.width,fieldHeight:field.height,questHeight:quest.height,statusHeight:status.height,statusBottom:status.bottom,buttons};
+  });
+  expect(layout.fieldWidth).toBeGreaterThanOrEqual(size.width-4);
+  expect(layout.questHeight).toBeLessThan(layout.fieldHeight);
+  expect(layout.statusHeight).toBeLessThan(layout.fieldHeight*.6);
+  expect(layout.statusBottom).toBeLessThanOrEqual(size.height);
+  for(const button of layout.buttons){expect(button.height).toBeGreaterThanOrEqual(44);for(const edge of ['left','right','top','bottom'])expect(button[edge]).toBeGreaterThanOrEqual(2);}
+  await context.close();
+ });
+}

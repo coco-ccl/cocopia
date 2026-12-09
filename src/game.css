@@ -381,3 +381,102 @@ button:focus-visible, canvas:focus-visible{outline:3px solid #ffe69b;outline-off
 
 .hud-details summary{cursor:pointer;font-size:12px;color:#fff0cd}
 .hud-details summary:focus-visible{outline:3px solid #ffe69b;outline-offset:2px}
+
+
+/* 정원 HUD 구성 요소: 각 배경은 독립 그림이고 정보는 실제 HTML이다. */
+body{background:#f3e5d7 url('../assets/ui/garden-page.png') center top / cover fixed!important;color:#493a43}
+main{max-width:1480px;padding:10px 18px}
+header{position:relative;min-height:100px;align-items:center;gap:12px;margin-bottom:5px}
+header>div:first-child{width:min(430px,38%);height:102px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:url('../assets/ui/garden-title.png') center / 100% 100% no-repeat;padding:15px 56px 16px;text-align:center}
+header h1{font:700 30px/1.2 "AppleMyungjo","Batang",serif!important;color:#514363!important;text-shadow:0 1px #fff4dd!important;letter-spacing:0!important;white-space:nowrap}
+header small{font:600 10px/1.3 var(--ui-font)!important;color:#68595b!important;white-space:nowrap}
+header #reset{display:none!important}
+header .hud-menu{display:flex;justify-content:flex-end;gap:1px!important;flex-wrap:nowrap!important;max-width:none!important;pointer-events:auto;margin-left:auto}
+header .hud-menu .menu-btn{width:76px!important;height:96px!important;display:flex;flex-direction:column!important;gap:0!important;justify-content:center;padding:16px 7px 23px!important;background:url('../assets/ui/garden-menu-badge.png') center / 100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff7e7!important}
+header .hud-menu .menu-btn .icon{width:36px!important;height:38px!important;flex:0 0 38px;font-size:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-image:url('../assets/ui/garden-menu-icons.png')!important;background-color:transparent!important;background-size:600% auto!important;background-repeat:no-repeat!important;background-position-y:50%!important}
+#hudQuestBtn .icon{background-position-x:0%!important}#hudBagBtn .icon{background-position-x:20%!important}#hudMagicBtn .icon{background-position-x:40%!important}#hudMapBtn .icon{background-position-x:60%!important}#petBtn .icon{background-position-x:80%!important}#hudResetBtn .icon{background-position-x:100%!important}
+header .hud-menu .menu-btn .label{font:700 12px var(--ui-font)!important;color:#fff9ed!important;text-shadow:0 1px 3px #3e3152}
+body:has(#modal:not(.hidden)) header .hud-menu,body:has(#battle:not(.hidden)) header .hud-menu{visibility:hidden}
+.stage{border:3px solid #c49b5b;border-radius:20px;box-shadow:0 5px 12px #9c795044,inset 0 0 0 2px #fff1d8}
+.hud-layer .hud-top{pointer-events:none}
+.hud-layer .hud-status,.hud-layer .quest-card,.hud-layer .minimap-card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;isolation:isolate;color:#4d3e45!important;overflow:visible!important}
+.hud-layer .hud-status::before,.hud-layer .quest-card::before,.hud-layer .minimap-card::before{content:'';display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:100% 100%;border:0!important;box-shadow:none!important}
+.hud-layer .hud-status{width:330px!important;max-width:330px!important;min-height:190px;padding:38px 34px 42px 42px!important;gap:15px!important;align-items:flex-start}
+.hud-layer .hud-status::before{background-image:url('../assets/ui/garden-status.png')}
+.hud-layer .hud-status .portrait-frame{width:76px!important;height:76px!important;border:0!important;border-radius:50%!important;box-shadow:none!important;background:transparent!important;margin:1px 0 0!important}
+.hud-layer .hud-status .portrait-frame::after{display:none}
+.hud-layer .hud-name,.hud-layer .quest-title,.hud-layer .quest-card h3,.hud-layer .minimap-card h3{font-family:"AppleMyungjo","Batang",serif!important;color:#4d3c59!important;text-shadow:none!important}
+.hud-layer .hud-name{font-size:20px!important;line-height:1.15!important}
+.hud-layer .hud-sub{font-size:12px!important;color:#655565!important;margin-bottom:5px!important}
+.hud-layer .hud-status .stat-row span,.hud-layer .hud-status .stat-row b{color:#55434a!important;text-shadow:none!important}
+.hud-layer .hud-details summary{color:#655166}
+.hud-layer .hud-currency .chip{background:#ead8bd!important;color:#59465b!important;border-color:#c7aa82!important}
+.hud-layer .minimap-card{top:8px!important;right:10px!important;width:216px!important;height:180px;padding:28px 27px 30px!important}
+.hud-layer .minimap-card::before{background-image:url('../assets/ui/garden-map-frame.png')}
+.hud-layer .minimap-card h3{font-size:14px!important;margin:0 0 3px!important;text-align:center}
+.hud-layer .mini-map-box{height:92px!important;border-radius:10px!important;margin:0!important}
+.hud-layer .quest-card{top:190px!important;right:8px!important;width:270px!important;min-height:205px;padding:41px 37px 35px 44px!important}
+.hud-layer .quest-card::before{background-image:url('../assets/ui/garden-quest.png')}
+.hud-layer .quest-card h3{font-size:14px!important;margin-bottom:5px!important}
+.hud-layer .quest-title{font-size:15px!important;color:#504264!important}
+.hud-layer .quest-desc{color:#483c3a!important;line-height:1.45!important}
+.hud-layer .quest-progress{color:#726055!important}
+.hud-layer .quest-card .mini-actions{gap:4px!important}
+.hud-layer .quest-card button{min-height:38px;padding:8px 5px!important;background:url('../assets/ui/garden-action.png') center / 100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff9eb!important;font:700 11px var(--ui-font)!important;white-space:normal!important}
+.hud-layer .quest-card #hudInteractBtn{filter:saturate(.55) brightness(1.12)}
+header .hud-menu button:focus-visible,.hud-layer .quest-card button:focus-visible{outline:3px solid #6b4c8b;outline-offset:1px}
+@media(max-width:760px){
+ main{padding:6px}
+ header{min-height:0;flex-direction:column;align-items:stretch;gap:0;margin-bottom:3px}
+ header>div:first-child{width:100%;height:76px;padding:10px 50px}
+ header h1{font-size:22px!important}header small{font-size:9px!important}
+ header .hud-menu{width:100%;margin:0;justify-content:center!important}
+ header .hud-menu .menu-btn{flex:1;width:auto!important;max-width:64px;height:65px!important;padding:10px 2px 15px!important}
+ header .hud-menu .menu-btn .icon{width:26px!important;height:27px!important;flex-basis:27px}
+ header .hud-menu .menu-btn .label{font-size:10px!important}
+ .hud-layer{background:transparent;gap:2px;padding:3px}
+ .hud-layer .quest-card{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;min-height:0;padding:34px 40px 32px 45px!important;order:-1}
+ .hud-layer .quest-card button{min-height:44px;font-size:12px!important}
+ .hud-layer .hud-status{width:100%!important;max-width:none!important;min-height:160px;padding:31px 38px 38px 48px!important}
+ .hud-layer .hud-status .portrait-frame{width:65px!important;height:65px!important}
+ .hud-status-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 8px}
+ .hud-layer .hud-sub{text-align:right;white-space:nowrap}
+ .hud-status .stat-row{min-width:0}.hud-status .stat-row b{white-space:nowrap}
+ .hud-layer .floating-log{top:4px;bottom:auto;pointer-events:none;color:#3e3144}
+}
+.hud-layer .hud-status{backdrop-filter:none!important}
+@media(max-width:760px){.hud-layer{background:#f3e5d7 url('../assets/ui/garden-page.png') center / cover!important}.hud-layer .hud-status{min-height:170px}}
+@media(max-width:760px){.hud-layer .quest-card{padding-left:57px!important}}
+/* 실질적인 그림 안쪽에 글자 여백을 둔다. */
+.hud-layer .quest-card{width:310px!important;padding-left:50px!important;padding-right:43px!important}
+.hud-layer .quest-card button{min-width:0;min-height:44px;padding:12px 16px!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important}
+@media(max-width:760px){
+ main{padding:0}
+ header{gap:0;margin:0}
+ header>div:first-child{height:52px;padding:6px 48px}
+ header h1{font-size:19px!important}
+ header small{font-size:8px!important}
+ header .hud-menu .menu-btn{height:54px!important;padding:6px 2px 12px!important}
+ header .hud-menu .menu-btn .icon{width:22px!important;height:23px!important;flex-basis:23px}
+ header .hud-menu .menu-btn .label{font-size:9px!important;line-height:1}
+ .stage{border-width:1px;border-radius:7px;box-shadow:none}
+ .stage canvas{width:100%;border-radius:6px 6px 0 0}
+ .hud-layer{gap:4px;padding:5px;background:#f7ecdc!important}
+ .hud-layer .quest-card,.hud-layer .hud-status{background:linear-gradient(145deg,#fff7e7,#f0dfc5)!important;border:1px solid #c5a16e!important;border-radius:10px!important;box-shadow:inset 0 0 0 2px #fff9e9!important}
+ .hud-layer .quest-card::before,.hud-layer .hud-status::before{display:none!important}
+ .hud-layer .quest-card{width:100%!important;min-height:0;padding:8px 10px!important}
+ .hud-layer .quest-card h3{display:none}
+ .hud-layer .quest-title{font-size:14px!important;margin:0 0 2px!important}
+ .hud-layer .quest-desc,.hud-layer .quest-progress{font-size:12px!important;line-height:1.3!important;margin:0 0 3px!important}
+ .hud-layer .quest-card button{min-height:44px;padding:12px 18px!important;font-size:11px!important}
+ .hud-layer .hud-status{width:100%!important;max-width:none!important;min-height:0;padding:7px 10px!important;gap:9px!important;align-items:center}
+ .hud-layer .hud-status .portrait-frame{width:40px!important;height:40px!important;margin:0!important;border:1px solid #c8aa79!important}
+ .hud-status-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 8px;align-items:center}
+ .hud-layer .hud-name{font-size:15px!important;margin:0!important}
+ .hud-layer .hud-sub{font-size:11px!important;margin:0!important}
+ .hud-status .stat-row{gap:4px!important;margin:0!important;font-size:11px!important}
+ .hud-status .stat-row span{width:auto!important;font-size:12px!important}
+ .hud-status .stat-row .bar{min-width:14px}
+ .hud-status .stat-row b{min-width:0;font-size:11px!important}
+ .hud-details summary{min-height:24px!important}
+}

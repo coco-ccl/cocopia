@@ -537,5 +537,61 @@
     "width": 768,
     "height": 1280,
     "sha256": "71cd509b917d4c625df61449f5107b036fd51c86c1c39105d72dacf43720a346"
+  },
+  {
+    "path": "assets/ui/garden-menu-icons.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "7c60895cb65300ecd764e41d8e38f38a80d9f26436c6a88efbe0f7fdc3d730df"
+  },
+  {
+    "path": "assets/ui/garden-page.png",
+    "mime": "image/png",
+    "width": 1505,
+    "height": 1045,
+    "sha256": "055f068036779a27be89cf04ecb9ecc665186c0cf770f7d93dec27e6f1462d6a"
+  },
+  {
+    "path": "assets/ui/garden-title.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "207a7813367ac59237b804ba48447edd65d19ca1f70eaa8c6cb3e9acd8429f9e"
+  },
+  {
+    "path": "assets/ui/garden-status.png",
+    "mime": "image/png",
+    "width": 1774,
+    "height": 887,
+    "sha256": "91d7ac561089262a04d05eaa37f9535acbdb4c408d0464b4f1eeb66ff80ad741"
+  },
+  {
+    "path": "assets/ui/garden-map-frame.png",
+    "mime": "image/png",
+    "width": 1312,
+    "height": 1199,
+    "sha256": "bf074c3d81927fcc8bb95bd26153eead91054d1d4b0fa558a3ee1ee472d56109"
+  },
+  {
+    "path": "assets/ui/garden-quest.png",
+    "mime": "image/png",
+    "width": 1774,
+    "height": 887,
+    "sha256": "4e4a43e70651e02b44156f9cfe1b24e4e57ecd7879617f26477e200ccfa1701b"
+  },
+  {
+    "path": "assets/ui/garden-menu-badge.png",
+    "mime": "image/png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "bf2f6d508496875e8dd69fc3195de044ed8185b771d8eb0d18fb91e7fbe6606a"
+  },
+  {
+    "path": "assets/ui/garden-action.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "ef026ffd892e0ee3e6a421839610431ee4dcd154b1f0cb958c8f2fd2dbbed538"
   }
 ]
