@@ -27,7 +27,13 @@
   <div class="layout">
     <div>
       <div class="stage">
-        <canvas id="field" tabindex="0" width="960" height="580" aria-label="별빛 마법학교 게임 화면"></canvas>
+        <div id="fieldViewport" class="field-viewport">
+          <canvas id="field" tabindex="0" width="960" height="580" aria-label="별빛 마법학교 게임 화면"></canvas>
+          <div class="field-touch-actions" aria-label="필드 조작">
+            <button id="fieldGuide">목표로 이동</button>
+            <button id="fieldInteract">대화 / 조사</button>
+          </div>
+        </div>
 
         <div class="hud-layer">
           <div class="quest-card parchment" id="questCard">

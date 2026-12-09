@@ -1,7 +1,7 @@
 function updateUI(){
   normalizeQuest();
   const completed=s.quest===13;
-  for(const id of ['guide','guideHud']) if($(id)) {$(id).disabled=completed; $(id).textContent=completed?'모든 미션 완료':'목표로 이동';}
+  for(const id of ['guide','guideHud','fieldGuide']) if($(id)) {$(id).disabled=completed; $(id).textContent=completed?'모든 미션 완료':'목표로 이동';}
   if($('hudQuestTitle')) $('hudQuestTitle').textContent=['입학의 첫걸음','첫 마법 수업','별빛 숲의 시험','숲의 수호자','그림자 골렘','시험 결과 보고','고급 마법 수업','사라진 마법서','도서관 조사','세 가지 단서','봉인의 수수께끼','서고의 파수꾼','마법서 반환','에피소드 2 완료'][s.quest];
   const el = elements[s.element];
   const expPct = Math.max(0, Math.min(100, (s.xp % 100)));

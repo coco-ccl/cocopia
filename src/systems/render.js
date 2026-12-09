@@ -139,7 +139,7 @@ function outlinedText(t,x,y,size,color='#fff2d2'){
 // Field labels remain in logical coordinates; their decoration has no hit area.
 function fieldPlaque(text,x,y,size=12){
   ctx.save();
-  ctx.font=`bold ${size}px "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif`;
+  ctx.font=`bold ${size}px "AppleMyungjo", "Batang", "Noto Serif CJK KR", serif`;
   const width=Math.min(FIELD_W-8,Math.ceil(ctx.measureText(text).width)+18),height=size+8;
   const left=Math.max(4,Math.min(FIELD_W-width-4,x-width/2));
   ctx.beginPath();ctx.roundRect(left,y-height/2,width,height,5);

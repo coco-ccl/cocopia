@@ -1,3 +1,17 @@
+// Portrait view crops the existing logical canvas; movement and hit tests stay in world coordinates.
+const portraitCamera = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+const fieldViewport = $('fieldViewport');
+function updateFieldCamera(){
+  if(!portraitCamera.matches) return;
+  const viewW=fieldViewport.clientWidth, viewH=fieldViewport.clientHeight;
+  const fieldW=canvas.offsetWidth, fieldH=canvas.offsetHeight;
+  if(!viewW || !viewH || !fieldW || !fieldH) return;
+  const x=Math.min(0,Math.max(viewW-fieldW,viewW/2-s.px/FIELD_W*fieldW));
+  const y=Math.min(0,Math.max(viewH-fieldH,viewH/2-s.py/FIELD_H*fieldH));
+  canvas.style.setProperty('--camera-x',`${x}px`);
+  canvas.style.setProperty('--camera-y',`${y}px`);
+}
+
 function tick(now){
   const dt = Math.max(0, Math.min(0.05, (now-last)/1000));
   last = now;
@@ -39,6 +53,7 @@ function tick(now){
   }
 
   updatePetTrail(dt);
+  updateFieldCamera();
   drawScene();
   requestAnimationFrame(tick);
 }
