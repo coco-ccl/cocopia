@@ -8,6 +8,7 @@ function setCommandLabel(button,label,key){
 }
 function setupBattlePresentation(){
   dismissBattleResult();
+  $('battle').dataset.supportOpen='false';$('supportToggle').setAttribute('aria-expanded','false');$('supportToggle').textContent='동료 · 아이템 열기';
   const root=$('battle'),profile=CombatRules.profile(B.enemy);
   const terrain=B.enemy.lessonId?'class':B.enemy.training?'forest':s.zone==='cave'?'cave':s.zone==='archive'?'archive':'forest';
   const current=B,scene=new Image();scene.src=new URL(combatArtwork[terrain],document.baseURI).href;
@@ -35,7 +36,7 @@ function announceBattleAction(label){
 }
 function battleImpact(target,kind='attack'){
   const root=$('battle'),r=target.getBoundingClientRect(),b=root.getBoundingClientRect();
-  const fx=document.createElement('div');fx.className='strike-fx';fx.style.setProperty('--strike-x',(r.left+r.width/2-b.left)+'px');fx.style.setProperty('--strike-y',(r.top+r.height*.45-b.top)+'px');root.append(fx);
+  const fx=document.createElement('div');fx.className='strike-fx';fx.dataset.kind=kind;fx.style.setProperty('--strike-x',(r.left+r.width/2-b.left)+'px');fx.style.setProperty('--strike-y',(r.top+r.height*.45-b.top)+'px');root.append(fx);
   root.classList.remove('is-impacting');void root.offsetWidth;root.classList.add('is-impacting');
   const current=B;setTimeout(()=>{fx.remove();if(B===current)root.classList.remove('is-impacting');},220);
 }
@@ -43,6 +44,7 @@ function showBattleTag(target,text){
   const r=target.getBoundingClientRect(),b=$('battle').getBoundingClientRect();
   const n=damagePopup(text,r.left+r.width/2-b.left,r.top-b.top+20);n.classList.add('tag');
 }
+function setBattleText(id,value){const node=$(id);if(node.textContent!==value)node.textContent=value;}
 function updateBattlePresentation(){
   syncBattleCompanions();
   const root=$('battle'),ready=!B.resolving&&B.pg>=100&&!B.playerStatus.freeze;
@@ -59,8 +61,8 @@ function updateBattlePresentation(){
   const windup=$('windup');windup.classList.toggle('hidden',!B.windup);
   if(B.windup){
     const perfect=CombatRules.perfectGuard(B.windup.remaining);
-    $('windupName').textContent=B.windup.intent.label+' 준비 중';
-    $('windupHint').textContent=B.guard?'방어 중 · 공격을 막아냅니다':perfect?'지금 방어! 반격 기회':'마지막 빛에 맞춰 방어하세요';
+    setBattleText('windupName',B.windup.intent.label+' 준비 중');
+    setBattleText('windupHint',B.guard?'방어 중 · 공격을 막아냅니다':perfect?'지금 방어! 반격 기회':'마지막 빛에 맞춰 방어하세요');
     $('windupFill').style.width=(B.windup.remaining/1.2*100)+'%';
     windup.classList.toggle('perfect-window',perfect);
   }
@@ -122,3 +124,5 @@ function syncBattleCompanions(){
   for(const p of activePets()){const actor=$('stage-pet-'+p.id);if(actor)actor.dataset.ko=String(p.hp===0);}
 }
 function animateBattleCompanion(id,kind){const actor=$('stage-pet-'+id);if(actor)motion(actor,kind);}
+
+$('supportToggle').onclick=()=>{const root=$('battle'),open=root.dataset.supportOpen!=='true';root.dataset.supportOpen=String(open);$('supportToggle').setAttribute('aria-expanded',String(open));$('supportToggle').textContent=open?'동료 · 아이템 접기':'동료 · 아이템 열기';};

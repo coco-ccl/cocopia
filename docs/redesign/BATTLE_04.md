@@ -1,0 +1,53 @@
+# 04 전투 화면 중간 결과 — 2026-12-09
+
+02의 여섯 전투 이미지 연결과 03의 최신 명조·종이·금테 기준을 확인했다. 기존 마법서와 배경을 유지하고 상태에 어두운 반투명 바탕과 금테를 주어 HP/MP·적 행동 예고의 대비를 높였다. 모바일 마법서의 각 페이지는 독립 스크롤하며 주요 명령·마법·동료·아이템 버튼 높이를 44px로 늘렸다. 360px에서 전투 메시지가 상태판과 겹치지 않도록 위로 옮겼다. 모바일에서는 예약 등 아래쪽 명령에 스크롤이 필요하다.
+
+CSS에서 불꽃을 뾰족한 불꽃, 얼음을 결정과 각진 충격, 대지를 바위와 겹테, 별빛을 별과 점선, 달빛을 초승달과 작은 고리로 구분했다. 문양 기호와 행동명·피해 수치는 기존 실제 UI를 유지한다. 모션 줄이기는 투사체와 충격을 정지된 모습으로 표시한다. 기존 타이밍·전투 수치·저장과 자산 파일은 바꾸지 않았다.
+
+캡처는 Chrome DPR 1, 격리 저장 fixture로 전투를 연 화면이다. 마법과 방어 캡처는 fixture 설정 후 실제 버튼 입력을 포함한다. [PC 전](battle04/pc-before.webp), [PC 후](battle04/pc-after.webp), [390 전](battle04/390-before.webp), [360 후](battle04/360-after.webp), [390 후](battle04/390-after.webp), [얼음 발사](battle04/ice-shot.webp), [명중](battle04/ice-impact.webp), [방어 예고](battle04/guard.webp). PC 후 및 효과 캡처는 마지막 모바일 메시지 위치 수정 이전이며 해당 수정은 모바일에만 적용된다.
+
+검사: `npm run check` 29 모듈, `npm test` 22개, `npm run build` 통과. 전체 `npm run test:e2e` 88개는 첫 배치 변경 후 통과했다. 이후 모바일 버튼 높이를 늘린 뒤 전투·문양 18개, 마지막 메시지 위치 수정 뒤 새 360/390 검사 2개가 통과했다. 새 검사 초기 실패는 행동 준비가 끝나 예약이 즉시 실행된 테스트 경합이었고, 대기 시간을 고정해 재검증했다. 모든 검사는 단독 실행했다.
+
+## 05에 넘길 남은 일
+
+이번 변경은 04의 일부다. 일반 공격과 세 속성 각각의 준비·발사·명중·피격을 전후 프레임으로 비교하고, 별빛·달빛·문양 강화의 개별 시각 연출을 같은 조건으로 평가하는 작업은 아직 필요하다. 360/390에서 실제 터치 입력과 긴 마법 이름, 룬 입력 및 특수 예고가 겹치지 않는 모든 조합의 시각 검토도 남았다. 동료·아이템 높이는 확보했지만 좁은 가로 폭과 스크롤 발견성을 실기기로 검토해야 한다. 실제 휴대기기, Safari, Firefox와 스크린 리더는 확인하지 않았다. 여섯 캐릭터 전원의 전장 시각 비교도 기존 02 기록과 경로 검사에 의존한다. 05의 NPC·지역 작업 전 이 항목들을 이어서 마무리해야 한다.
+
+## 전문가 재검토와 디자인 재구성
+
+전투 시스템·스킬 연출·전투 UI를 각각 독립 검토했다. 공통 우선 문제는 모바일 특수 예고가 상태판을 덮고 방어가 책 스크롤 아래에 숨는 점, 시전 중 캐릭터 중심이 튀는 점, 속성별 회전이 공통 transform 애니메이션에 덮이는 점, 모션 줄이기에서 실제 명중 전 명중 표식이 표시되는 점이었다. 상태 라이브 영역의 매 프레임 재기록도 반복 공지 위험으로 확인했다.
+
+03의 최신 결과에 맞춰 상태·동료·아이템·예고를 크림색 종이와 먹자주 글자, 금테, 청보라 선택 상태로 다시 구성했다. 기존 마법서 이미지의 비율과 HTML 글자를 유지한다. 모바일 방어는 스크롤 영역에서 고정하고 예고를 상태판과 분리했다. 시전자의 중심 이동을 없애고 상태 문구는 값이 달라질 때만 갱신한다. 모션 줄이기 명중 고리는 실제 피해 시점에 나타난다.
+
+`src/effects/`의 지팡이·문양·불꽃·얼음·대지·별빛·달빛 CSS는 각각 연출만 담당하며 공통 전투 타이밍과 피해 판정은 기존 시스템에 남긴다. CSS는 배포 HTML에 내장된다. 불꽃은 불씨와 꼬리, 얼음은 결정과 각진 파편, 대지는 돌의 곡선과 파편, 별빛은 회전하는 별, 달빛은 초승달, 문양은 기본 속성에 연결 기호를 추가한다. 새 비트맵 에셋은 없다.
+
+새 브라우저 검사는 격리 fixture에서 360px 터치 에뮬레이션의 화면 좌표로 방어를 탭해 예고/상태판 겹침, 완벽 방어 및 반격을 확인한다. 별도의 다섯 마법 검사는 모션 줄이기에서 550ms 피해 전후의 표시를 비교한다. 자동 입력과 fixture이므로 실기기 직접 플레이는 아니다. 실제 기기, Safari/Firefox, 스크린 리더, 여섯 캐릭터 전체와 모든 속성의 전후 애니메이션 시각 비교는 여전히 남아 있다.
+
+최종 재구성 후 `npm run check`(29 모듈), `npm test`(22개), `npm run build`, 단독 `npm run test:e2e`(92개)가 통과했다. [360 특수 예고와 방어](battle04/360-guard.webp)는 시간과 전투 상태를 fixture로 설정하고 좌표 터치 직전에 캡처한 화면이다. 기존 전후 캡처도 최종 색상으로 갱신했다.
+
+## 정원 HUD 에셋과 모바일 전장 재조정
+
+색상만 유사하게 만든 이전 종이 카드를 보완했다. 03의 `garden-status.png`, `garden-quest.png`, `garden-action-light.png`를 직접 비교·참조해 내장 이미지 생성기로 전투 상태판 `assets/ui/battle-status-04.png` (1774×887), 동료·아이템 `assets/ui/battle-support-04.png` (1983×793), 특수 예고 `assets/ui/battle-warning-04.png` (2172×724)를 별도 제작했다. 실제 글자와 상호작용은 HTML이며 신규 그림에는 글자를 넣지 않았다. 세 이미지의 투명 모서리와 중앙 불투명도, manifest SHA256 및 오프라인 내장을 검사한다. CSS는 이미지의 투명 여백을 고려하여 글자를 별도 레이어에 둔다. 프레임은 화면 비율에 따라 늘어나므로 원본과 비율 차이가 남는다.
+
+제작 프롬프트 요지(내장 image_gen): 정원 HUD의 수채화 종이·가는 입체 금 덩굴·작은 흰 꽃·보랏빛 별 리본을 참조한 원작 없는 독립 게임 UI, 투명 바깥, 글자 없는 넓은 종이 면. 상태판은 초상 구멍 없는 가로 2:1 표찰, 동료 창은 가로 2.5:1 패널, 예고는 가로 3:1 좁은 리본으로 각각 생성했다. 중앙에 글자·아이콘·캐릭터·워터마크를 넣지 않도록 지시했다.
+
+모바일은 마법서 높이를 180px로 줄이고 동료·아이템을 기본적으로 접는다. 44px 버튼으로 열고 닫으며 열린 동안에는 실제 동료 상태와 아이템 버튼을 사용한다. 방어는 여전히 스크롤되는 명령 쪽에 고정되고 특수 예고 시 즉시 터치할 수 있다. 전장과 글자 안전 영역은 360·390 캡처에서 함께 살폈다. 모든 메뉴가 한 번에 보이지 않아 동료·아이템에는 추가 터치가 필요하며, 작은 마법서는 목록을 스크롤해야 한다. 실제 휴대기기와 Safari/Firefox는 확인하지 않았다.
+
+## 명조와 글자 배치 재검토
+
+03 HUD와 같은 `AppleMyungjo`, `Batang`, `Noto Serif CJK KR`, serif 순서를 전투 전반에 명시하고 버튼 굵기를 조정했다. Chrome의 실제 플랫폼 글꼴 검사에서 이 환경의 HUD 이름과 전투 이름·명령·마법 이름에 AppleMyungjo가 사용되는 것을 확인했다. 시스템마다 실제 대체 글꼴은 다를 수 있다. 마법 목록의 기존 flex 줄바꿈 때문에 카드들이 한 위치에 겹치던 문제를 수정하고 스크롤 영역을 한 열로 구성했다. 명령·방어를 별도 영역으로 두어 방어가 다른 명령을 덮지 않는다. PC의 동료 스킬 영역을 넓히고 모바일 아이템 이름은 줄바꿈한다. 360·390·1440에서 글꼴 일치 및 동료·아이템 버튼의 텍스트 넘침을 측정한다. 장식 자체와 모든 긴 이름의 조합은 캡처 및 실제 기기 추가 검토가 필요하다.
+
+### 프레임 안쪽 여백
+
+명령·방어·동료·아이템 버튼과 상태판의 내용 여백을 늘렸다. 360·390·1440에서 실제 렌더링된 버튼 글자의 사각형을 측정해 좌우 최소 4px, 상하 최소 3px이 버튼 내부에 남는지 검사한다. 이는 PNG 금테의 모든 곡선과 실제 글리프 윤곽을 자동 판정하는 검사는 아니며, 종이 면과 장식의 간섭은 PC·모바일 캡처를 함께 본다. 명령 목록과 마법 목록은 작은 책 안에서 스크롤한다.
+
+최종 여백 조정 뒤 `npm run check` 29개 모듈, `npm test` 22개, `npm run build`가 통과했다. 단독 전체 `npm run test:e2e` 100개 통과 후, 추가한 상태판·특수 예고 텍스트 경계 검사 3개를 별도 실행해 통과했다. 전체 실행 전에는 동료 패널 기본 접힘을 반영하지 않은 구 테스트 1개와, 명조 마법 이름의 선택 문구 잘림 검사 1개가 실패했으며 각각 테스트의 펼침 조작과 표시 자체를 수정했다. 중간 전체 실행은 여백 수정 요청에 따라 중단했다.
+
+### 이미지 생성 최종 지시
+
+- 상태판: “Create one original reusable BATTLE STATUS PANEL asset for the Starlight Academy game. Reference garden-status.png and garden-quest.png for hand-painted watercolor parchment, slender antique gold vine, white blossoms and lavender star ribbon. Single compact horizontal blank plaque, no portrait hole, unobstructed center for real HTML HP/MP labels, corner ornaments, complete outer frame and transparent margin, no text or characters.”
+- 동료·아이템: “Create one original wide BATTLE COMPANIONS AND ITEMS support panel matching garden-quest.png: watercolor gold vine, ivory parchment, white blossoms, lavender ribbon, blank writing area for two lines of real UI, small corner flowers, complete frame and transparent exterior, no text or characters.”
+- 특수 예고: “Create one original narrow battle warning ribbon matching garden-action-light.png and garden-quest.png: small horizontal parchment plaque, delicate gold edge, tiny violet star and white blossoms at ends, clear pale center for two lines of real HTML text, transparent exterior, no text or characters.”
+
+### 속성별 발사·명중 캡처
+
+Chrome 1440×1000 DPR1, 격리 저장 fixture·연습 골렘을 사용하고 마법 선택·시전은 Playwright 실제 클릭으로 실행했다. 시간은 실시간 대기로 잡은 대표 프레임이며 전 프레임이나 실제 사람의 플레이는 아니다. [불꽃 발사](battle04/fire-shot.webp)·[명중](battle04/fire-impact.webp), [얼음 발사](battle04/ice-shot.webp)·[명중](battle04/ice-impact.webp), [대지 발사](battle04/earth-shot.webp)·[명중](battle04/earth-impact.webp), [별빛 발사](battle04/advanced-shot.webp)·[명중](battle04/advanced-impact.webp), [달빛 발사](battle04/lunar-shot.webp)·[명중](battle04/lunar-impact.webp). 다섯 시각 프레임 생성 검사는 별도 단독 실행해 통과했다. 화면에서는 발사체가 작고 빠르게 지나가므로 작은 모바일 실기기에서 속성별 식별성 검토가 더 필요하다.

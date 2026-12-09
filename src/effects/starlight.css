@@ -1,0 +1,3 @@
+/* 별빛: 네 갈래 별과 짧은 방사 흔적. */
+#battle .spell-fx[data-kind="advanced"] .spell-shot{animation:spellshot .55s ease-in both,starTurn .55s linear both}
+@keyframes starTurn{from{rotate:0deg}to{rotate:90deg}}

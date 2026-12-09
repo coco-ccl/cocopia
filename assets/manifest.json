@@ -614,5 +614,26 @@
     "width": 2172,
     "height": 724,
     "sha256": "cab3bde4384076eb56d288f2a88da41a70e0548f2ba2abfde9eb651dbb303761"
+  },
+  {
+    "path": "assets/ui/battle-status-04.png",
+    "mime": "image/png",
+    "width": 1774,
+    "height": 887,
+    "sha256": "5ba45977f0d92fb06b5a6f3d24c7ba44a892b0b959148487ffb69cddcf0eafb5"
+  },
+  {
+    "path": "assets/ui/battle-support-04.png",
+    "mime": "image/png",
+    "width": 1983,
+    "height": 793,
+    "sha256": "3f029b011be1b116d10b928bc0230bfff0bf08f36064b3cf542b5d089923b82c"
+  },
+  {
+    "path": "assets/ui/battle-warning-04.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "bc047a82b2799d1b9d537c77feb84a4cd821bc1ad64f34ec668bad20051a1746"
   }
 ]

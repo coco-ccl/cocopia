@@ -1,0 +1,3 @@
+/* 얼음: 뾰족한 결정과 각진 파편. */
+#battle .spell-fx[data-kind="ice"] .spell-impact{rotate:45deg}
+#battle .spell-fx[data-kind="ice"] .spell-spark{border-radius:0;rotate:45deg;width:6px;height:12px}

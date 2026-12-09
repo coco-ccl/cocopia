@@ -218,3 +218,205 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
  #battle .combat-rune-choices{margin:5px 0 1px}#battle .combat-rune-choices button{min-height:56px;font-size:9px}#battle .combat-rune-choices span{font-size:20px;margin-bottom:4px}
  #battle #cancelRunes{min-height:32px}
 }
+
+/* 04: Keep the stage quiet around readable status and touch controls. */
+#battle .fighter-info{background:#1d2638d9;border:1px solid #e7cb8380;border-radius:5px}
+#battle .intent-label{font-size:12px;color:#fff1cc;font-weight:700}
+#battle button:focus-visible{outline:2px solid #f3c56b;outline-offset:1px}
+#battle .spell-fx[data-kind="fire"] .spell-shot{width:34px;height:46px;border-radius:55% 5% 55% 50%;transform:rotate(45deg);background:linear-gradient(135deg,#fff4b4,#ee8a40 55%,#a83436);box-shadow:0 0 12px #f0a45c}
+#battle .spell-fx[data-kind="ice"] .spell-impact{border-radius:0;transform:translate(-50%,-50%) rotate(45deg);border-width:2px;box-shadow:0 0 12px #bfeaff}
+#battle .spell-fx[data-kind="earth"] .spell-impact{border-radius:20%;border:4px double #d0d9a7;box-shadow:0 0 10px #a6b788}
+#battle .spell-fx[data-kind="advanced"] .spell-impact{border-style:dashed;border-width:2px}
+#battle .spell-fx[data-kind="lunar"] .spell-impact{width:105px;height:105px;box-shadow:0 0 16px #ded0ff,inset 0 0 12px #ded0ff}
+@media(max-width:760px){
+ #battle{--dock:374px;--book-h:220px}
+ #battle .fighter{--actor-h:115px;bottom:calc(var(--dock) + 5px)}
+ #battle .enemy-fighter{--actor-h:130px;bottom:calc(var(--dock) + 8px)}
+ #battle[data-enemy-kind="slime"] .enemy-fighter{--actor-h:95px}
+ #battle .fighter-info{width:160px;padding:5px;bottom:calc(var(--actor-h) + 10px)}
+ #battle .vital-row p,#battle .intent-label{font-size:11px}
+ #battle .companion-actor{bottom:calc(var(--dock) + 2px)}
+ #battle .companion-actor:nth-child(2){bottom:calc(var(--dock) + 12px)}
+ #battle .command-page,#battle .spell-page{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #battle .core-actions button,#battle #runeCast,#battle #queueAction,#battle .spell-card{min-height:44px}
+ #battle .core-actions button{font-size:14px;white-space:normal;line-height:1.2}
+ #battle #queueAction,#battle #runeCast{font-size:12px}
+ #battle .spell-card strong{font-size:14px}
+ #battle .spell-card small,#battle .spell-card .spell-cost,#battle #spellPreview{font-size:10px}
+ #battle .support-row{bottom:calc(var(--book-h) + 8px);padding:10px 7px 4px}
+ #battle #petBattle b,#battle #petBattle .pet-vitals{font-size:10px}
+ #battle #petBattle button,#battle .item-actions button{min-height:44px;font-size:11px}
+ #battle .battle-footer{top:31px}
+ #battle .windup{top:65px;width:200px;background:#482233f5}
+ #battle .windup p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #battle .spell-shot,#battle .spell-ring,#battle .spell-impact,#battle .spell-spark,#battle .strike-fx{animation:none!important;opacity:1}
+ #battle .spell-shot{position:absolute;left:var(--ex);top:var(--ey);transform:translate(-50%,-50%)}
+ #battle .spell-impact{transform:translate(-50%,-50%)}
+ #battle .spell-spark{display:none}
+}
+
+/* Keep reactive defense reachable without scrolling during the 1.2 second cue. */
+@media(max-width:760px){
+ #battle .core-actions [data-act="guard"]{position:sticky;bottom:0;z-index:2;background:#f5e3b9!important;border:1px solid #9c7954!important;padding-left:4px}
+ #battle .windup{top:0;padding:2px 8px;width:200px}
+ #battle .windup b{font-size:12px;line-height:1.2}
+ #battle .windup p{font-size:11px;line-height:1.2;margin:2px 0}
+ #battle:has(.windup:not(.hidden)) .battle-topbar,#battle:has(.windup:not(.hidden)) .battle-footer{visibility:hidden}
+ #battle #cancelRunes{min-height:44px}
+}
+/* Preserve the positioned avatar's centering while its image performs the cast. */
+#battle .cast-pulse{animation:none}
+@media(prefers-reduced-motion:reduce){
+ #battle .hitnum{animation:none!important;opacity:1}
+ #battle .strike-fx::before{animation:none!important;opacity:1;transform:translate(-50%,-50%) rotate(-30deg)}
+ #battle .rune-chain{animation:none!important;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #battle .spell-fx:not([data-impact="true"]) .spell-impact{visibility:hidden}
+ #battle .spell-fx[data-impact="true"] .spell-shot{visibility:hidden}
+}
+
+/* 04 storybook battle UI: same paper, plum ink and aged gold as the garden HUD. */
+#battle .fighter-info{border:3px double #ae895c;border-radius:9px;background:linear-gradient(145deg,#fff8e8f5,#eeddbcf2);box-shadow:0 2px 8px #241b3070,inset 0 0 0 1px #fff8e2;text-shadow:none;color:#4d354a}
+#battle .fighter b{color:#523953!important;text-shadow:none}
+#battle .fighter-name small,#battle .vital-row p{color:#60495a;text-shadow:none}
+#battle .intent-label{color:#64435d;text-shadow:none}
+#battle .support-row{border:4px double #b28e62;border-radius:9px;background:linear-gradient(145deg,#fff8e9f7,#ead8b8f5);box-shadow:0 3px 9px #241b3066,inset 0 0 0 1px #fff9e5;color:#513b4f}
+#battle .support-row::before{background:#f6e9d0;color:#795378;border:1px solid #bb986d;border-radius:10px}
+#battle #petBattle .pet-unit{border-color:#a9876466}
+#battle #petBattle b{color:#523953}
+#battle #petBattle .pet-vitals{color:#594652}
+#battle #petBattle button,#battle .item-actions button{color:#59415c;border-color:#a88c6b77}
+#battle #petBattle button:not(:disabled):hover,#battle .item-actions button:not(:disabled):hover{color:#452a50;background:#dcd0e2}
+#battle .item-actions button:not(:last-child){border-color:#a88c6b77}
+#battle .windup{border:2px solid #b58c62;border-radius:9px;background:#f8e8caf5;color:#533a50;text-shadow:none;box-shadow:0 2px 8px #241b3066}
+#battle .windup b,#battle .windup p{color:#55394e}
+#battle .windup.perfect-window{border-color:#795378;box-shadow:0 0 0 2px #f8edcc,0 0 10px #fff3c5}
+#battle .windup.perfect-window b{color:#663c6b}
+#battle .spell-card[aria-pressed="true"]{background:#d7c7dc99!important;color:#57375f}
+#battle .spell-card[aria-pressed="true"] strong::after{content:' · 선택';font-size:10px;color:#64416a}
+#battle button:disabled{opacity:.65}
+@media(max-width:760px){
+ #battle .fighter-info{border-width:2px;border-radius:7px}
+ #battle .support-row{border-width:3px}
+ #battle .windup{background:#faecd4f8}
+ #battle .core-actions [data-act="guard"]{background:#e5d5e6!important;border-color:#94769a!important;border-radius:5px!important;color:#4d3155}
+}
+#battle #supportToggle{display:none}
+@media(max-width:760px){
+ #battle{--dock:278px;--book-h:200px}
+ #battle[data-support-open="true"]{--dock:374px}
+ #battle .support-row{padding:2px 7px 4px;bottom:calc(var(--book-h) + 5px)}
+ #battle .support-row::before{display:none}
+ #battle #supportToggle{display:block;width:100%;min-height:44px;border:0;background:transparent;color:#563b60;font-size:13px;font-weight:700}
+ #battle[data-support-open="false"] #supportContents{display:none}
+ #battle .fighter-info{width:145px;padding:4px}
+}
+/* Original illustrated battle panels, matched to the garden HUD artwork. */
+#battle .fighter-info{border:0;border-radius:0;box-shadow:none;background:transparent url('../assets/ui/battle-status-04.png') center/100% 100% no-repeat;padding:17px 19px 15px}
+#battle .support-row{border:0;border-radius:0;box-shadow:none;background:transparent url('../assets/ui/battle-support-04.png') center/100% 100% no-repeat;padding:22px 28px 17px}
+#battle .support-row::before{display:none}
+#battle .windup{border:0;box-shadow:none;border-radius:0;background:transparent url('../assets/ui/battle-warning-04.png') center/100% 100% no-repeat;padding:14px 30px}
+#battle .windup.perfect-window{filter:drop-shadow(0 0 5px #fff0a6);box-shadow:none}
+@media(max-width:760px){
+ #battle .fighter-info{padding:13px 15px 12px}
+ #battle .support-row{padding:11px 23px 9px}
+ #battle .windup{padding:8px 24px;top:-4px;width:220px}
+}
+/* The illustrations include transparent margins: extend art around, not under, the text. */
+#battle .fighter-info,#battle .support-row,#battle .windup{isolation:isolate;background:none}
+#battle .fighter-info::before,#battle .support-row::after,#battle .windup::before{content:'';position:absolute;z-index:-1;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:100% 100%}
+#battle .fighter-info::before{inset:-16px -13px;background-image:url('../assets/ui/battle-status-04.png')}
+#battle .support-row::after{inset:-20px -12px;background-image:url('../assets/ui/battle-support-04.png')}
+#battle .windup::before{inset:-12px -15px;background-image:url('../assets/ui/battle-warning-04.png')}
+#battle .fighter-info{padding:6px 8px}
+#battle .support-row{padding:12px 15px 9px}
+#battle .windup{padding:6px 14px}
+@media(max-width:760px){
+ #battle{--dock:238px;--book-h:160px}
+ #battle[data-support-open="true"]{--dock:334px}
+ #battle .fighter-info{padding:4px 6px}
+ #battle .support-row{padding:2px 12px 4px}
+ #battle .windup{top:2px;padding:2px 9px}
+ #battle .command-page,#battle .spell-page{padding-top:12px;padding-bottom:8px}
+}
+#battle .fighter-info{width:260px;padding:10px 27px 10px 34px}
+#battle .fighter-info::before{inset:-24px -12px}
+#battle .support-row{padding:16px 30px 14px}
+@media(max-width:760px){
+ #battle .fighter-info{width:160px;padding:5px 12px 5px 22px}
+ #battle .fighter-info::before{inset:-23px -10px}
+ #battle .support-row{padding:6px 24px 7px}
+ #battle #supportToggle{padding-top:9px}
+}
+@media(max-width:760px){#battle .fighter-info::before{bottom:-32px}}
+/* 03 HUD uses system Korean serif throughout its visible UI. */
+#battle,.battle-result{--ui-font:"AppleMyungjo","Batang","Noto Serif CJK KR",serif}
+#battle .command-guard{display:block;width:100%;min-height:31px;padding:4px;border:0;border-radius:0;background:transparent;color:#4e3244;font-size:18px;font-weight:600;text-align:left;text-shadow:0 1px #fff4d9}
+#battle .command-guard .key{font:10px var(--ui-font)}
+#battle .fighter-name b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+ #battle{--book-h:180px;--dock:258px}
+ #battle[data-support-open="true"]{--dock:354px}
+ #battle .command-page{display:flex;flex-direction:column;overflow:hidden}
+ #battle .combat-statusline{flex:none}
+ #battle .core-actions{flex:none;max-height:88px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity}
+ #battle .core-actions button{flex:none;scroll-snap-align:start}
+ #battle .command-guard{flex:none;min-height:44px;padding:3px 4px;background:#e5d5e6;border:1px solid #94769a;border-radius:5px;color:#4d3155;font-size:14px}
+ #battle .spell-page{overflow:hidden}
+ #battle #spellChoices{max-height:88px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity}
+ #battle .spell-card{scroll-snap-align:start}
+ #battle[data-rune-input="true"] .spell-page{overflow-y:auto}
+ #battle .support-row::after{top:-30px;bottom:-26px}
+}
+@media(max-width:760px){
+ #battle .fighter-name{display:block;line-height:1.25}
+ #battle .fighter-name b{display:inline;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+ #battle .fighter-name small{display:inline;margin-left:4px;white-space:normal}
+ #battle .support-row::after{top:-45px;bottom:-26px}
+ #battle .core-actions,#battle #spellChoices{scrollbar-width:thin;scrollbar-color:#a37da5 #ead9be}
+ #battle .section-label>span:first-child::after{content:' ↕';font-size:10px;letter-spacing:0}
+}
+@media(max-width:760px){
+ #battle .fighter-name b{display:block}
+ #battle .fighter-name small{display:block;margin:1px 0 0;white-space:normal}
+ #battle .fighter-info::before{top:-52px;bottom:-34px}
+ #battle[data-support-open="false"] .support-row{left:20%;right:20%;padding:0 10px}
+ #battle[data-support-open="false"] .support-row::after{inset:-12px -12px;background-image:url('../assets/ui/battle-warning-04.png')}
+ #battle[data-support-open="false"] #supportToggle{padding-top:0}
+}
+#battle #spellChoices{flex-wrap:nowrap}
+/* Match the actual 03 HUD typeface and weight, including buttons with inherited rules. */
+#battle,.battle-result{--hud-typeface:"AppleMyungjo","Batang","Noto Serif CJK KR",serif;font-family:var(--hud-typeface)!important}
+#battle button,#battle .fighter b,#battle #petBattle b,#battle #bl,.battle-result button{font-family:var(--hud-typeface)!important}
+#battle .core-actions button,#battle .command-guard,#battle #petBattle button,#battle .item-actions button{font-weight:700}
+#battle .spell-card[aria-pressed="true"] strong::after{content:none}
+@media(max-width:760px){
+ #battle[data-support-open="true"] #supportToggle{text-align:left;padding-left:20px}
+ #battle #petBattle .pet-battle-actions{gap:1px}
+ #battle #petBattle .pet-battle-actions button,#battle #petBattle button[id^="petbasic-"]{flex:1 1 0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+ #battle .item-actions{margin:0 10px}
+}
+@media(max-width:760px){
+ #battle[data-support-open="true"] #supportToggle{padding-left:0;font-size:11px}
+ #battle .item-actions{gap:3px}
+ #battle .item-actions button{white-space:normal;overflow-wrap:anywhere;line-height:1.2;font-size:10px;padding:3px 2px}
+}
+@media(min-width:1101px){#battle #petBattle .pet-unit{grid-template-columns:38px minmax(0,1fr) 210px}}
+/* Text sits inside the paper and button surfaces with usable breathing room. */
+#battle .fighter-info{padding:13px 30px 13px 38px}
+#battle .core-actions button,#battle .command-guard{padding:7px 9px}
+#battle .spell-card{padding:6px 7px}
+#battle #petBattle .pet-battle-actions button,#battle .item-actions button{padding:6px 7px}
+@media(max-width:760px){
+ #battle .fighter-info{padding:8px 16px 8px 24px}
+ #battle .core-actions button,#battle .command-guard{padding:7px 8px}
+ #battle .spell-card{padding:6px 5px}
+ #battle #petBattle .pet-battle-actions button,#battle .item-actions button{padding:6px 5px}
+}
+@media(max-width:760px){
+ #battle .core-actions button{font-size:12px;white-space:nowrap}
+ #battle .fighter-info::before{bottom:-40px}
+}

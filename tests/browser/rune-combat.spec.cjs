@@ -54,7 +54,7 @@ test('일반 명령·예약·동료 행동은 문양 입력을 정리하며 기�
 test('작은 화면·태블릿·모션 줄이기에서 강화 버튼/문양/취소/방어 조작',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await setup(page);
  for(const viewport of [{width:360,height:640},{width:390,height:844},{width:820,height:900}]){
-  await page.setViewportSize(viewport);await expect(page.locator('#runeCast')).toBeInViewport();
+  await page.setViewportSize(viewport);await page.locator('#runeCast').scrollIntoViewIfNeeded();await expect(page.locator('#runeCast')).toBeInViewport();
   if(viewport.width===390)await page.screenshot({path:'test-results/rune-combat-idle-mobile.png',fullPage:true});
   await page.locator('#runeCast').click();
   for(const id of ['focus','gather','release']){const button=page.locator(`[data-combat-rune="${id}"]`);await expect(button).toBeInViewport();const r=await button.boundingBox();expect(r.width).toBeGreaterThanOrEqual(44);expect(r.height).toBeGreaterThanOrEqual(44);}

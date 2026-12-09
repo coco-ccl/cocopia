@@ -103,7 +103,7 @@ function playSpellEffect(spell,empowered=false){
  for(let i=0;i<16;i++){const spark=document.createElement('i');spark.className='spell-spark';const a=i*Math.PI/8,r=40+(i%4)*15;spark.style.setProperty('--dx',Math.cos(a)*r+'px');spark.style.setProperty('--dy',Math.sin(a)*r+'px');layer.append(spark);}
  if(empowered){const chain=document.createElement('div');chain.className='rune-chain';chain.textContent='◇ ✦ ↗';chain.style.left=sx+'px';chain.style.top=sy+'px';layer.append(chain);}
  const impact=document.createElement('div');impact.className='spell-impact';layer.append(impact);
- battle.append(layer);$('pa').classList.add('cast-pulse');setTimeout(()=>{layer.remove();$('pa').classList.remove('cast-pulse');},1000);
+ battle.append(layer);$('pa').classList.add('cast-pulse');setTimeout(()=>{layer.remove();$('pa').classList.remove('cast-pulse');},1000);return layer;
 }
 
 function selectedSpell(){
@@ -127,7 +127,7 @@ function updateCombatDetails(){
   const spell=selectedSpell(), profile=CombatRules.profile(B.enemy), intent=CombatRules.intent(B.enemy,B.turns);
   $('enemyIntent').textContent=`다음: ${B.windup?B.windup.intent.label:intent.label}${intent.special&&!B.windup?' · 방어를 준비하세요!':''}`;
   const statuses=list=>Object.entries(list).map(([id,e])=>`${CombatRules.statusNames[id]} ${Math.ceil(e.remaining)}초`).join(' · ')||'없음';
-  $('combatStatus').textContent=[B.guard?'방어 중':'',Object.keys(B.playerStatus).length?'나: '+statuses(B.playerStatus):'',Object.keys(B.enemyStatus).length?'상대: '+statuses(B.enemyStatus):''].filter(Boolean).join(' · ');
+  setBattleText('combatStatus',[B.guard?'방어 중':'',Object.keys(B.playerStatus).length?'나: '+statuses(B.playerStatus):'',Object.keys(B.enemyStatus).length?'상대: '+statuses(B.enemyStatus):''].filter(Boolean).join(' · '));
   document.querySelectorAll('[data-spell]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.spell===spell?.id));
     button.disabled=!!B.resolving;
@@ -179,11 +179,12 @@ function playerAction(kind,runeCast=false){
   if(damage){
     const current=B; B.resolving=true;
     motion($('pa'),spell?'cast':'attack');
-    if(spell)playSpellEffect(spell,empowered);
+    const effect=spell?playSpellEffect(spell,empowered):null;
     announceBattleAction(label);
     $('bl').textContent=label+' 준비 중…';updateBattleUI();
     setTimeout(()=>{
       if(B!==current)return;
+      if(effect)effect.dataset.impact='true';
       if(B.enemy.lessonId==='runeBasics'&&spell?.id==='basic')B.lessonBasic=true;
       B.hp=Math.max(0,B.hp-damage);
       if(spell?.status)CombatRules.applyStatus(B.enemyStatus,spell.status);

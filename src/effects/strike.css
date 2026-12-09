@@ -1,0 +1,4 @@
+/* 지팡이와 적의 물리 타격은 마법의 충격 고리와 구분한다. */
+#battle .strike-fx[data-kind="attack"]::before{width:72px;height:5px;box-shadow:0 0 7px #fff0c9}
+#battle .strike-fx[data-kind="enemy"]::before{width:68px;height:8px;background:#ffd8bc;box-shadow:0 0 8px #dc9585}
+#battle .strike-fx[data-kind="spell"]::before{display:none}

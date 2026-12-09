@@ -6,6 +6,13 @@
 <title>별빛 마법학교 V19.1</title>
 <link rel="stylesheet" href="./src/game.css">
 <link rel="stylesheet" href="./src/battle.css">
+<link rel="stylesheet" href="./src/effects/strike.css">
+<link rel="stylesheet" href="./src/effects/rune.css">
+<link rel="stylesheet" href="./src/effects/fire.css">
+<link rel="stylesheet" href="./src/effects/ice.css">
+<link rel="stylesheet" href="./src/effects/earth.css">
+<link rel="stylesheet" href="./src/effects/starlight.css">
+<link rel="stylesheet" href="./src/effects/moonlight.css">
 </head>
 <body>
 <main>
@@ -142,8 +149,9 @@
               <div class="command-page">
                 <div class="combat-statusline"><div class="ready-block"><span id="readyText">마력을 모으는 중</span><div class="bar gauge"><i id="bgauge"></i></div></div><p id="combatStatus" role="status"></p></div>
                 <div class="core-actions">
-                  <button data-act="attack">지팡이 공격</button><button data-act="spell">마법 시전</button><button id="runeCast" class="hidden">문양 강화 <small>4 · MP 8</small></button><button data-act="guard">방어</button><button id="queueAction" aria-pressed="false">다음 행동 예약</button>
+                  <button data-act="attack">지팡이 공격</button><button data-act="spell">마법 시전</button><button id="runeCast" class="hidden">문양 강화 <small>4 · MP 8</small></button><button id="queueAction" aria-pressed="false">다음 행동 예약</button>
                 </div>
+                <button class="command-guard" data-act="guard">방어</button>
               </div>
               <div class="spell-page">
                 <div class="section-label"><span>마법</span><span id="spellPreview">마법을 선택하세요</span></div>
@@ -160,7 +168,7 @@
                 </section>
               </div>
             </div>
-            <div class="support-row"><div id="petBattle" class="pet-battle"></div><div class="item-actions"><button data-act="potion">회복 물약</button><button data-act="manaPotion">마나 물약</button><button data-act="capture">포획</button><button data-act="flee">도망</button></div></div>
+            <div class="support-row"><button id="supportToggle" aria-expanded="false" aria-controls="supportContents">동료 · 아이템 열기</button><div id="supportContents"><div id="petBattle" class="pet-battle"></div><div class="item-actions"><button data-act="potion">회복 물약</button><button data-act="manaPotion">마나 물약</button><button data-act="capture">포획</button><button data-act="flee">도망</button></div></div></div>
           </div>
           <div class="battle-footer"><div id="bl" class="battlelog" role="status"></div><p id="captureHint" class="combat-detail"></p></div>
         </div>

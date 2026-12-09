@@ -19,6 +19,7 @@ test('전투 무대 · 마법 예상 피해 · 데스크톱과 모바일 조작'
  await expect(page.locator('.battle-enter')).toHaveCount(0);
  await page.screenshot({path:'test-results/battle-redesign-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
+ await page.locator('#supportToggle').click();
  for(const command of ['attack','spell','guard','capture'])await expect(page.locator(`[data-act="${command}"]`)).toBeInViewport();
  await page.screenshot({path:'test-results/battle-redesign-mobile.png',fullPage:true});
  await page.locator('[data-act="attack"]').click();await settled(page);
@@ -68,6 +69,7 @@ test('작은 화면·태블릿과 모션 줄이기에서도 명령과 시전 가
  await page.emulateMedia({reducedMotion:'reduce'});await setup(page);
  for(const viewport of [{width:360,height:640},{width:820,height:900}]){
   await page.setViewportSize(viewport);
+  if(viewport.width===360)await page.locator('#supportToggle').click();
   for(const command of ['attack','spell','guard','capture'])await expect(page.locator(`[data-act="${command}"]`)).toBeInViewport();
  }
  await page.evaluate(()=>{B.hp=120;B.max=120;B.pg=100;B.eg=0;updateBattleUI();});

@@ -1,0 +1,4 @@
+/* 대지: 무게감 있는 돌과 사각 파편. */
+#battle .spell-fx[data-kind="earth"] .spell-shot{animation:spellshot .55s ease-in both,earthArc .55s ease-in both}
+#battle .spell-fx[data-kind="earth"] .spell-spark{border-radius:1px;rotate:25deg;width:9px;height:7px}
+@keyframes earthArc{0%,100%{translate:0 0}50%{translate:0 -20px}}
