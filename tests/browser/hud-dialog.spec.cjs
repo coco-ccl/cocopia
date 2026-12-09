@@ -162,6 +162,18 @@ test('열 개 지역의 지도 이름표는 지도 안에 남고 전체 이름�
  const rows=await page.evaluate(()=>Object.keys(zones).map(zone=>{s.zone=zone;updateUI();const label=document.querySelector('#hudZone'),map=document.querySelector('.mini-map-box'),a=label.getBoundingClientRect(),b=map.getBoundingClientRect();return {zone,name:zones[zone].name,title:label.title,left:a.left-b.left,right:b.right-a.right}}));
  expect(rows).toHaveLength(10);for(const row of rows){expect(row.title).toBe(row.name);expect(row.left).toBeGreaterThanOrEqual(0);expect(row.right).toBeGreaterThanOrEqual(0);}
 });
+for(const width of [1281,1440]){
+ test(`지도 그림이 프레임의 투명 창을 덮는다 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  const edges=await page.evaluate(()=>{
+   const frame=document.querySelector('.minimap-card').getBoundingClientRect(),map=document.querySelector('.mini-map-box').getBoundingClientRect();
+   return {left:(map.left-frame.left)/frame.width,right:(map.right-frame.left)/frame.width,top:(map.top-frame.top)/frame.height,bottom:(map.bottom-frame.top)/frame.height};
+  });
+  // The source artwork's central transparent opening reaches approximately 10.1–88.9% horizontally and 15–85% vertically.
+  expect(edges.left).toBeLessThan(.101);expect(edges.right).toBeGreaterThan(.889);
+  expect(edges.top).toBeLessThanOrEqual(.15);expect(edges.bottom).toBeGreaterThanOrEqual(.85);
+ });
+}
 for(const size of [{width:360,height:640},{width:390,height:844}]){
  test(`세로 카메라가 실제 터치 이동을 따라가고 좌표를 유지한다 ${size.width}`,async({browser})=>{
   const context=await browser.newContext({viewport:size,hasTouch:true,isMobile:true});const page=await context.newPage();

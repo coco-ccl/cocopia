@@ -630,7 +630,7 @@ header .hud-menu .menu-btn .icon{top:15%;width:36px!important;height:36px!import
 /* 지도 그림을 프레임의 투명 창에 맞추고 금테는 그림 위에 둔다. */
 @media(min-width:1281px){
  .hud-layer .minimap-card::before{z-index:1}
- .hud-layer .mini-map-box{left:11.5%;top:17%;width:77%;height:68%!important;border:0!important;border-radius:14%!important;box-shadow:none!important;z-index:0}
+ .hud-layer .mini-map-box{left:9.5%;top:15%;width:81%;height:71%!important;border:0!important;border-radius:12%!important;box-shadow:none!important;z-index:0}
  .hud-layer .mini-map-box .map-label{top:18px}
  /* 투명 여백을 뺀 실제 종이 면의 상하 경계를 기준으로 중앙 배치. */
  .hud-layer .quest-card{display:flex!important;flex-direction:column;justify-content:safe center;padding:clamp(24px,2.218cqw,31px) clamp(39px,3.32cqw,46px) clamp(30px,2.711cqw,38px)!important}
