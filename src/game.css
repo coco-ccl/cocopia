@@ -703,3 +703,15 @@ header .hud-menu .menu-btn .label{top:calc(61% + 2px)!important}
  .hud-layer .quest-card>*{position:relative;top:2px}
  .hud-status-main{position:relative;top:2px}
 }
+/* 그림 자체의 종이 면과 글자 잉크의 중심을 기준으로 맞춘다. */
+header .hud-menu .menu-btn .label{top:calc(61% + 3px)!important}
+.hud-layer .quest-card button,.field-touch-actions button{padding-top:9px!important;padding-bottom:13px!important}
+@media(min-width:1281px){
+ .hud-layer .quest-card{padding-left:clamp(49px,4.04cqw,56px)!important;padding-right:clamp(37px,3.18cqw,44px)!important}
+ .hud-status-main{left:4px;top:6px}
+}
+@media(max-width:760px){
+ header .hud-menu .menu-btn .label{top:calc(61% - 1px)!important}
+ .hud-layer .quest-card button,.field-touch-actions button{padding-top:11px!important;padding-bottom:11px!important}
+ .hud-status-main{top:4px}
+}

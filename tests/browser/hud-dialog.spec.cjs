@@ -82,7 +82,12 @@ for(const size of [{width:1440,height:1000},{width:360,height:640},{width:390,he
   expect(result.title.bottom).toBeLessThanOrEqual(result.subtitle.top);
   const relativeCenter=((result.title.top+result.title.bottom)/2-result.titleFrame.top)/result.titleFrame.height;
   expect(relativeCenter).toBeGreaterThan(.36);expect(relativeCenter).toBeLessThan(.58);
-  for(const {button,icon,label} of result.menus){expect(label.top-icon.bottom).toBeGreaterThanOrEqual(mobile?1:2);expect(label.left).toBeGreaterThan(button.left);expect(label.right).toBeLessThan(button.right);}
+  for(const {button,icon,label} of result.menus){
+   expect(label.top-icon.bottom).toBeGreaterThanOrEqual(mobile?1:2);expect(label.left).toBeGreaterThan(button.left);expect(label.right).toBeLessThan(button.right);
+   // The paper nameplate is in the lower part of the illustrated button.
+   const center=((label.top+label.bottom)/2-button.top)/button.height;
+   expect(center).toBeGreaterThan(.68);expect(center).toBeLessThan(.74);
+  }
   if(result.mapVisible){expect(result.mapTitle.bottom).toBeLessThanOrEqual(result.mapLabel.top);expect(result.mapImage.top).toBeLessThan(result.mapLabel.top);}
   if(mobile){expect(result.log.top).toBeGreaterThan(result.field.top);expect(result.log.bottom).toBeLessThanOrEqual(result.field.bottom);}
   await context.close();
