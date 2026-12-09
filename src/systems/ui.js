@@ -16,7 +16,7 @@ function updateUI(){
   $('quest').textContent = missions[s.quest] + (s.quest===2 ? ` (${s.kills}/3)` : '');
 
   if($('hudPortrait')) {const n=$('hudPortrait');if(n.dataset.element!==s.element+':'+s.appearance){n.innerHTML=portraitSvg('player');n.dataset.element=s.element+':'+s.appearance;}}
-  if($('hudName')) $('hudName').textContent = s.name;
+  if($('hudName')) { $('hudName').textContent = s.name; $('hudName').title = s.name; }
   if($('hudLevel')) $('hudLevel').textContent = `Lv. ${s.level} · ${el.label} 마법사`;
   if($('hudHealth')) $('hudHealth').style.width = s.hp + '%';
   if($('hudMana')) $('hudMana').style.width = (s.mp*2) + '%';
@@ -29,7 +29,7 @@ function updateUI(){
   if($('hudPotion')) $('hudPotion').textContent = `물약 ${s.potions}`;
   if($('hudQuestDesc')) $('hudQuestDesc').textContent = missions[s.quest];
   if($('hudQuestProgress')) $('hudQuestProgress').textContent = s.quest===2 ? `슬라임 처치 진행도: ${s.kills}/3` : `현재 위치: ${zones[s.zone].name}`;
-  if($('hudZone')) $('hudZone').textContent = zones[s.zone].name;
+  if($('hudZone')) { $('hudZone').textContent = zones[s.zone].name; $('hudZone').title = zones[s.zone].name; }
   if($('mapDot')){
     const dots = { school:[96,52], class:[54,34], forest:[156,74], cave:[174,95] };
     const pos = dots[s.zone] || [96,52];

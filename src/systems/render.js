@@ -136,6 +136,18 @@ function outlinedText(t,x,y,size,color='#fff2d2'){
   ctx.font=`bold ${size}px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#314037'; ctx.strokeText(t,x,y); ctx.fillStyle=color; ctx.fillText(t,x,y);
 }
 
+// Field labels remain in logical coordinates; their decoration has no hit area.
+function fieldPlaque(text,x,y,size=12){
+  ctx.save();
+  ctx.font=`bold ${size}px "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif`;
+  const width=Math.min(FIELD_W-8,Math.ceil(ctx.measureText(text).width)+18),height=size+8;
+  const left=Math.max(4,Math.min(FIELD_W-width-4,x-width/2));
+  ctx.beginPath();ctx.roundRect(left,y-height/2,width,height,5);
+  ctx.fillStyle='#fff1d5';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='#a7824c';ctx.stroke();
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#4b3c45';ctx.fillText(text,left+width/2,y,width-10);
+  ctx.restore();
+}
+
 const sdSprites = Object.fromEntries(Object.entries({"fire": "./assets/sprites/fire.webp", "ice": "./assets/sprites/ice.webp", "earth": "./assets/sprites/earth.webp", "principal": "./assets/sprites/principal.webp", "teacher": "./assets/sprites/teacher.webp", "guardian": "./assets/sprites/guardian.webp"}).map(([k,v])=>{const img=new Image();img.src=v;return [k,img]}));
 const pixelStudents=Object.fromEntries(Object.entries({fire:'./assets/sprites/fire-pixel.png',ice:'./assets/sprites/ice-pixel.png',earth:'./assets/sprites/earth-pixel.png'}).map(([key,src])=>{const image=new Image();image.src=src;return [key,image];}));
 // Opaque foot baselines measured per frame inside each source cell.
@@ -235,10 +247,12 @@ function drawEnemy(o){
 }
 
 function drawDoor(o){
-  ellipse(o.x,o.y,38,18,'#31453a88');
-  ellipse(o.x,o.y,31,12,'#ecd38d');
-  outlinedText('➜', o.x, o.y+5, 22, '#fffef1');
-  outlinedText(o.name, o.x, o.y+34, 13, '#fff0ca');
+  ctx.save();
+  ellipse(o.x,o.y,29,14,'#b4905a');
+  ellipse(o.x,o.y-1,26,11,'#fff0ce');
+  ctx.font='bold 19px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#5a4955';ctx.fillText('➜',o.x,o.y);
+  ctx.restore();
+  fieldPlaque(o.name,o.x,o.y+31,11);
 }
 
 const art = {}; for(const [k,v] of Object.entries({"school": "./assets/backgrounds/school.webp", "class": "./assets/backgrounds/class.webp", "forest": "./assets/backgrounds/forest.webp", "cave": "./assets/backgrounds/cave.webp"})){const img=new Image();img.src=v;art[k]=img;}
@@ -249,17 +263,16 @@ function drawScene(){
   else if(s.zone==='forest') drawForestBackground();
   else drawCaveBackground();
 
-  ctx.fillStyle='#102030bb'; ctx.fillRect(0,0,FIELD_W,34);
-  outlinedText(zones[s.zone].name, FIELD_W/2, 24, 16, '#f8e2ba');
+  fieldPlaque(zones[s.zone].name, FIELD_W/2, 17, 12);
 
   const list = [...visibleObjects(), ...petTrail.map((p,i)=>({type:'pet',x:p.x,y:p.y,pet:activePets()[i]})).filter(o=>o.pet), {type:'player', x:s.px, y:s.py, name:s.name}].sort((a,b)=>a.y-b.y);
   for(const o of list){
     if(o.type==='player'){
       if(!drawSD(o)) drawCharacter(o.x,o.y,elements[s.element].color,'★',true);
-      outlinedText(s.name,o.x,o.y+24,12,'#fff0ca');
+      fieldPlaque(s.name,o.x,o.y+24,11);
     } else if(o.type==='npc'){
       if(!drawSD(o)) drawCharacter(o.x,o.y,o.color,o.icon,false);
-      outlinedText(o.name,o.x,o.y+26,13,'#fff0ca');
+      fieldPlaque(o.name,o.x,o.y+26,11);
       if((o.id==='principal'&&[0,5].includes(s.quest)) || (o.id==='teacher'&&s.quest===1) || (o.id==='guardian'&&s.quest===3)){
         outlinedText('!',o.x,o.y-88,24,'#ffe48e');
       }

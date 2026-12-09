@@ -61,3 +61,97 @@ for(const size of [{width:360,height:640},{width:390,height:844}]){
   await context.close();
  });
 }
+for(const size of [{width:1440,height:1000},{width:360,height:640},{width:390,height:844}]){
+ test(`제목·메뉴·지도 그림과 글자 배치 ${size.width}`,async({browser})=>{
+  const mobile=size.width<500;
+  const context=await browser.newContext({viewport:size,hasTouch:mobile,isMobile:mobile});
+  const page=await context.newPage();await page.goto('/');await page.locator('#ma button').first().click();
+  const result=await page.evaluate(()=>{
+   const rect=e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
+   const text=e=>{const range=document.createRange();range.selectNodeContents(e);return rect({getBoundingClientRect:()=>range.getBoundingClientRect()})};
+   const titleFrame=rect(document.querySelector('header>div:first-child'));
+   const title=text(document.querySelector('header h1')),subtitle=rect(document.querySelector('header small'));
+   const menus=[...document.querySelectorAll('header .hud-menu button')].map(b=>({button:rect(b),icon:rect(b.querySelector('.icon')),label:rect(b.querySelector('.label'))}));
+   const map=document.querySelector('.minimap-card');
+   return {titleFrame,title,subtitle,menus,mapVisible:getComputedStyle(map).display!=='none',mapTitle:rect(map.querySelector('h3')),mapImage:rect(map.querySelector('.mini-map-box')),field:rect(document.querySelector('#field')),log:rect(document.querySelector('#hudLog'))};
+  });
+  expect(result.title.left).toBeGreaterThan(result.titleFrame.left+result.titleFrame.width*.2);
+  expect(result.title.right).toBeLessThan(result.titleFrame.right-result.titleFrame.width*.2);
+  expect(result.title.bottom).toBeLessThanOrEqual(result.subtitle.top);
+  const relativeCenter=((result.title.top+result.title.bottom)/2-result.titleFrame.top)/result.titleFrame.height;
+  expect(relativeCenter).toBeGreaterThan(.36);expect(relativeCenter).toBeLessThan(.58);
+  for(const {button,icon,label} of result.menus){expect(label.top-icon.bottom).toBeGreaterThanOrEqual(mobile?1:2);expect(label.left).toBeGreaterThan(button.left);expect(label.right).toBeLessThan(button.right);}
+  if(result.mapVisible){expect(result.mapTitle.bottom).toBeLessThan(result.mapImage.top);}
+  if(mobile){expect(result.log.top).toBeGreaterThan(result.field.top);expect(result.log.bottom).toBeLessThanOrEqual(result.field.bottom);}
+  await context.close();
+ });
+}
+for(const width of [800,1024,1281,1440]){
+ test(`별빛 숲 출입구가 HUD에 가려지지 않음 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  const exposed=await page.evaluate(()=>{
+   const canvas=document.querySelector('#field'),box=canvas.getBoundingClientRect(),door=zones.school.objects.find(o=>o.id==='forest');
+   return [-18,0,18].map(offset=>{const x=box.left+door.x/960*box.width,y=box.top+(door.y+offset)/580*box.height;return document.elementFromPoint(x,y)===canvas});
+  });
+  expect(exposed).toEqual([true,true,true]);
+ });
+}
+
+test('큰 화면에서 상태·지도·목표판은 필드 너비에 비례한다',async({page})=>{
+ const samples=[];
+ for(const width of [1281,1440]){
+  await page.setViewportSize({width,height:1000});await page.goto('/');
+  if(await page.locator('#modal').isVisible()) await page.locator('#ma button').first().click();
+  samples.push(await page.evaluate(()=>{const width=s=>document.querySelector(s).getBoundingClientRect().width;return {field:width('#field'),status:width('.hud-status'),map:width('.minimap-card'),quest:width('.quest-card')}}));
+ }
+ for(const key of ['status','map','quest']){expect(samples[1][key]).toBeGreaterThan(samples[0][key]);expect(Math.abs(samples[0][key]/samples[0].field-samples[1][key]/samples[1].field)).toBeLessThan(.015);}
+});
+for(const width of [800,1024,1280]){
+ test(`태블릿 HUD는 필드 밖에 놓이고 버튼이 늘어나지 않음 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  const layout=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {field:r('#field').toJSON(),quest:r('.quest-card').toJSON(),status:r('.hud-status').toJSON(),button:r('#guideHud').toJSON(),bar:r('.hud-status .bar').toJSON()}});
+  expect(layout.quest.top).toBeGreaterThanOrEqual(layout.field.bottom);expect(layout.status.top).toBeGreaterThanOrEqual(layout.field.bottom);
+  expect(layout.quest.right).toBeLessThanOrEqual(layout.status.left+1);expect(layout.button.width).toBeLessThanOrEqual(150);expect(layout.button.height).toBeGreaterThanOrEqual(44);expect(layout.bar.width).toBeLessThanOrEqual(120);
+ });
+}
+for(const width of [360,1281,1440]){
+ test(`긴 이름·자원 0·상세 정보의 상태판 배치 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  await page.evaluate(()=>{s.name='별빛마법학교에서온아주긴이름';s.hp=0;s.mp=0;updateUI()});
+  const name=page.locator('#hudName');await expect(name).toHaveAttribute('title','별빛마법학교에서온아주긴이름');
+  await expect(page.locator('#hudHpText')).toHaveText('0/100');await expect(page.locator('#hudMpText')).toHaveText('0/50');
+  const before=await page.locator('.hud-status').boundingBox();await page.locator('.hud-details summary').click();
+  await expect(page.locator('#hudExpText')).toBeVisible();await expect(page.locator('#hudMoney')).toBeVisible();
+  const after=await page.locator('.hud-status').boundingBox();
+  if(width>=1281) expect(after.height).toBeCloseTo(before.height,0);
+  const result=await page.evaluate(()=>{let box=document.querySelector('.hud-status-main').getBoundingClientRect();let name=document.querySelector('#hudName').getBoundingClientRect();let hp=document.querySelector('#hudHpText').getBoundingClientRect();let mp=document.querySelector('#hudMpText').getBoundingClientRect();return {inside:name.right<=box.right+1&&hp.right<=box.right+1&&mp.right<=box.right+1}});
+  expect(result.inside).toBe(true);
+ });
+}
+for(const width of [360,390,800,1281,1440]){
+ test(`모든 목표 단계의 텍스트와 버튼 안전 영역 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  const rows=await page.evaluate(()=>Array.from({length:14},(_,phase)=>{
+   s.quest=phase;s.spells=[];updateUI();
+   const card=document.querySelector('.quest-card'),box=card.getBoundingClientRect();
+   const inside=element=>{const range=document.createRange();range.selectNodeContents(element);const r=range.getBoundingClientRect();return {left:r.left-box.left,right:box.right-r.right,top:r.top-box.top,bottom:box.bottom-r.bottom}};
+   const buttons=[...card.querySelectorAll('button')].map(button=>{const range=document.createRange();range.selectNodeContents(button);const r=range.getBoundingClientRect(),b=button.getBoundingClientRect();return {left:r.left-b.left,right:b.right-r.right,top:r.top-b.top,bottom:b.bottom-r.bottom,width:b.width,height:b.height}});
+   return {phase,overflow:card.scrollHeight-card.clientHeight,text:inside(document.querySelector('#hudQuestDesc')),buttons};
+  }));
+  for(const row of rows){expect(row.overflow,`단계 ${row.phase}`).toBeLessThanOrEqual(1);for(const edge of ['left','right','top','bottom'])expect(row.text[edge],`단계 ${row.phase} ${edge}`).toBeGreaterThanOrEqual(4);for(const button of row.buttons){for(const edge of ['left','right'])expect(button[edge],`단계 ${row.phase} 버튼 ${edge}`).toBeGreaterThanOrEqual(Math.max(8,button.width*.1));for(const edge of ['top','bottom'])expect(button[edge],`단계 ${row.phase} 버튼 ${edge}`).toBeGreaterThanOrEqual(Math.max(8,button.height*.18));}}
+ });
+}
+for(const width of [360,800,1281,1440]){
+ test(`에피소드 부제가 제목표를 벗어나지 않음 ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+  for(const phase of [0,7]){
+   const space=await page.evaluate(phase=>{s.quest=phase;s.spells=[];updateUI();const e=document.querySelector('header small'),range=document.createRange();range.selectNodeContents(e);const text=range.getBoundingClientRect(),box=e.getBoundingClientRect();return {left:text.left-box.left,right:box.right-text.right}},phase);
+   expect(space.left).toBeGreaterThanOrEqual(2);expect(space.right).toBeGreaterThanOrEqual(2);
+  }
+ });
+}
+test('열 개 지역의 지도 이름표는 지도 안에 남고 전체 이름을 보존한다',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/');await page.locator('#ma button').first().click();
+ const rows=await page.evaluate(()=>Object.keys(zones).map(zone=>{s.zone=zone;updateUI();const label=document.querySelector('#hudZone'),map=document.querySelector('.mini-map-box'),a=label.getBoundingClientRect(),b=map.getBoundingClientRect();return {zone,name:zones[zone].name,title:label.title,left:a.left-b.left,right:b.right-a.right}}));
+ expect(rows).toHaveLength(10);for(const row of rows){expect(row.title).toBe(row.name);expect(row.left).toBeGreaterThanOrEqual(0);expect(row.right).toBeGreaterThanOrEqual(0);}
+});

@@ -593,5 +593,26 @@
     "width": 2172,
     "height": 724,
     "sha256": "ef026ffd892e0ee3e6a421839610431ee4dcd154b1f0cb958c8f2fd2dbbed538"
+  },
+  {
+    "path": "assets/ui/garden-menu-plaque.png",
+    "mime": "image/png",
+    "width": 1312,
+    "height": 1199,
+    "sha256": "edb87acee81cddc5c7384ce9ad5e6e0a2dc4477d81d3e8f75842ce9b1fcdcc3a"
+  },
+  {
+    "path": "assets/ui/garden-action-light.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "9fc37aa875bb9eb005f6bd5757d643db9e5e6ab833ed54b178106e70952e0b8e"
+  },
+  {
+    "path": "assets/ui/garden-map-title.png",
+    "mime": "image/png",
+    "width": 2172,
+    "height": 724,
+    "sha256": "cab3bde4384076eb56d288f2a88da41a70e0548f2ba2abfde9eb651dbb303761"
   }
 ]

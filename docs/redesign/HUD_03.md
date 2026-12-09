@@ -33,12 +33,17 @@ Playwright가 신규 게임에서 실제 클릭/탭으로 속성 선택, 목표 
 | 상태 | `assets/ui/garden-status.png` | 초상 원형 틀과 별 리본, 아이보리 상태 영역, 투명 바깥 |
 | 지도 | `assets/ui/garden-map-frame.png` | 가운데가 빈 지도 테두리와 모서리 꽃, 투명 바깥 |
 | 목표 | `assets/ui/garden-quest.png` | 별 리본과 꽃이 달린 빈 양피지 테두리, 투명 바깥 |
-| 메뉴 버튼 | `assets/ui/garden-menu-badge.png` | 빈 청보라 방패형 금테 배지, 투명 바깥 |
+| 메뉴 버튼 | `assets/ui/garden-menu-plaque.png` | 둥근 청보라 배지와 빈 아이보리 명찰, 투명 바깥 |
 | 메뉴 그림 | `assets/ui/garden-menu-icons.png` | 두루마리·가방·책·나침반·발바닥·톱니 수채화 한 줄, 글자 없음 |
-| 행동 버튼 | `assets/ui/garden-action.png` | 청보라 타원형 금테 버튼, 빈 중앙, 투명 바깥 |
+| 행동 버튼 | `assets/ui/garden-action.png`, `assets/ui/garden-action-light.png` | 청보라 주 버튼과 아이보리 보조 버튼, 금테·빈 중앙·투명 바깥 |
+| 지도 제목 | `assets/ui/garden-map-title.png` | 왼쪽 별과 금테가 있는 빈 양피지 표찰 |
 
 이미지 생성 시 전체 공통 지시: 첨부된 정원 HUD 시안의 동화풍 수채화와 금빛, 원작 IP·텍스트 없이 독립 게임 UI 에셋. 각 파일의 MIME·크기·SHA256은 manifest에 기록한다. CSS에 사용한 에셋도 오프라인 단일 HTML에 포함한다. 시스템 명조 계열은 제목, 고딕은 본문·버튼에 사용하며 실제 폰트는 운영체제에 따라 달라진다.
 
 동일 신규 게임·Chrome DPR 1 자동화 캡처: [PC](hud03/pc-storybook.png), [360](hud03/360-storybook.png), [390](hud03/390-storybook.png). 실기기와 Safari/Firefox는 미검증이다. 필드 배경과 출입구 표식은 기존 에셋과 좌표를 유지하므로 시안의 새로 그린 정원 및 출입구와 완전히 같지는 않다. 모바일에서는 필드를 화면 너비에 맞추고 목표·상태를 축약한 종이 카드로 표시한다. 360×640 신규 게임에서 목표·HP/MP와 두 조작 버튼이 한 화면에 들어온다. 긴 목표나 상세 정보를 펼칠 때는 스크롤할 수 있다. 버튼 텍스트는 그림 테두리 안쪽에 여백을 두고 터치 영역은 44px 이상이다.
 
 검사: `npm run check`, `npm test` 22개, `npm run build` 통과. 구성 요소 교체 후 전체 `npm run test:e2e` 56개 통과. 이후 모바일 축약과 글자 여백을 조정하고 HUD·외형·오프라인 검사 8개를 다시 실행해 모두 통과했다. 새 360·390 검사는 필드 너비, 카드 높이, 화면 내 상태와 버튼 글자 여백을 검사한다.
+
+2026-12-09 후속 시안 대조와 반응형 개선: [독립 디자인 검토 및 남은 차이](HUD_REVIEW_03.md).
+
+후속 검토에서는 제목 수직 중심, 메뉴 그림과 이름표 간격, 상태 바와 펼친 상세 정보, 14개 목표 단계의 텍스트·버튼 여백을 보정했다. 원본 정원 배경 이미지는 유지한다.

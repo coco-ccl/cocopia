@@ -216,7 +216,7 @@ header button{padding:12px 18px!important;border-radius:16px!important;backgroun
 .fighter{padding:16px 14px!important;border-radius:24px!important;background:linear-gradient(180deg,#1c3235dd,#102325e1)!important;border:1px solid #d3b4768e!important}
 .fighter b{font-family:var(--title-font)!important;font-size:22px!important;color:#ffe4ab!important}
 .battlelog{font-family:var(--ui-font)!important;border-radius:14px!important;padding:12px 14px!important;font-size:15px!important}
-@media (max-width:1100px){
+@media (max-width:1280px){
   .quest-card{width:286px!important;top:162px!important}
   .minimap-card{width:240px!important}
   .hud-status{max-width:320px!important;min-width:0!important}
@@ -480,3 +480,149 @@ header .hud-menu button:focus-visible,.hud-layer .quest-card button:focus-visibl
  .hud-status .stat-row b{min-width:0;font-size:11px!important}
  .hud-details summary{min-height:24px!important}
 }
+
+/* 제목과 메뉴의 실제 그림 영역에 맞춘 글자 배치. */
+header>div:first-child{position:relative;justify-content:flex-start}
+header h1{position:absolute;left:20%;right:20%;top:38%;margin:0!important;text-align:center;font-size:25px!important;line-height:1.15!important}
+header small{position:absolute;left:14%;right:14%;top:80%;text-align:center;font-size:10px!important;line-height:1.2!important}
+header .hud-menu .menu-btn{gap:4px!important;padding:13px 7px 18px!important}
+header .hud-menu .menu-btn .icon{width:32px!important;height:32px!important;flex-basis:32px}
+header .hud-menu .menu-btn .label{font-size:11px!important;line-height:1.1!important}
+/* 지도 이미지와 제목표를 프레임 내부에 독립적으로 배치한다. */
+.hud-layer .minimap-card h3{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:auto;min-width:94px;padding:4px 12px!important;background:#f8ebd3!important;border:1px solid #c4a166;border-radius:12px;color:#594154!important;box-shadow:0 1px 2px #6c523c55;white-space:nowrap;z-index:2}
+.hud-layer .mini-map-box{position:absolute!important;left:13%;top:27%;width:74%;height:55%!important;margin:0!important}
+.hud-layer .mini-map-box .map-label{top:4px;left:50%;transform:translateX(-50%);max-width:96%;font-size:10px!important;padding:2px 6px!important;white-space:nowrap}
+@media(max-width:760px){
+ header>div:first-child{height:52px}
+ header h1{top:35%;font-size:18px!important}
+ header small{top:78%;font-size:8px!important}
+ header .hud-menu .menu-btn{gap:2px!important;padding:6px 2px 10px!important}
+ header .hud-menu .menu-btn .icon{width:20px!important;height:20px!important;flex-basis:20px}
+ header .hud-menu .menu-btn .label{font-size:9px!important}
+}
+/* 시안의 종이 표찰과 메뉴 안쪽 간격. */
+header small{top:79%;left:20%;right:20%;padding:2px 6px;border:1px solid #c7a77a;border-radius:8px;background:#f8ead7;box-shadow:0 1px 2px #96775444;font-size:11px!important}
+header .hud-menu .menu-btn{background-size:125% 125%!important;gap:3px!important;padding:11px 7px 16px!important}
+header .hud-menu .menu-btn .icon{width:36px!important;height:36px!important;flex-basis:36px}
+header .hud-menu .menu-btn .label{min-width:32px;padding:1px 4px;border:1px solid #d2b37d;border-radius:5px;background:#f7e8cc;color:#4b3d53!important;text-shadow:none;font-size:11px!important;line-height:1.15!important}
+.hud-layer .minimap-card h3{top:11px;min-width:104px;border-radius:6px;background:#f7ead3!important;font-weight:700}
+.hud-layer .mini-map-box{top:29%;height:53%!important}
+.hud-layer .mini-map-box .map-label{font-size:11px!important;background:#fff5e5ee!important;color:#514337!important}
+@media(min-width:761px){
+ .hud-layer .quest-title{font-size:16px!important}
+ .hud-layer .quest-desc{font-size:13px!important;line-height:1.5!important}
+ .hud-layer .quest-progress{font-size:12px!important}
+ .hud-layer .quest-card button{font-size:11px!important}
+}
+@media(max-width:760px){
+ header small{top:76%;left:20%;right:20%;padding:1px 3px;font-size:8px!important;line-height:1.2!important}
+ header .hud-menu .menu-btn{background-size:120% 120%!important;gap:2px!important;padding:5px 2px 9px!important}
+ header .hud-menu .menu-btn .icon{width:23px!important;height:23px!important;flex-basis:23px}
+ header .hud-menu .menu-btn .label{min-width:25px;padding:0 2px;font-size:9px!important;line-height:1.2!important}
+ .hud-layer .floating-log{position:absolute!important;top:calc(60.4167vw - 38px)!important;bottom:auto!important;left:50%!important;right:auto!important;width:max-content;min-width:0;max-width:calc(100% - 20px);padding:4px 9px!important;font-size:11px!important;line-height:1.3;color:#fff8e8!important;text-shadow:0 1px 2px #261d26;background:#312934e8!important;box-shadow:none!important}
+}
+.hud-layer .minimap-card h3{background:linear-gradient(180deg,#fff4df,#ead5b3)!important;border:1px solid #b99159;box-shadow:inset 0 0 0 1px #fff7e9,0 1px 2px #70503755}
+@media(min-width:761px){.hud-layer .quest-card{top:145px!important;max-height:205px;overflow:auto!important}}
+@media(max-width:760px){header .hud-menu .menu-btn .icon{width:21px!important;height:21px!important;flex-basis:21px}header .hud-menu .menu-btn .label{font-size:10px!important}}
+@media(min-width:761px) and (max-width:1280px){.hud-layer .quest-card{top:auto!important;bottom:0!important}}
+/* 목표판의 실제 내용과 프레임을 함께 보존한다. */
+@media(min-width:1281px){
+ .hud-layer .minimap-card{top:0!important;height:155px}
+ .hud-layer .mini-map-box{top:31%;height:53%!important}
+ .hud-layer .quest-card{top:130px!important;min-height:230px;max-height:230px;padding-top:37px!important;padding-bottom:25px!important;overflow:auto!important}
+ .hud-layer .quest-title{margin-bottom:3px!important}
+ .hud-layer .quest-desc{margin-bottom:4px!important}
+ .hud-layer .quest-progress{margin-bottom:4px!important}
+}
+.hud-layer .quest-card #hudInteractBtn{position:relative;isolation:isolate;background:none!important;filter:none!important;color:#51435c!important}
+.hud-layer .quest-card #hudInteractBtn::before{content:'';position:absolute;inset:0;z-index:-1;background:url('../assets/ui/garden-action.png') center / 100% 100% no-repeat;filter:grayscale(1) sepia(.55) saturate(.7) brightness(1.35);pointer-events:none}
+/* 태블릿도 필드 위에 큰 카드를 올리지 않는다. */
+@media(min-width:761px) and (max-width:1280px){
+ .stage{overflow:visible;border-radius:10px}
+ .stage::before,.stage::after{display:none}
+ .stage canvas{border-radius:7px 7px 0 0}
+ .hud-layer{position:static;display:flex;flex-direction:column;gap:4px;padding:6px;background:#f7ecdc;pointer-events:auto;border-radius:0 0 8px 8px}
+ .hud-layer .hud-top{position:static!important;display:flex;flex-direction:column!important}
+ .hud-layer .quest-card,.hud-layer .hud-status{background:linear-gradient(145deg,#fff7e7,#f0dfc5)!important;border:1px solid #c5a16e!important;border-radius:10px!important;box-shadow:inset 0 0 0 2px #fff9e9!important}
+ .hud-layer .quest-card::before,.hud-layer .hud-status::before{display:none!important}
+ .hud-layer .quest-card{position:relative!important;top:auto!important;bottom:auto!important;right:auto!important;left:auto!important;order:-1;width:100%!important;max-height:none;min-height:0;padding:8px 12px!important;overflow:visible!important}
+ .hud-layer .quest-card h3{font-size:13px!important;margin:0 0 3px!important}
+ .hud-layer .quest-title{font-size:14px!important;margin:0 0 3px!important}
+ .hud-layer .quest-desc,.hud-layer .quest-progress{font-size:12px!important;line-height:1.3!important;margin:0 0 3px!important}
+ .hud-layer .quest-card button{min-height:44px;font-size:11px!important}
+ .hud-layer .hud-status{width:100%!important;max-width:none!important;min-height:0;padding:7px 12px!important;gap:9px!important;align-items:center}
+ .hud-layer .hud-status .portrait-frame{width:40px!important;height:40px!important;margin:0!important;border:1px solid #c8aa79!important}
+ .hud-status-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 8px;align-items:center}
+ .hud-layer .hud-name{font-size:15px!important;margin:0!important}
+ .hud-layer .hud-sub{font-size:11px!important;margin:0!important;text-align:right}
+ .hud-status .stat-row{gap:4px!important;margin:0!important;font-size:11px!important}
+ .hud-status .stat-row span{width:auto!important;font-size:12px!important}
+ .hud-status .stat-row b{min-width:0;font-size:11px!important}
+ .hud-details{grid-column:1 / -1}.hud-details summary{min-height:24px!important}
+ .hud-layer .minimap-card,.hud-layer .quickbar,.hud-layer .save-pill{display:none!important}
+ .hud-layer .floating-log{position:absolute!important;top:calc(60.4167vw - 64px)!important;bottom:auto!important;left:50%!important;right:auto!important;min-width:0;max-width:calc(100% - 20px);padding:4px 9px!important;font-size:11px!important;background:#312934e8!important;color:#fff8e8!important}
+}
+/* 넓은 화면의 HUD도 캔버스 크기를 기준으로 함께 축소한다. */
+.stage{container-type:inline-size}
+@media(min-width:1281px){
+ .hud-layer .hud-status{width:clamp(240px,23.6cqw,330px)!important;max-width:330px!important;min-height:clamp(150px,13.6cqw,190px);padding:clamp(28px,2.72cqw,38px) clamp(25px,2.43cqw,34px) clamp(30px,3cqw,42px) clamp(30px,3cqw,42px)!important;gap:clamp(8px,1.07cqw,15px)!important}
+ .hud-layer .hud-status .portrait-frame{width:clamp(56px,5.43cqw,76px)!important;height:clamp(56px,5.43cqw,76px)!important}
+ .hud-layer .hud-name{font-size:clamp(16px,1.43cqw,20px)!important}
+ .hud-layer .minimap-card{width:clamp(170px,15.43cqw,216px)!important;height:clamp(120px,11.07cqw,155px);padding:clamp(20px,2cqw,28px) clamp(20px,1.93cqw,27px)!important}
+ .hud-layer .quest-card{width:clamp(235px,22.14cqw,310px)!important;top:clamp(75px,8.57cqw,120px)!important;min-height:clamp(180px,16.43cqw,230px);max-height:clamp(180px,16.43cqw,230px);padding:clamp(28px,2.64cqw,37px) clamp(28px,3.07cqw,43px) clamp(18px,1.79cqw,25px) clamp(35px,3.57cqw,50px)!important}
+ .hud-layer .quest-card button{padding-left:clamp(6px,1.14cqw,16px)!important;padding-right:clamp(6px,1.14cqw,16px)!important}
+}
+/* 시안의 청보라 배지와 종이 명찰은 하나의 온전한 그림이다. */
+header .hud-menu .menu-btn{position:relative;background-image:url('../assets/ui/garden-menu-plaque.png')!important;background-size:100% 100%!important;padding:0!important}
+header .hud-menu .menu-btn .icon{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:32px!important;height:32px!important}
+header .hud-menu .menu-btn .label{position:absolute;top:61%;left:50%;transform:translateX(-50%);background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#4b3d53!important;font-size:11px!important}
+.hud-layer .minimap-card h3{top:7px;min-width:120px;height:34px;display:flex;align-items:center;justify-content:center;padding:0 10px 0 22px!important;background:url('../assets/ui/garden-map-title.png') center / 100% 100% no-repeat!important;border:0!important;border-radius:0;box-shadow:none}
+.hud-layer .quest-card #hudInteractBtn{background:url('../assets/ui/garden-action-light.png') center / 100% 100% no-repeat!important;color:#51435c!important}
+.hud-layer .quest-card #hudInteractBtn::before{display:none}
+@media(max-width:760px){
+ header .hud-menu .menu-btn .icon{top:16%;width:20px!important;height:20px!important}
+ header .hud-menu .menu-btn .label{top:61%;font-size:10px!important;line-height:1.15!important}
+}
+@media(min-width:761px) and (max-width:1280px){
+ .hud-layer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .hud-layer .quest-card{order:0}
+ .hud-layer .quest-card .mini-actions{max-width:300px}
+ .hud-status .stat-row .bar{max-width:120px}
+}
+/* 양피지 위 HP/MP 막대: 금빛 테두리와 부드러운 수채화색. */
+.hud-status .bar{height:11px!important;border:1px solid #ae8b60!important;border-radius:999px!important;background:#dfcfb4!important;box-shadow:inset 0 1px 2px #836b4b44!important}
+.hud-status .bar i{border-radius:999px;background:linear-gradient(180deg,#c6dca0 0%,#8eb978 55%,#80a96e 100%)!important;box-shadow:inset 0 1px #e6f1cd99}
+.hud-status .bar.mp i{background:linear-gradient(180deg,#c8e4eb 0%,#85b9cd 55%,#6ca4bd 100%)!important;box-shadow:inset 0 1px #ebf8f999}
+.hud-status .bar.exp i{background:linear-gradient(180deg,#f2d9a0,#c8a467)!important}
+/* 제목은 리본의 밝은 종이 면 중앙에 맞춘다. */
+header h1{top:29%!important}
+@media(max-width:760px){header h1{top:25%!important}}
+header h1{top:33%!important}
+header .hud-menu .menu-btn .icon{top:15%;width:36px!important;height:36px!important}
+@media(min-width:1281px){.hud-status .stat-row{gap:6px!important}.hud-status .stat-row span{width:24px!important;font-size:13px!important}.hud-status .stat-row b{min-width:48px}}
+@media(max-width:760px){header h1{top:29%!important}header .hud-menu .menu-btn .icon{top:12%;width:24px!important;height:24px!important}}
+/* 펼친 상세 항목은 원본 상태판을 늘리지 않는 별도 양피지다. */
+@media(min-width:1281px){
+ .hud-details[open] .hud-details-body{position:absolute;top:calc(100% - 15px);left:30%;right:9%;z-index:2;padding:8px 10px;border:1px solid #b99561;border-radius:9px;background:#f8ead2;box-shadow:0 3px 8px #6e543333;color:#51434b}
+ .hud-details-body .hud-currency{gap:3px!important}
+ .hud-details-body .hud-currency .chip{padding:3px 6px!important}
+}
+@media(min-width:1281px){header .hud-menu .menu-btn{width:clamp(76px,6.4vw,90px)!important;height:102px!important}header .hud-menu .menu-btn .icon{top:13%;width:40px!important;height:40px!important}}
+.hud-layer .hud-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-layer .save-pill{background:linear-gradient(#fff3db,#e6d0aa)!important;color:#564239!important;border:1px solid #b89560!important;box-shadow:inset 0 1px #fffaf0,0 2px 4px #54452f44!important}
+@media(max-width:760px){header small{font-size:9px!important}}
+.hud-layer .hud-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:1281px){header h1{top:30%!important;font-size:30px!important}.hud-layer .quest-desc{font-size:14px!important}}
+/* 그림의 투명 여백을 고려해 메뉴별 보이는 중심을 맞춘다. */
+@media(min-width:1281px){
+ header .hud-menu .menu-btn .icon{top:15%}
+ #hudBagBtn .icon,#hudMagicBtn .icon{margin-top:2px}
+ .hud-layer .hud-status{gap:clamp(8px,.79cqw,11px)!important;padding-right:clamp(29px,2.71cqw,38px)!important}
+ .hud-layer .quest-title{margin-bottom:2px!important}
+ .hud-layer .quest-desc{margin-bottom:3px!important}
+ .hud-layer .quest-progress{margin-bottom:2px!important}
+}
+@media(min-width:761px){header small{left:10%;right:10%}}
+.hud-status .bar i{background:linear-gradient(180deg,#b5d09a,#88ae79)!important;box-shadow:inset 0 1px #e6f1cd55}
+.hud-status .bar.mp i{background:linear-gradient(180deg,#b5d6df,#79abc1)!important;box-shadow:inset 0 1px #ebf8f955}
+.hud-layer .mini-map-box .map-label{overflow:hidden;text-overflow:ellipsis}

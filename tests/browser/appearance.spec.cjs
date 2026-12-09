@@ -90,6 +90,9 @@ test('방향키 실제 이동에서 여덟 방향을 바라본다',async({page})
   await expect.poll(()=>page.evaluate(()=>sdFacing)).toBe(facing);
   for(const key of keys)await page.keyboard.up(key);
   await page.waitForTimeout(100);
-  expect(await page.evaluate(()=>sdFacing)).toBe(facing);
+  // Releasing two real keys is not atomic: a frame may see only the second key.
+  const remaining={ArrowDown:'down',ArrowUp:'up',ArrowLeft:'left',ArrowRight:'right'};
+  const valid=keys.length===2?[facing,remaining[keys[1]]]:[facing];
+  expect(valid).toContain(await page.evaluate(()=>sdFacing));
  }
 });
