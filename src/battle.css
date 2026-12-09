@@ -420,3 +420,13 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
  #battle .core-actions button{font-size:12px;white-space:nowrap}
  #battle .fighter-info::before{bottom:-40px}
 }
+#battle .core-actions button,#battle .command-guard,#battle #runeCast,#battle #queueAction,#battle #cancelRunes,#battle #supportToggle{text-align:center!important}
+#battle #queueAction{padding-top:7px!important;padding-bottom:7px!important}
+#battle #runeCast{padding-top:6px;padding-bottom:6px}
+@media(max-width:760px){
+ #battle[data-support-open="true"] #supportToggle{min-height:54px;padding:14px 6px 6px}
+}
+@media(max-width:760px){
+ #battle[data-support-open="true"] #supportToggle{min-height:44px;padding:6px}
+ #battle[data-support-open="true"] .support-row::after{top:-58px}
+}

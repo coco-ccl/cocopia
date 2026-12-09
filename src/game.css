@@ -715,3 +715,6 @@ header .hud-menu .menu-btn .label{top:calc(61% + 3px)!important}
  .hud-layer .quest-card button,.field-touch-actions button{padding-top:11px!important;padding-bottom:11px!important}
  .hud-status-main{top:4px}
 }
+/* 버튼 텍스트는 각 버튼의 가로·세로 중심을 기준으로 배치한다. */
+button{text-align:center!important}
+.hud-layer .quest-card button,.field-touch-actions button{padding-top:11px!important;padding-bottom:11px!important}
