@@ -41,9 +41,9 @@ test('속성별 연출과 모션 줄이기 명중은 실제 피해 시점에 맞
  for(const [element,spell,kind] of [['fire','basic','fire'],['ice','basic','ice'],['earth','basic','earth'],['fire','advanced','advanced'],['fire','lunar','lunar']]){
   await page.evaluate(([el])=>{if(B){B=null;$('battle').classList.add('hidden');}s.element=el;s.mp=50;startBattle({id:'boss',name:'연출 연습',boss:true,training:true});B.pg=100;B.eg=0;updateBattleUI();},[element]);
   await page.locator(`[data-spell="${spell}"]`).click();await page.locator('[data-act="spell"]').click();
-  const fx=page.locator(`.spell-fx[data-kind="${kind}"]`);await expect(fx).toBeVisible();await expect(fx.locator('.spell-impact')).toBeHidden();
+  const fx=page.locator(`.spell-fx[data-kind="${kind}"]`);await expect(fx).toBeVisible();await expect(page.locator('.spell-stage')).not.toHaveAttribute('data-impact','true');
   const before=await page.evaluate(()=>B.hp);await page.clock.runFor(549);expect(await page.evaluate(()=>B.hp)).toBe(before);
-  await page.clock.runFor(1);await expect(fx.locator('.spell-impact')).toBeVisible();expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);
+  await page.clock.runFor(1);await expect(page.locator('.spell-stage')).toHaveAttribute('data-impact','true');expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);
   await page.clock.runFor(500);
  }
 });

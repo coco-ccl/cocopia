@@ -101,3 +101,20 @@ Chrome 1440×1000 DPR1, 격리 저장 fixture·연습 골렘을 사용하고 마
 동일 조건의 고정 시점 PC 명중: [불꽃](battle04/vfx-motion/frame-fire-impact.webp) · [얼음](battle04/vfx-motion/frame-ice-impact.webp) · [대지](battle04/vfx-motion/frame-earth-impact.webp) · [별빛](battle04/vfx-motion/frame-advanced-impact.webp) · [달빛](battle04/vfx-motion/frame-lunar-impact.webp). 사전/발사 프레임도 같은 폴더에 보존했다. 고정 캡처는 브라우저 가상 시간과 CSS 애니메이션 위치를 지정했으며, 명중 무대는 피해 후 80ms 위치로 별도 지정한다. 실시간 자료와 구별한다.
 
 최종 순차 검증: `npm run check` 29 모듈, `npm test` 22개, `npm run build`, `npm run test:e2e` 116개 통과. 독립 검토에서 1차 결과의 달빛이 캐릭터 뒤에 묻히고 기본 속성 도형이 평평한 문제를 발견해 폭·양옆 광선·표면 질감·모션 줄이기 정지 표식을 보강한 뒤 다시 검사했다. 최종 캡처에서 주요 상태와 경고는 보였고 명중 위치의 속성별 형태가 구분되었다. 실제 휴대기기, Safari/Firefox, 스크린 리더, 전 조합과 프레임의 가독성 및 플레이어의 미적 선호는 미검증이다. 따라서 04 전체는 계속 진행 중이다.
+
+
+## 2026-12-10 pixelfx 재작업 — 미완료
+
+사용자 요청에 따라 새 효과를 일반 전투의 기본으로 적용했다. 불꽃·얼음은 각각 기둥과 가시를 비대칭으로 합성하고 대지·별빛·달빛·문양·지팡이는 별도 원본을 재구성했다. 전투 규칙 및 마법 피해 550ms는 변경하지 않았다. 선택 원본, 고지와 오프라인 재생성은 [출처 기록](PIXELFX_SOURCES.md)에 있다.
+
+기존 → pixelfx 원본 → 수정안을 같은 화면에서 연속 재생: [PC 불꽃](battle04/comparison/1440-fire-comparison.webp) · [PC 얼음](battle04/comparison/1440-ice-comparison.webp) · [360 불꽃](battle04/comparison/360-fire-comparison.webp) · [360 얼음](battle04/comparison/360-ice-comparison.webp) · [390 불꽃](battle04/comparison/390-fire-comparison.webp) · [390 얼음](battle04/comparison/390-ice-comparison.webp). Chrome DPR1의 격리 저장·ATB·예고 fixture에서 PC 클릭 및 모바일 터치 에뮬레이션을 기록했다. 원본은 전투 시간에 맞게 재매핑했으므로 갤러리 원속도와 다르다. 재녹화 중 일부 CDP 첫 프레임은 시전 요청 후 최대 298ms에 수신돼 준비 초반이 누락됐다. 실기기 녹화가 아니다. `scripts/vfx/record-comparison.cjs`로 재현한다.
+
+독립 검토에서 PC 불꽃은 흰 직선 기둥과 검은 바닥 픽셀로, 얼음은 낮고 균일한 픽셀 울타리로 보여 수채 배경과 어울리지 않았다. 추가 다섯 효과는 최초 시안에서 모바일 식별성 부족이 확인되어 크기와 위치를 보정했다. 보정 후 PC·360·390에서 각각 녹화하고 대표 정지 프레임을 독립 검토했다. 달빛은 적 양옆의 마법진, 문양은 시전자 발밑의 문양으로 구분되지만 대지·별빛은 얇은 흔적이나 작은 점으로 약하고 지팡이 타격은 피격 섬광에 묻힌다. 모든 단계와 자연스러운 전체 움직임은 아직 검토하지 못했다. 실제 모바일·Safari·Firefox·스크린 리더도 확인하지 않았다. 미술 품질과 검증이 끝나지 않아 **04는 미완료**다. `scripts/vfx/record-expanded.cjs`는 후속 재녹화 도구다.
+
+검사: 최종 코드에서 `npm run check` 29개 모듈, `npm test` 22개, `npm run build`, `npm run test:e2e` Chromium 116개를 순차 실행해 통과했다. 이전 중간 실행은 변경을 반영하기 위해 77개 통과 후 중단했다. 테스트는 자동 입력과 fixture를 포함하며 수동 실기기 플레이나 미술 승인이 아니다. 오프라인 생성 스크립트 두 개를 실행해 생성 PNG의 SHA256이 저장된 결과와 일치함을 확인했다.
+
+보정 후 추가 효과 영상: 각 해상도 `1440`, `360`, `390`과 `earth`, `starlight`, `moonlight`, `rune`, `attack` 조합의 [비교 폴더](battle04/comparison/)에 보관했다. Chrome DPR1 격리 저장·게이지·예고 fixture로 일반 시전은 PC 클릭·모바일 터치 에뮬레이션, 문양은 세 화면 모두 J/K/L 키보드 입력을 사용했다. 녹화 간격과 첫 수신 지연 때문에 준비 초반이 누락될 수 있다. 표본에서는 중요 UI가 가려지지 않았으나 실제 휴대기기와 터치 문양은 확인하지 않았다.
+
+사용자 피드백 후 구 준비·명중 테두리를 새 기본 연출에서 감추고 준비 빛으로 교체했으며 PC 무대를 전장 크기와 정보 영역에 맞춰 확대했다. PC 클릭 및 360 터치 에뮬레이션의 얼음 시전에서 기존 마름모가 사라진 것을 확인했다. 대표 화면에서 상태판과 명령창은 겹치지 않았으나 특수 예고 활성 조합의 직접 시각 검토는 별도로 남았다. 재녹화 일부는 준비 초반이 빠졌으므로 전체 움직임 검증 근거가 아니다.
+
+마지막 크기 보정에서는 시트의 가로·세로 비율을 유지하고 캐릭터 보호 마스크를 조정했다. 비교 영상은 이 보정을 반영해 손실 압축으로 다시 기록했다.

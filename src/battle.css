@@ -582,3 +582,57 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
 }
 #battle .spell-stage[data-kind="earth"] .stage-part:nth-child(even){clip-path:polygon(11% 100%,0 47%,21% 17%,51% 3%,70% 19%,86% 12%,100% 50%,91% 100%);filter:brightness(.88) drop-shadow(0 0 3px #dbe4a4)}
 #battle .spell-stage[data-kind="earth"] .stage-part::after{content:'';position:absolute;inset:15% 14% 10%;background:linear-gradient(135deg,transparent 25%,#eff0c94a 26% 28%,transparent 30%),linear-gradient(35deg,transparent 48%,#2d472d80 49% 52%,transparent 54%);opacity:.8}
+
+/* Experimental Pixelfx comparisons, opt-in via data-vfx-preview on battle.
+   The standard battle effect remains available while this study is reviewed. */
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-stage:is([data-kind="fire"],[data-kind="ice"]){z-index:3;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 12% 48% at 50% 50%,transparent 50%,#000 94%);mask-image:radial-gradient(ellipse 12% 48% at 50% 50%,transparent 50%,#000 94%)}
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-stage:is([data-kind="fire"],[data-kind="ice"])>*{display:none}
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-stage:is([data-kind="fire"],[data-kind="ice"])::before{content:"";position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:264/256;transform:translateX(-50%);background-repeat:no-repeat;background-size:2000% 100%;animation:pixelfxStudy 1s steps(20,end) both}
+#battle[data-vfx-preview="original"] .spell-stage[data-kind="fire"]::before{aspect-ratio:184/256;background-image:url('../assets/effects/pixelfx/fire-original.png')}
+#battle[data-vfx-preview="original"] .spell-stage[data-kind="ice"]::before{aspect-ratio:264/112;background-image:url('../assets/effects/pixelfx/ice-original.png')}
+#battle[data-vfx-preview="study"] .spell-stage[data-kind="fire"]::before{background-image:url('../assets/effects/pixelfx/fire-study.png')}
+#battle[data-vfx-preview="study"] .spell-stage[data-kind="ice"]::before{background-image:url('../assets/effects/pixelfx/ice-study.png')}
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-fx:is([data-kind="fire"],[data-kind="ice"]) .spell-shot,
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-fx:is([data-kind="fire"],[data-kind="ice"]) .spell-echo,
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-fx:is([data-kind="fire"],[data-kind="ice"]) .spell-wake,
+#battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-fx:is([data-kind="fire"],[data-kind="ice"]) .spell-spark{display:none}
+@keyframes pixelfxStudy{from{background-position:0 0}to{background-position:105.263% 0}}
+@media(prefers-reduced-motion:reduce){
+ #battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-stage:is([data-kind="fire"],[data-kind="ice"])::before{animation:none;background-position:0 0;opacity:.65}
+ #battle:is([data-vfx-preview="original"],[data-vfx-preview="study"]) .spell-stage:is([data-kind="fire"],[data-kind="ice"])[data-impact="true"]::before{background-position:63.16% 0;opacity:.8}
+}
+
+/* Selected, locally generated effects. The legacy view remains available for comparison. */
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]{z-index:3;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 12% 48% at 50% 50%,transparent 50%,#000 94%);mask-image:radial-gradient(ellipse 12% 48% at 50% 50%,transparent 50%,#000 94%)}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]>*{display:none}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]::before{content:"";position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:264/256;transform:translateX(-50%);background-repeat:no-repeat;background-size:2000% 100%;animation:pixelfxStudy 1s steps(20,end) both}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="fire"]::before{background-image:url('../assets/effects/pixelfx/fire-study.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"]::before{background-image:url('../assets/effects/pixelfx/ice-study.png')}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind="earth"]::before{background-image:url('../assets/effects/pixelfx/earth-study.png')}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind="advanced"]::before{background-image:url('../assets/effects/pixelfx/advanced-study.png')}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind="lunar"]::before{background-image:url('../assets/effects/pixelfx/lunar-study.png')}
+#battle:not([data-vfx-preview="legacy"]) .spell-fx[data-kind] :is(.spell-shot,.spell-echo,.spell-wake,.spell-spark){display:none}
+#battle:not([data-vfx-preview="legacy"]) .rune-chain{width:160px;height:155px;font-size:0;letter-spacing:0;background:url('../assets/effects/pixelfx/rune-study.png') 0 0/2000% 100% no-repeat;animation:pixelfxStudy 1s steps(20,end) both}
+#battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{width:260px;height:252px;transform:translate(-50%,-50%);background:transparent url('../assets/effects/pixelfx/attack-study.png') 0 0/2000% 100% no-repeat;box-shadow:none;border-radius:0;animation:pixelfxStudy .45s steps(20,end) both}
+@media(prefers-reduced-motion:reduce){
+ #battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]::before{animation:none;background-position:0 0;opacity:.65}
+ #battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind][data-impact="true"]::before{background-position:63.16% 0;opacity:.8}
+ #battle:not([data-vfx-preview="legacy"]) .rune-chain{animation:none;background-position:26.315% 0}
+ #battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{animation:none!important;background-position:26.315% 0;transform:translate(-50%,-50%)}
+}
+
+/* A restrained edge softening blends the ice crystals with the painted battlefield. */
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"]::before{filter:blur(.45px)}
+
+/* Replace the old geometric casting and impact outlines in the selected VFX.
+   A soft pool of light at the caster signals preparation without a hard shape. */
+#battle:not([data-vfx-preview="legacy"]) .spell-fx[data-kind] :is(.spell-ring,.spell-impact){display:none}
+#battle:not([data-vfx-preview="legacy"]) .spell-fx[data-kind]::before{content:"";position:absolute;left:var(--sx);top:var(--sy);width:112px;height:112px;transform:translate(-50%,-50%);background:radial-gradient(ellipse, var(--glow), transparent 68%);opacity:0;animation:castingGlow .55s ease-out both}
+#battle:not([data-vfx-preview="legacy"]) .spell-fx[data-kind][data-impact="true"]::before{display:none}
+@keyframes castingGlow{0%{opacity:0;scale:.7}30%{opacity:.24}100%{opacity:0;scale:1.15}}
+@media(prefers-reduced-motion:reduce){#battle:not([data-vfx-preview="legacy"]) .spell-fx[data-kind]::before{animation:none;opacity:.16}}
+
+
+/* Preserve the native frame proportions in both the game and the source comparison. */
+#battle[data-vfx-preview="original"] .spell-stage[data-kind="fire"]::before{aspect-ratio:184/256}
+#battle[data-vfx-preview="original"] .spell-stage[data-kind="ice"]::before{aspect-ratio:264/112}

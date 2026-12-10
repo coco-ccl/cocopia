@@ -100,8 +100,10 @@ function playSpellEffect(spell,empowered=false){
  // A clipped stage surrounds the target while leaving status UI outside its bounds.
  // This is presentation only: the combat callback below remains the authority for impact.
  const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.setAttribute('aria-hidden','true');
- const stageWidth=Math.min(e.height*2.4,rect.width*.7), stageHeight=e.height;
- stage.style.left=ex+'px';stage.style.top=(e.top-rect.top)+'px';stage.style.width=stageWidth+'px';stage.style.height=stageHeight+'px';
+ const wide=rect.width>760, info=battle.querySelector('.enemy-fighter .fighter-info').getBoundingClientRect();
+ const extraHeight=wide?Math.min(e.height*.2,Math.max(0,e.top-info.bottom-4)):0;
+ const stageHeight=e.height+extraHeight, stageWidth=Math.min(e.height*(wide?3.1:2.4),rect.width*.8,2*Math.min(ex,rect.width-ex));
+ stage.style.left=ex+'px';stage.style.top=(e.bottom-rect.top-stageHeight)+'px';stage.style.width=stageWidth+'px';stage.style.height=stageHeight+'px';
  for(let i=0;i<7;i++){const part=document.createElement('i'),a=i*Math.PI*2/7;part.className='stage-part';part.style.setProperty('--part',i);part.style.setProperty('--x',(50+Math.cos(a)*39)+'%');part.style.setProperty('--y',(50+Math.sin(a)*36)+'%');stage.append(part);}
  const flourish=document.createElement('div');flourish.className='stage-flourish';stage.append(flourish);
  battle.querySelector('.arena').append(stage);layer.visualStage=stage;

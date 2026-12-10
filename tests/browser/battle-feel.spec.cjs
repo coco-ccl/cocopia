@@ -76,10 +76,11 @@ test('작은 화면·태블릿과 모션 줄이기에서도 명령과 시전 가
  await page.locator('[data-act="spell"]').click();await settled(page);
  expect(await page.evaluate(()=>[s.mp,B.hp])).toEqual([42,52]);
 });
-test('마법 투사체와 타격 피드백이 실제 전투 프레임에 표시됨',async({page})=>{
+test('마법 무대와 타격 피드백이 실제 전투 프레임에 표시됨',async({page})=>{
  await setup(page);await page.evaluate(()=>{B.hp=120;B.max=120;B.pg=100;B.eg=0;updateBattleUI();});
  await page.locator('[data-spell="basic"]').click();await page.locator('[data-act="spell"]').click();
- await expect(page.locator('.spell-fx[data-kind="ice"] .spell-shot:not(.spell-ghost)')).toBeVisible();
+ await expect(page.locator('.spell-stage[data-kind="ice"]')).toBeVisible();
+ expect(await page.locator('.spell-stage[data-kind="ice"]').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('ice-study.png');
  await page.waitForTimeout(300);
  await page.screenshot({path:'test-results/battle-redesign-magic.png',fullPage:true});
  await expect(page.locator('.hitnum')).toBeVisible();

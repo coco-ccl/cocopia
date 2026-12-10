@@ -17,7 +17,8 @@ test('습득한 마법 모두 선택 · 각각 MP 8 · 고유 효과 · 재접�
   await ready(page);await page.locator(`[data-spell="${id}"]`).click();
   const before=await page.evaluate(()=>s.mp);
   await page.locator('[data-act="spell"]').click();
-  await expect(page.locator('.spell-shot:not(.spell-ghost)')).toBeVisible();
+  await expect(page.locator('.spell-stage')).toBeVisible();
+  expect(await page.locator('.spell-stage').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('-study.png');
   expect(await page.evaluate(()=>s.mp)).toBe(before-8);
   await settled(page);
  }

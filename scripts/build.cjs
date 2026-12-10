@@ -15,7 +15,7 @@ const html = read('index.html')
   .replace('<link rel="stylesheet" href="./src/battle.css">', () => '<style>' + battleCss + '</style>')
   .replace(/<link rel="stylesheet" href="\.\/src\/effects\/([^"]+)">/g, (_, name) => '<style>' + read('src/effects/' + name) + '</style>')
   .replace(/<script src="\.\/src\/[^"]+"><\/script>\s*/g, '')
-  .replace('</body>', () => '<script>\n' + js + '\n</script>\n</body>');
+  .replace('</body>', () => '<script>\n' + js + '\n</script>\n<!-- Pixelfx notices\n' + read('vendor/pixelfx/LICENSE') + '\n' + read('vendor/pixelfx/NOTICE.md') + '\n-->\n</body>');
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('dist/index.html', html);
 console.log('dist/index.html');

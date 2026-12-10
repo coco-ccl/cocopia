@@ -57,8 +57,9 @@ test('모션 줄이기에서 발동 전 피해 없음과 명중 결과 표시',a
   await page.evaluate(el=>{if(B){B=null;$('battle').classList.add('hidden');}s.element=el;s.hp=100;s.mp=50;startBattle({id:'boss',name:'연출 연습',boss:true,training:true});B.pg=100;B.eg=0;updateBattleUI();},element);
   await page.locator(`[data-spell="${spell}"]`).click();await page.locator('[data-act="spell"]').click();
   const before=await page.evaluate(()=>B.hp),fx=page.locator('.spell-fx');
-  await expect(fx.locator('.spell-impact')).toBeHidden();await page.clock.runFor(549);expect(await page.evaluate(()=>B.hp)).toBe(before);
-  await page.clock.runFor(1);expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);await expect(fx.locator('.spell-impact')).toBeVisible();
+  await expect(fx.locator('.spell-ring')).toBeHidden();await expect(fx.locator('.spell-impact')).toBeHidden();
+  await expect(page.locator('.spell-stage')).not.toHaveAttribute('data-impact','true');await page.clock.runFor(549);expect(await page.evaluate(()=>B.hp)).toBe(before);
+  await page.clock.runFor(1);expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);await expect(page.locator('.spell-stage')).toHaveAttribute('data-impact','true');
   await expect(page.locator('#bl')).toContainText('피해');await page.clock.runFor(500);
  }
 });
