@@ -430,3 +430,72 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
  #battle[data-support-open="true"] #supportToggle{min-height:44px;padding:6px}
  #battle[data-support-open="true"] .support-row::after{top:-58px}
 }
+/* Keep the two independently scrollable book pages discoverable on touch screens. */
+@media(max-width:760px){
+ #battle #readyText::after{content:' ↕';color:#65445e;font-weight:700}
+ #battle .section-label>span:first-child::after{content:' ↕ 스크롤';font-size:10px;letter-spacing:0}
+}
+
+/* Mobile action text stays above fighters; touch labels take priority over keyboard hints. */
+@media(max-width:760px){
+ #battle .arena-caption{top:72px;left:5%;right:5%;font-size:12px;line-height:1.25;letter-spacing:0}
+ #battle .combat-rune-choices button{font-size:10px}
+ #battle .combat-rune-choices small{display:none}
+}
+/* Independently illustrated projectiles; the existing effect layer owns timing and hit feedback. */
+#battle .spell-fx .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background-color:transparent;background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:none;rotate:0deg!important}
+#battle .spell-fx[data-kind="fire"] .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background:transparent url('../assets/effects/fire-shot-04.png') center/contain no-repeat;box-shadow:none}
+#battle .spell-fx[data-kind="ice"] .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background:transparent url('../assets/effects/ice-shot-04.png') center/contain no-repeat;box-shadow:none}
+#battle .spell-fx[data-kind="earth"] .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background:transparent url('../assets/effects/earth-shot-04.png') center/contain no-repeat;box-shadow:none}
+#battle .spell-fx[data-kind="advanced"] .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background:transparent url('../assets/effects/advanced-shot-04.png') center/contain no-repeat;box-shadow:none}
+#battle .spell-fx[data-kind="lunar"] .spell-shot{width:100px;height:60px;border:0;border-radius:0;clip-path:none;background:transparent url('../assets/effects/lunar-shot-04.png') center/contain no-repeat;box-shadow:none}
+#battle .spell-fx[data-kind="fire"] .spell-shot::after{display:none}
+/* Anticipation, travel and release remain inside the existing 550 ms damage window. */
+@media (prefers-reduced-motion:no-preference){
+ #battle .spell-fx[data-kind="fire"] .spell-shot{animation:fireTravel .55s ease-in both!important}
+ #battle .spell-fx[data-kind="ice"] .spell-shot{animation:iceTravel .55s ease-in both!important}
+ #battle .spell-fx[data-kind="earth"] .spell-shot{animation:earthTravel .55s ease-in both!important}
+ #battle .spell-fx[data-kind="advanced"] .spell-shot{animation:starTravel .55s ease-in-out both!important}
+ #battle .spell-fx[data-kind="lunar"] .spell-shot{animation:moonTravel .55s ease-in-out both!important}
+ #battle .spell-impact{animation-delay:.55s}
+ #battle .spell-spark{animation-delay:.55s}
+}
+#battle .spell-fx[data-kind="fire"] .spell-ring{border-style:dotted;border-width:5px}
+#battle .spell-fx[data-kind="ice"] .spell-ring{border-radius:8%;rotate:45deg;border-style:double}
+#battle .spell-fx[data-kind="earth"] .spell-ring{border-radius:22%;border-width:5px}
+#battle .spell-fx[data-kind="advanced"] .spell-ring{border-style:dashed;border-width:3px}
+#battle .spell-fx[data-kind="lunar"] .spell-ring{border-width:1px;box-shadow:inset -8px 0 0 #ded0ff88,0 0 12px #ded0ff}
+#battle .spell-fx[data-kind="fire"] .spell-spark{width:7px;height:12px;border-radius:80% 5% 80% 80%}
+#battle .spell-fx[data-kind="advanced"] .spell-spark{width:9px;height:9px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes fireTravel{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1;transform:translate(-50%,-50%) scale(.8)}55%{transform:translate(-50%,-65%) scale(1.12,.8)}100%{left:var(--ex);top:var(--ey);opacity:0;transform:translate(-50%,-50%) scale(1.25,.8)}}
+@keyframes iceTravel{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}22%{opacity:1;transform:translate(-50%,-50%) scale(.75)}100%{left:var(--ex);top:var(--ey);opacity:0;transform:translate(-50%,-50%) scale(1.3,.7)}}
+@keyframes earthTravel{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(.8)}60%{transform:translate(-50%,-90%) scale(1.05)}100%{left:var(--ex);top:var(--ey);opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes starTravel{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(.85)}55%{transform:translate(-50%,-70%) scale(1.1)}100%{left:var(--ex);top:var(--ey);opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes moonTravel{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(.8)}50%{transform:translate(-50%,-85%) scale(1)}100%{left:var(--ex);top:var(--ey);opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+/* Each echo follows the same path a fraction later; motes briefly remain in the wake. */
+#battle .spell-fx[data-kind] .spell-shot{width:150px;height:82px}
+#battle .spell-echo{position:absolute;inset:0;opacity:.23;pointer-events:none}
+#battle .spell-wake{position:absolute;width:11px;height:11px;background:var(--glow);border-radius:50%;box-shadow:0 0 8px var(--glow);opacity:0;animation:wakeFade .3s var(--wake-delay) ease-out both}
+#battle .spell-fx[data-kind="fire"] .spell-wake{width:8px;height:14px;border-radius:80% 5% 80% 80%;background:#ffc267}
+#battle .spell-fx[data-kind="ice"] .spell-wake{width:7px;height:13px;border-radius:0;rotate:45deg;background:#e0f8ff}
+#battle .spell-fx[data-kind="earth"] .spell-wake{width:10px;height:8px;border-radius:2px;rotate:25deg;background:#c5d29d}
+#battle .spell-fx[data-kind="advanced"] .spell-wake{width:12px;height:12px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#battle .spell-fx[data-kind="lunar"] .spell-wake{width:7px;height:7px;background:#e1d5ff;box-shadow:0 0 8px #eee7ff}
+#battle .spell-fx[data-impact="true"] .spell-echo,#battle .spell-fx[data-impact="true"] .spell-wake{visibility:hidden}
+@keyframes wakeFade{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:.85;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-90%,calc(-50% + var(--wake-y))) scale(.2)}}
+@media(prefers-reduced-motion:no-preference){#battle .spell-fx[data-kind] .spell-ghost{animation-delay:var(--echo-delay)!important}}
+@media(prefers-reduced-motion:reduce){#battle .spell-echo,#battle .spell-wake{display:none}}
+@media(max-width:760px){#battle .spell-fx[data-kind] .spell-shot{width:120px;height:66px}}
+/* Dark, fine edge keeps light spell art legible against both sunlit ground and dark forest. */
+#battle .spell-fx[data-kind="earth"] .spell-shot{filter:drop-shadow(0 1px 2px #302b1d) drop-shadow(0 0 4px #c3d092)}
+#battle .spell-fx[data-kind="advanced"] .spell-shot{filter:drop-shadow(0 1px 2px #49314f) drop-shadow(0 0 4px #fff0b9)}
+#battle .spell-fx[data-kind="lunar"] .spell-shot{filter:drop-shadow(0 1px 2px #382b53) drop-shadow(0 0 4px #e0d2ff)}
+/* The preparation mark appears immediately without changing the hit or command timing. */
+@media(prefers-reduced-motion:no-preference){
+ #battle .spell-ring{animation:battlePrepare .45s ease-out both}
+}
+@keyframes battlePrepare{0%{opacity:.6;scale:.55}25%{opacity:1;scale:.8}100%{opacity:0;scale:1.25}}
+/* A dark edge and bright inner line preserve each impact shape over the hurt flash. */
+#battle .spell-fx[data-kind="earth"] .spell-impact{border-color:#ecf2c7;box-shadow:0 0 0 3px #46553b,0 0 12px #a6b788,inset 0 0 0 2px #46553b}
+#battle .spell-fx[data-kind="advanced"] .spell-impact{border-color:#fff4c8;box-shadow:0 0 0 2px #735c70,0 0 14px #fff0b9,inset 0 0 0 2px #735c70}
+#battle .spell-fx[data-kind="lunar"] .spell-impact{border-width:3px;border-color:#f1eaff;box-shadow:0 0 0 2px #57486e,0 0 14px #ded0ff,inset 0 0 0 2px #57486e}

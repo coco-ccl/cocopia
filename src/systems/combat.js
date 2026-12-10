@@ -99,6 +99,9 @@ function playSpellEffect(spell,empowered=false){
  const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.id==='basic'?spell.element:spell.id;
  for(const [k,v] of Object.entries({'--sx':sx+'px','--sy':sy+'px','--ex':ex+'px','--ey':ey+'px','--glow':color}))layer.style.setProperty(k,v);
  const ring=document.createElement('div');ring.className='spell-ring';ring.style.left=sx+'px';ring.style.top=sy+'px';layer.append(ring);
+ // Short-lived echoes and motes remain visual-only and disappear on impact.
+ for(let i=0;i<3;i++){const echo=document.createElement('div');echo.className='spell-echo';echo.style.setProperty('--echo-delay',(i+1)*.045+'s');const ghost=document.createElement('div');ghost.className='spell-shot spell-ghost';echo.append(ghost);layer.append(echo);}
+ for(let i=0;i<5;i++){const wake=document.createElement('i');wake.className='spell-wake';const t=[.03,.15,.3,.5,.7][i];wake.style.left=(sx+(ex-sx)*t)+'px';wake.style.top=(sy+(ey-sy)*t)+'px';wake.style.setProperty('--wake-delay',(.12+i*.08)+'s');wake.style.setProperty('--wake-y',(i%2?18:-18)+'px');layer.append(wake);}
  const shot=document.createElement('div');shot.className='spell-shot';shot.textContent=symbol;shot.style.color=color;layer.append(shot);
  for(let i=0;i<16;i++){const spark=document.createElement('i');spark.className='spell-spark';const a=i*Math.PI/8,r=40+(i%4)*15;spark.style.setProperty('--dx',Math.cos(a)*r+'px');spark.style.setProperty('--dy',Math.sin(a)*r+'px');layer.append(spark);}
  if(empowered){const chain=document.createElement('div');chain.className='rune-chain';chain.textContent='◇ ✦ ↗';chain.style.left=sx+'px';chain.style.top=sy+'px';layer.append(chain);}

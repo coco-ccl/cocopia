@@ -51,3 +51,33 @@ CSS에서 불꽃을 뾰족한 불꽃, 얼음을 결정과 각진 충격, 대지�
 ### 속성별 발사·명중 캡처
 
 Chrome 1440×1000 DPR1, 격리 저장 fixture·연습 골렘을 사용하고 마법 선택·시전은 Playwright 실제 클릭으로 실행했다. 시간은 실시간 대기로 잡은 대표 프레임이며 전 프레임이나 실제 사람의 플레이는 아니다. [불꽃 발사](battle04/fire-shot.webp)·[명중](battle04/fire-impact.webp), [얼음 발사](battle04/ice-shot.webp)·[명중](battle04/ice-impact.webp), [대지 발사](battle04/earth-shot.webp)·[명중](battle04/earth-impact.webp), [별빛 발사](battle04/advanced-shot.webp)·[명중](battle04/advanced-impact.webp), [달빛 발사](battle04/lunar-shot.webp)·[명중](battle04/lunar-impact.webp). 다섯 시각 프레임 생성 검사는 별도 단독 실행해 통과했다. 화면에서는 발사체가 작고 빠르게 지나가므로 작은 모바일 실기기에서 속성별 식별성 검토가 더 필요하다.
+
+## 2026-12-10 스킬 움직임과 재검증 — 진행 중
+
+이전 연출과 테스트를 대조한 결과 예약·자원 재검사, 1.2초 예고와 마지막 0.35초 방어·반격, 문양 중 적 ATB 및 중단, 동료 동기화와 모션 줄이기의 피해 시점 표시는 기존 구현과 회귀 검사로 확인했다. 수치·저장·퀘스트·수업 판정은 변경하지 않았다. 이전 발사 캡처는 식별하기 작았고 일부 명중 캡처는 충격 고리가 끝난 뒤였다.
+
+불꽃·얼음·대지·별빛·달빛의 투명 발사체를 각각 독립 제작하고, 준비 고리·가속과 궤적·지연 잔상·속성별 입자·550ms 피해 시점의 충격을 조합했다. 문양 강화는 기본 속성의 연출에 연결 기호를 더한다. 모션 줄이기는 잔상을 감추고 피해 전 발사체, 피해 후 명중과 피해 메시지를 보여 준다. [Unity 트레일](https://docs.unity3d.com/kr/2018.3/Manual/PartSysTrailsModule.html)과 [발생·충돌에 연결되는 보조 방출](https://docs.unity3d.com/kr/current/ScriptReference/ParticleSystem-subEmitters.html)을 참고했으며 원작 게임 에셋을 사용하지 않았다. 이미지 생성 공통 지시: 독립 동화풍 마법학교 RPG, 수채화와 금색 선, 오른쪽 방향, 작은 크기에 읽히는 형태, 투명 배경, 글자·인물·워터마크·기존 IP 없음. 개별 소재는 불꽃과 불씨, 얼음 결정 창, 이끼 바위, 네 갈래 별, 은보라 초승달이다. 다섯 PNG의 크기·MIME·SHA256은 manifest에 기록하고 오프라인 빌드에 내장했다. 이미지 외곽 알파는 최대 2/255 이하(얼음 1/255)이며 눈에 보이는 불투명 테두리는 아니다.
+
+모바일 두 책 페이지의 스크롤 표시를 명시하고 문양 이름을 키워 단축키보다 우선했다. 긴 시전 자막은 상단으로 옮겼다. 360·390 Chrome 터치 에뮬레이션에서 긴 달빛 이름 선택과 룬 세 단계 좌표 터치를 수행하고 표시 경계와 자막의 캐릭터·상태판 겹침을 검사했다. [360 마법](battle04/audit/audit-360-lunar.webp) · [360 룬](battle04/audit/audit-360-runes.webp) · [360 강화](battle04/audit/audit-360-empowered.webp) · [390 마법](battle04/audit/audit-390-lunar.webp) · [390 룬](battle04/audit/audit-390-runes.webp) · [390 강화](battle04/audit/audit-390-empowered.webp). 이전 화면은 위의 PC·모바일 전 캡처를 참조한다.
+
+다음은 격리 저장과 준비된 ATB를 fixture로 설정한 뒤 실제 클릭 또는 문양 키보드 입력을 사용한 Chrome 1440×1000 캡처다. 가상 시간과 CSS 애니메이션 위치를 고정해 준비 60ms, 발사 260ms, 피해 80ms 후를 포착했다(지팡이는 60/180/360ms). HP 감소·피격 동작·충격 노드도 검사했다. 시간 고정 프레임이므로 실제 사람의 플레이나 전체 애니메이션 재생을 대신하지 않는다.
+
+| 행동 | 준비 | 발사/휘두름 | 명중·피격 |
+| --- | --- | --- | --- |
+| 지팡이 | [준비](battle04/audit/frame-attack-prepare.webp) | [휘두름](battle04/audit/frame-attack-swing.webp) | [명중](battle04/audit/frame-attack-impact.webp) |
+| 불꽃 | [준비](battle04/audit/frame-fire-prepare.webp) | [발사](battle04/audit/frame-fire-shot.webp) | [명중](battle04/audit/frame-fire-impact.webp) |
+| 얼음 | [준비](battle04/audit/frame-ice-prepare.webp) | [발사](battle04/audit/frame-ice-shot.webp) | [명중](battle04/audit/frame-ice-impact.webp) |
+| 대지 | [준비](battle04/audit/frame-earth-prepare.webp) | [발사](battle04/audit/frame-earth-shot.webp) | [명중](battle04/audit/frame-earth-impact.webp) |
+| 별빛 | [준비](battle04/audit/frame-advanced-prepare.webp) | [발사](battle04/audit/frame-advanced-shot.webp) | [명중](battle04/audit/frame-advanced-impact.webp) |
+| 달빛 | [준비](battle04/audit/frame-lunar-prepare.webp) | [발사](battle04/audit/frame-lunar-shot.webp) | [명중](battle04/audit/frame-lunar-impact.webp) |
+| 문양 불꽃 | [준비](battle04/audit/frame-rune-fire-prepare.webp) | [발사](battle04/audit/frame-rune-fire-shot.webp) | [명중](battle04/audit/frame-rune-fire-impact.webp) |
+
+여섯 외형의 동일 전장 fixture: [불꽃 여](battle04/audit/audit-fire-female.webp) · [불꽃 남](battle04/audit/audit-fire-male.webp) · [얼음 여](battle04/audit/audit-ice-female.webp) · [얼음 남](battle04/audit/audit-ice-male.webp) · [대지 여](battle04/audit/audit-earth-female.webp) · [대지 남](battle04/audit/audit-earth-male.webp). 초상·필드 대응 경로와 여섯 전투 이미지 경로는 기존 02 검사와 새 화면 검사에서 확인했다.
+
+남은 검증: 실제 휴대기기와 Safari/Firefox, 스크린 리더, 모든 속성의 연속 재생과 모든 터치 조합에서의 직접 플레이 및 체감 가독성은 확인하지 않았다. PC와 모바일의 모든 효과 단계에서 상태와 예고를 가리지 않는지 완전한 시각 조합 검사도 남는다. 따라서 04 전체는 완료로 표시하지 않는다.
+
+독립 시각 재검토에서는 PC의 다섯 발사체 형태와 문양 기호, HP 변화·피격 자세가 구분되었다. 다만 별빛·달빛은 밝은 바닥에서 옅고 대지는 배경과 비슷하며, 대지·별빛·달빛 충격 고리는 피격 섬광에 묻힌다. 60ms 준비 단계는 주로 행동명에 의존한다. 360px 보조 설명과 룬 진행 글자도 작다. 이들은 실제 크기의 연속 재생과 모바일 기기에서 확인하고 보강할 후속 과제다. 여섯 전장 캡처는 발선과 배치를 보여 주지만 초상화·필드와의 동일 인물 여부를 직접 나란히 평가한 증거는 아니다.
+
+위 시각 재검토 뒤 대지·별빛·달빛에 어두운 외곽을 추가하고 해당 명중 고리의 안팎에 대비선을 넣었으며 준비 고리는 즉시 나타나도록 보강했다. 표의 프레임은 이 보강 이후 다시 캡처했다. 정지 프레임에서 준비 고리와 피해·피격 표시는 확인했으나 작은 화면의 연속 재생에 대한 실기기 체감은 여전히 검증하지 않았다.
+
+최종 보강 뒤 순차 검사: `npm run check` 29 모듈, `npm test` 22개, `npm run build`, `npm run test:e2e` 112개 통과. 중간에 투명 가장자리의 정확한 0 검사에서 얼음 알파 1이 검출되어 최대 2/255 허용으로 수정했고 재검사했다. 새 잔상 노드가 기존 주 투사체 선택자에 함께 잡히는 문제는 기존 검사의 선택자를 주 투사체로 한정했다. 검사는 동시에 실행하지 않았다.

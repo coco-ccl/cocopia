@@ -635,5 +635,40 @@
     "width": 2172,
     "height": 724,
     "sha256": "bc047a82b2799d1b9d537c77feb84a4cd821bc1ad64f34ec668bad20051a1746"
+  },
+  {
+    "path": "assets/effects/fire-shot-04.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 170,
+    "sha256": "cfe2750dcb7fb614ac91706cd87525b3f9b2150572e444523e808d1c92ca9331"
+  },
+  {
+    "path": "assets/effects/ice-shot-04.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 170,
+    "sha256": "f0f797448c1781d5d1acfbb1d32a15e4ec0460c1ca209b2e4fe72c5842c18da0"
+  },
+  {
+    "path": "assets/effects/earth-shot-04.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 256,
+    "sha256": "fbc6a75758fce544fa32d48eda2edfa90239f03d3f053d68d7bc2a5df5823ab7"
+  },
+  {
+    "path": "assets/effects/advanced-shot-04.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 170,
+    "sha256": "b97ede6444e39ab09c15c6d51e02a4bf950a52c52397e63c554940344d027661"
+  },
+  {
+    "path": "assets/effects/lunar-shot-04.png",
+    "mime": "image/png",
+    "width": 512,
+    "height": 256,
+    "sha256": "16f8841293ba748a6f72da1474e739190a8d9b06f97c9f079c46b2479a9450af"
   }
 ]
