@@ -499,3 +499,86 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
 #battle .spell-fx[data-kind="earth"] .spell-impact{border-color:#ecf2c7;box-shadow:0 0 0 3px #46553b,0 0 12px #a6b788,inset 0 0 0 2px #46553b}
 #battle .spell-fx[data-kind="advanced"] .spell-impact{border-color:#fff4c8;box-shadow:0 0 0 2px #735c70,0 0 14px #fff0b9,inset 0 0 0 2px #735c70}
 #battle .spell-fx[data-kind="lunar"] .spell-impact{border-width:3px;border-color:#f1eaff;box-shadow:0 0 0 2px #57486e,0 0 14px #ded0ff,inset 0 0 0 2px #57486e}
+
+/* Spell theatre: clipped to the target's body-height and clear of status UI.
+   The impact phase is switched by the same callback that applies actual damage. */
+#battle .spell-stage{position:absolute;z-index:1;transform:translateX(-50%);overflow:hidden;pointer-events:none;contain:layout paint}
+#battle .spell-stage .stage-part,#battle .spell-stage .stage-flourish{position:absolute;pointer-events:none}
+#battle .spell-stage .stage-part{opacity:0}
+/* Fireball: the projectile reaches the target, then a fan of flames erupts upward. */
+#battle .spell-stage[data-kind="fire"] .stage-flourish{left:8%;right:8%;bottom:3%;height:14%;border:2px solid #ffc975;border-radius:50%;box-shadow:0 0 18px #e87332,inset 0 0 15px #f4ae4c;animation:stageMark .5s ease-out both}
+#battle .spell-stage[data-kind="fire"] .stage-part{left:calc(5% + var(--part)*13%);bottom:-8%;width:20%;height:86%;background:linear-gradient(to top,#e45a23e8,#fca344d9 46%,#ffe29a99 72%,transparent);clip-path:polygon(47% 0,65% 35%,83% 15%,100% 76%,73% 100%,22% 100%,0 77%,23% 38%,28% 65%);filter:drop-shadow(0 0 7px #f3a34c);transform-origin:50% 100%}
+#battle .spell-stage[data-kind="fire"][data-impact="true"] .stage-part{animation:flameErupt .42s ease-out both;animation-delay:calc(var(--part)*.012s)}
+/* Ice arrow: angular crystal jaws grow in from both sides around the target. */
+#battle .spell-stage[data-kind="ice"] .stage-flourish{inset:12% 4%;border:2px dashed #d8f5ff;border-radius:30%;opacity:.65;animation:stageMark .5s ease-out both}
+#battle .spell-stage[data-kind="ice"] .stage-part{left:calc(2% + var(--part)*13%);bottom:0;width:17%;height:82%;background:linear-gradient(110deg,#eafcffd9,#89d8f3bd 45%,#fbffffed 49%,#81b9e5bd);clip-path:polygon(50% 0,100% 76%,76% 100%,18% 100%,0 76%);filter:drop-shadow(0 0 5px #d2f6ff);transform-origin:bottom}
+#battle .spell-stage[data-kind="ice"] .stage-part:nth-child(even){height:56%;rotate:12deg}
+#battle .spell-stage[data-kind="ice"][data-impact="true"] .stage-part{animation:crystalClose .42s ease-out both;animation-delay:calc(var(--part)*.009s)}
+/* Earth: the low stone shot breaks a ground seal and raises uneven rock teeth. */
+#battle .spell-stage[data-kind="earth"] .stage-flourish{left:5%;right:5%;bottom:0;height:25%;border:3px double #d7e3aa;border-radius:50%;box-shadow:0 0 0 3px #485738,0 0 14px #c7d58b;animation:stageMark .5s ease-out both}
+#battle .spell-stage[data-kind="earth"] .stage-part{left:calc(2% + var(--part)*14%);bottom:-8%;width:23%;height:40%;background:linear-gradient(135deg,#e0d9a2 0 14%,#8eaa70 15% 55%,#405636 56%);clip-path:polygon(14% 100%,0 48%,25% 14%,65% 0,100% 41%,89% 100%);filter:drop-shadow(0 0 4px #dbe4a4);transform-origin:bottom}
+#battle .spell-stage[data-kind="earth"] .stage-part:nth-child(3n){height:60%}
+#battle .spell-stage[data-kind="earth"][data-impact="true"] .stage-part{animation:stoneRise .4s cubic-bezier(.1,.8,.25,1) both;animation-delay:calc(var(--part)*.012s)}
+/* Starlight: constellation points gather at the target, then scatter radially. */
+#battle .spell-stage[data-kind="advanced"] .stage-flourish{inset:8%;border:2px dashed #fff0b9;border-radius:50%;box-shadow:0 0 9px #9178b1,inset 0 0 13px #fff0b9;animation:starCircle .55s ease-in both}
+#battle .spell-stage[data-kind="advanced"] .stage-part{left:var(--x);top:var(--y);width:13%;aspect-ratio:1;background:#fff8d0;clip-path:polygon(50% 0,60% 37%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 37%);filter:drop-shadow(0 0 5px #8d69a7);animation:starGather .55s ease-in both}
+#battle .spell-stage[data-kind="advanced"][data-impact="true"] .stage-part{animation:starBurst .42s ease-out both}
+/* Moonlight: a vertical shaft and crescent close around the target, not a bolt. */
+#battle .spell-stage[data-kind="lunar"] .stage-flourish{left:21%;right:21%;top:0;bottom:0;background:linear-gradient(90deg,transparent,#e2d6ff75 23%,#fff9ffd9 50%,#ddd1ff75 77%,transparent);clip-path:polygon(26% 0,74% 0,100% 100%,0 100%);animation:moonShaft .55s ease-out both}
+#battle .spell-stage[data-kind="lunar"] .stage-part{left:var(--x);top:var(--y);width:15%;aspect-ratio:1;border-radius:50%;box-shadow:-6px 3px 0 1px #eee7ff;filter:drop-shadow(0 0 4px #826ba3);animation:moonOrbit .55s ease-out both}
+#battle .spell-stage[data-kind="lunar"][data-impact="true"] .stage-part{animation:moonRelease .4s ease-out both}
+#battle .spell-stage[data-kind="lunar"][data-impact="true"] .stage-flourish{animation:moonImpact .4s ease-out both}
+/* The advanced and lunar spells are target-centred; no projectile crosses the stage. */
+@media(prefers-reduced-motion:no-preference){
+ #battle .spell-fx[data-kind="advanced"] .spell-shot,#battle .spell-fx[data-kind="lunar"] .spell-shot{animation:none!important;opacity:0}
+}
+@keyframes stageMark{0%{opacity:0;scale:.55}35%{opacity:.8;scale:1}100%{opacity:.45;scale:1.05}}
+@keyframes flameErupt{0%{opacity:0;scale:.45 .05}30%{opacity:.95;scale:1 1}100%{opacity:0;scale:.8 1.2;translate:0 -8%}}
+@keyframes crystalClose{0%{opacity:0;scale:.55 .05}35%{opacity:.9;scale:1 1}100%{opacity:0;scale:.8 1.08}}
+@keyframes stoneRise{0%{opacity:0;translate:0 100%}30%{opacity:.95;translate:0 -5%}100%{opacity:0;translate:0 12%}}
+@keyframes starCircle{0%{opacity:0;scale:.5;rotate:-25deg}70%{opacity:.9;scale:1;rotate:10deg}100%{opacity:.2;scale:.65;rotate:25deg}}
+@keyframes starGather{0%{opacity:0;scale:.45}25%{opacity:1;scale:1}100%{left:50%;top:50%;opacity:.9;scale:.45}}
+@keyframes starBurst{0%{left:50%;top:50%;opacity:1;scale:.5}45%{opacity:1;scale:1.35}100%{left:var(--x);top:var(--y);opacity:0;scale:.75}}
+@keyframes moonShaft{0%{opacity:0;scale:.35 1;translate:0 -30%}45%{opacity:.65;scale:.7 1;translate:0 0}100%{opacity:.55;scale:1 1}}
+@keyframes moonImpact{0%{opacity:.9;scale:1 1}100%{opacity:0;scale:1.2 1}}
+@keyframes moonOrbit{0%{opacity:0;scale:.3;rotate:-60deg}55%{opacity:.9;scale:1;rotate:0deg}100%{left:50%;top:50%;opacity:.5;scale:.7;rotate:45deg}}
+@keyframes moonRelease{0%{left:50%;top:50%;opacity:1;scale:.7}100%{left:var(--x);top:var(--y);opacity:0;scale:1.2;rotate:90deg}}
+@media(prefers-reduced-motion:reduce){#battle .spell-stage{display:none}}
+/* Keep the target readable while revealing the full silhouette around it.
+   The center remains clear; the bounded effect never reaches status panels. */
+#battle .spell-stage{z-index:1}
+@supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)){
+ #battle .spell-stage{z-index:3;-webkit-mask-image:radial-gradient(ellipse 34% 49% at 50% 50%,transparent 55%,#000 94%);mask-image:radial-gradient(ellipse 34% 49% at 50% 50%,transparent 55%,#000 94%)}
+}
+#battle .spell-stage[data-kind="lunar"] .stage-flourish{left:10%;right:10%;background:linear-gradient(90deg,transparent,#e2d6ffa8 16%,#fff9fff0 27%,#e5d9ff70 38%,transparent 48%,transparent 52%,#e5d9ff70 62%,#fff9fff0 73%,#e2d6ffa8 84%,transparent)}
+/* Reduced motion keeps a still preparation mark and switches to a distinct
+   still impact only when the combat callback actually applies damage. */
+@media(prefers-reduced-motion:reduce){
+ #battle .spell-stage{display:block}
+ #battle .spell-stage .stage-flourish,#battle .spell-stage .stage-part{animation:none!important;translate:none;scale:none;rotate:none}
+ #battle .spell-stage .stage-flourish{opacity:.55}
+ #battle .spell-stage .stage-part{opacity:0}
+ #battle .spell-stage[data-impact="true"] .stage-part{opacity:.8}
+ #battle .spell-stage[data-impact="true"] .stage-flourish{opacity:.8}
+}
+/* Layered colour and irregular contours keep the large effects painterly,
+   so increasing their size does not turn them into flat geometric blocks. */
+#battle .spell-stage[data-kind="fire"] .stage-part{
+ clip-path:none;border-radius:70% 18% 62% 42% / 76% 38% 60% 34%;rotate:-12deg;
+ background:radial-gradient(ellipse at 50% 94%,#fff5bfed 0 8%,#ffcf79d9 19%,transparent 48%),radial-gradient(ellipse at 40% 73%,#ffe0a4de 0 10%,#ef782de0 42%,#bb452b9c 69%,transparent 77%);
+}
+#battle .spell-stage[data-kind="fire"] .stage-part:nth-child(even){height:61%;rotate:15deg;border-radius:18% 70% 42% 62% / 38% 76% 34% 60%}
+#battle .spell-stage[data-kind="fire"] .stage-part::after{content:'';position:absolute;inset:39% 24% 4%;border-radius:75% 10% 65% 40%;background:radial-gradient(ellipse at 45% 85%,#fff8d1ec,#ffd27da8 42%,transparent 74%)}
+#battle .spell-stage[data-kind="ice"] .stage-part{
+ background:linear-gradient(108deg,transparent 4%,#ecfcffd9 9%,#a6ddf2a8 30%,#ffffffdb 35%,#95cde5a8 38%,#e7fbffbf 62%,#729fc4b8 66%,#e8fcffdc 85%,transparent 96%);
+ clip-path:polygon(48% 0,64% 25%,95% 68%,100% 86%,72% 100%,17% 100%,0 83%,20% 39%);
+}
+#battle .spell-stage[data-kind="ice"] .stage-part:nth-child(3n){height:68%;clip-path:polygon(36% 0,66% 34%,100% 78%,81% 100%,8% 100%,0 75%,19% 20%)}
+#battle .spell-stage[data-kind="ice"] .stage-part::after{content:'';position:absolute;inset:18% 22% 9%;background:linear-gradient(140deg,transparent 37%,#fffef6a8 39% 41%,transparent 43%),linear-gradient(45deg,transparent 49%,#638eb599 50% 52%,transparent 54%)}
+#battle .spell-stage[data-kind="earth"] .stage-part{
+ background:radial-gradient(ellipse at 28% 19%,#e6dfaaa8,transparent 38%),linear-gradient(136deg,#c9ce95 0 20%,#819b68 21% 47%,#587349 48% 68%,#364e35 69% 100%);
+ clip-path:polygon(8% 100%,0 62%,12% 26%,36% 8%,59% 14%,72% 1%,94% 32%,100% 73%,85% 100%);
+ box-shadow:inset -5px -6px 9px #243629aa;
+}
+#battle .spell-stage[data-kind="earth"] .stage-part:nth-child(even){clip-path:polygon(11% 100%,0 47%,21% 17%,51% 3%,70% 19%,86% 12%,100% 50%,91% 100%);filter:brightness(.88) drop-shadow(0 0 3px #dbe4a4)}
+#battle .spell-stage[data-kind="earth"] .stage-part::after{content:'';position:absolute;inset:15% 14% 10%;background:linear-gradient(135deg,transparent 25%,#eff0c94a 26% 28%,transparent 30%),linear-gradient(35deg,transparent 48%,#2d472d80 49% 52%,transparent 54%);opacity:.8}

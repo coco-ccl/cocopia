@@ -97,16 +97,26 @@ function playSpellEffect(spell,empowered=false){
  const [sx,sy]=center(p),[ex,ey]=center(e);
  const {symbol,color}=spell;
  const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.id==='basic'?spell.element:spell.id;
+ // A clipped stage surrounds the target while leaving status UI outside its bounds.
+ // This is presentation only: the combat callback below remains the authority for impact.
+ const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.setAttribute('aria-hidden','true');
+ const stageWidth=Math.min(e.height*2.4,rect.width*.7), stageHeight=e.height;
+ stage.style.left=ex+'px';stage.style.top=(e.top-rect.top)+'px';stage.style.width=stageWidth+'px';stage.style.height=stageHeight+'px';
+ for(let i=0;i<7;i++){const part=document.createElement('i'),a=i*Math.PI*2/7;part.className='stage-part';part.style.setProperty('--part',i);part.style.setProperty('--x',(50+Math.cos(a)*39)+'%');part.style.setProperty('--y',(50+Math.sin(a)*36)+'%');stage.append(part);}
+ const flourish=document.createElement('div');flourish.className='stage-flourish';stage.append(flourish);
+ battle.querySelector('.arena').append(stage);layer.visualStage=stage;
  for(const [k,v] of Object.entries({'--sx':sx+'px','--sy':sy+'px','--ex':ex+'px','--ey':ey+'px','--glow':color}))layer.style.setProperty(k,v);
  const ring=document.createElement('div');ring.className='spell-ring';ring.style.left=sx+'px';ring.style.top=sy+'px';layer.append(ring);
  // Short-lived echoes and motes remain visual-only and disappear on impact.
- for(let i=0;i<3;i++){const echo=document.createElement('div');echo.className='spell-echo';echo.style.setProperty('--echo-delay',(i+1)*.045+'s');const ghost=document.createElement('div');ghost.className='spell-shot spell-ghost';echo.append(ghost);layer.append(echo);}
- for(let i=0;i<5;i++){const wake=document.createElement('i');wake.className='spell-wake';const t=[.03,.15,.3,.5,.7][i];wake.style.left=(sx+(ex-sx)*t)+'px';wake.style.top=(sy+(ey-sy)*t)+'px';wake.style.setProperty('--wake-delay',(.12+i*.08)+'s');wake.style.setProperty('--wake-y',(i%2?18:-18)+'px');layer.append(wake);}
+ if(spell.id==='basic'){
+  for(let i=0;i<3;i++){const echo=document.createElement('div');echo.className='spell-echo';echo.style.setProperty('--echo-delay',(i+1)*.045+'s');const ghost=document.createElement('div');ghost.className='spell-shot spell-ghost';echo.append(ghost);layer.append(echo);}
+  for(let i=0;i<5;i++){const wake=document.createElement('i');wake.className='spell-wake';const t=[.03,.15,.3,.5,.7][i];wake.style.left=(sx+(ex-sx)*t)+'px';wake.style.top=(sy+(ey-sy)*t)+'px';wake.style.setProperty('--wake-delay',(.12+i*.08)+'s');wake.style.setProperty('--wake-y',(i%2?18:-18)+'px');layer.append(wake);}
+ }
  const shot=document.createElement('div');shot.className='spell-shot';shot.textContent=symbol;shot.style.color=color;layer.append(shot);
  for(let i=0;i<16;i++){const spark=document.createElement('i');spark.className='spell-spark';const a=i*Math.PI/8,r=40+(i%4)*15;spark.style.setProperty('--dx',Math.cos(a)*r+'px');spark.style.setProperty('--dy',Math.sin(a)*r+'px');layer.append(spark);}
  if(empowered){const chain=document.createElement('div');chain.className='rune-chain';chain.textContent='◇ ✦ ↗';chain.style.left=sx+'px';chain.style.top=sy+'px';layer.append(chain);}
  const impact=document.createElement('div');impact.className='spell-impact';layer.append(impact);
- battle.append(layer);$('pa').classList.add('cast-pulse');setTimeout(()=>{layer.remove();$('pa').classList.remove('cast-pulse');},1000);return layer;
+ battle.append(layer);$('pa').classList.add('cast-pulse');setTimeout(()=>{layer.remove();stage.remove();$('pa').classList.remove('cast-pulse');},1000);return layer;
 }
 
 function selectedSpell(){
@@ -187,7 +197,7 @@ function playerAction(kind,runeCast=false){
     $('bl').textContent=label+' 준비 중…';updateBattleUI();
     setTimeout(()=>{
       if(B!==current)return;
-      if(effect)effect.dataset.impact='true';
+      if(effect){effect.dataset.impact='true';effect.visualStage.dataset.impact='true';}
       if(B.enemy.lessonId==='runeBasics'&&spell?.id==='basic')B.lessonBasic=true;
       B.hp=Math.max(0,B.hp-damage);
       if(spell?.status)CombatRules.applyStatus(B.enemyStatus,spell.status);

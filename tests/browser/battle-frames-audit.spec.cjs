@@ -23,10 +23,10 @@ test('지팡이와 마법의 준비·발사·실제 피해 프레임',async({pag
   {name:'rune-fire',element:'fire',rune:true}
  ];
  // Pausing and seeking visual animations does not change combat timers or HP.
- const seek=async (effectMs,playerMs,enemyMs)=>page.evaluate(([fx,player,enemy])=>{
+ const seek=async (effectMs,playerMs,enemyMs,stageMs=effectMs)=>page.evaluate(([fx,player,enemy,stage])=>{
   const set=(selector,ms)=>document.querySelectorAll(selector).forEach(node=>node.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms;}));
-  set('.spell-fx',fx);set('.strike-fx',enemy);set('#pa',player);set('#ea',enemy);
- },[effectMs,playerMs,enemyMs]);
+  set('.spell-fx',fx);set('.spell-stage',stage);set('.strike-fx',enemy);set('#pa',player);set('#ea',enemy);
+ },[effectMs,playerMs,enemyMs,stageMs]);
  for(const item of cases){
   await page.evaluate(element=>{
    if(B){B=null;$('battle').classList.add('hidden');}
@@ -50,7 +50,7 @@ test('지팡이와 마법의 준비·발사·실제 피해 프레임',async({pag
   // Attack applies at 280ms; spells apply at 550ms. Capture 80ms later,
   // while the target hurt pose and newly created impact mark are present.
   await page.clock.runFor(item.attack?180:370);
-  await seek(item.attack?360:630,item.attack?360:630,80);
+  await seek(item.attack?360:630,item.attack?360:630,80,80);
   expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);
   await expect(page.locator('#ea img.motion-hurt')).toHaveCount(1);
   await expect(page.locator('.strike-fx')).toHaveCount(1);

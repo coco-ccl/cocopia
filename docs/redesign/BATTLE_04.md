@@ -81,3 +81,21 @@ Chrome 1440×1000 DPR1, 격리 저장 fixture·연습 골렘을 사용하고 마
 위 시각 재검토 뒤 대지·별빛·달빛에 어두운 외곽을 추가하고 해당 명중 고리의 안팎에 대비선을 넣었으며 준비 고리는 즉시 나타나도록 보강했다. 표의 프레임은 이 보강 이후 다시 캡처했다. 정지 프레임에서 준비 고리와 피해·피격 표시는 확인했으나 작은 화면의 연속 재생에 대한 실기기 체감은 여전히 검증하지 않았다.
 
 최종 보강 뒤 순차 검사: `npm run check` 29 모듈, `npm test` 22개, `npm run build`, `npm run test:e2e` 112개 통과. 중간에 투명 가장자리의 정확한 0 검사에서 얼음 알파 1이 검출되어 최대 2/255 허용으로 수정했고 재검사했다. 새 잔상 노드가 기존 주 투사체 선택자에 함께 잡히는 문제는 기존 검사의 선택자를 주 투사체로 한정했다. 검사는 동시에 실행하지 않았다.
+
+## 전체 화면 스킬 재구성 — 2026-12-10
+
+전체 화면에서 연출이 작고 마법이 투사체와 잔상으로 비슷하다는 피드백을 반영했다. [파이널 판타지 XIV 흑마도사의 단일 대상·폭발 계열](https://eu.finalfantasyxiv.com/jobguide/blackmage/), [Riot의 시각 효과 명확성 원칙](https://www.riotgames.com/en/artedu/visual-effects), [Epic의 지면·회전·방사 레이어 VFX](https://dev.epicgames.com/community/learning/tutorials/OPylV/ultimate-guide-to-unreal-engine-niagara-vfx)를 조사해 공간과 연출의 원리를 참고했다. 다른 게임의 에셋이나 고유 스킬을 복제하지 않았다.
+
+기본 불꽃은 명중 지점의 불꽃, 얼음은 결정의 수렴, 대지는 지면에서 솟는 암석으로 구분했다. 별빛은 상대 주변 별의 집결과 방사, 달빛은 상대 양옆에서 내려오는 빛으로 바꾸어 고급 마법의 가로 투사체를 없앴다. 목표 주변 무대는 대상 높이와 화면 폭에 제한하고 중앙을 투명 처리해 대상과 정보판을 보호한다. 마스크 미지원 브라우저에서는 대상 뒤로 내려간다. 모션 줄이기에서도 정적인 준비·명중 표식과 행동명·피해 메시지를 제공한다. 신규 비트맵은 없으며 기존 효과 에셋을 재사용하고 CSS로 구성했다. 피해 적용은 기존 550ms 콜백과 동일하며 전투 규칙·저장 스키마·자원은 변경하지 않았다.
+
+다음 움직이는 WebP는 격리 저장·준비 게이지와 특수 예고를 fixture로 설정한 뒤 Chrome에서 PC 실제 클릭 및 모바일 터치 에뮬레이션으로 시전할 때 CDP가 실제 시간 순서로 수집한 프레임을 기록한 것이다. 프레임 간 실제 수신 간격을 사용했으며 대략 60~116ms 간격으로 누락 프레임이 있을 수 있다. 실기기 녹화나 사람의 직접 플레이는 아니다. 1440×1000, 360×640, 390×844의 상태판·경고·명령 영역이 신규 무대 사각형과 겹치지 않음, 포인터 입력 통과, 무대 크기, 550ms 전후 피해 및 모션 줄이기를 자동 검사했다. 불꽃과 대지의 모바일 명중은 짧아 실제 기기에서 체감 검토가 필요하다.
+
+| 화면 | 불꽃 | 얼음 | 대지 | 별빛 | 달빛 |
+| --- | --- | --- | --- | --- | --- |
+| PC | [재생](battle04/vfx-motion/1440-fire.webp) | [재생](battle04/vfx-motion/1440-ice.webp) | [재생](battle04/vfx-motion/1440-earth.webp) | [재생](battle04/vfx-motion/1440-advanced.webp) | [재생](battle04/vfx-motion/1440-lunar.webp) |
+| 360 | [재생](battle04/vfx-motion/360-fire.webp) | [재생](battle04/vfx-motion/360-ice.webp) | [재생](battle04/vfx-motion/360-earth.webp) | [재생](battle04/vfx-motion/360-advanced.webp) | [재생](battle04/vfx-motion/360-lunar.webp) |
+| 390 | [재생](battle04/vfx-motion/390-fire.webp) | [재생](battle04/vfx-motion/390-ice.webp) | [재생](battle04/vfx-motion/390-earth.webp) | [재생](battle04/vfx-motion/390-advanced.webp) | [재생](battle04/vfx-motion/390-lunar.webp) |
+
+동일 조건의 고정 시점 PC 명중: [불꽃](battle04/vfx-motion/frame-fire-impact.webp) · [얼음](battle04/vfx-motion/frame-ice-impact.webp) · [대지](battle04/vfx-motion/frame-earth-impact.webp) · [별빛](battle04/vfx-motion/frame-advanced-impact.webp) · [달빛](battle04/vfx-motion/frame-lunar-impact.webp). 사전/발사 프레임도 같은 폴더에 보존했다. 고정 캡처는 브라우저 가상 시간과 CSS 애니메이션 위치를 지정했으며, 명중 무대는 피해 후 80ms 위치로 별도 지정한다. 실시간 자료와 구별한다.
+
+최종 순차 검증: `npm run check` 29 모듈, `npm test` 22개, `npm run build`, `npm run test:e2e` 116개 통과. 독립 검토에서 1차 결과의 달빛이 캐릭터 뒤에 묻히고 기본 속성 도형이 평평한 문제를 발견해 폭·양옆 광선·표면 질감·모션 줄이기 정지 표식을 보강한 뒤 다시 검사했다. 최종 캡처에서 주요 상태와 경고는 보였고 명중 위치의 속성별 형태가 구분되었다. 실제 휴대기기, Safari/Firefox, 스크린 리더, 전 조합과 프레임의 가독성 및 플레이어의 미적 선호는 미검증이다. 따라서 04 전체는 계속 진행 중이다.

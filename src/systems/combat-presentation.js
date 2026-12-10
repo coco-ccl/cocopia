@@ -18,7 +18,7 @@ function setupBattlePresentation(){
   root.dataset.bookReady='false';root.style.setProperty('--command-book',`url("${book.src}")`);
   book.decode().then(()=>{if(B===current)root.dataset.bookReady='true';}).catch(()=>{if(B===current)root.dataset.bookReady='error';});
   root.dataset.enemyKind=B.enemy.boss?'boss':'slime';root.dataset.ready='false';root.classList.remove('is-impacting');
-  root.querySelectorAll('.spell-fx,.strike-fx,.hitnum,.battle-enter,.battle-companions').forEach(n=>n.remove());
+  root.querySelectorAll('.spell-fx,.spell-stage,.strike-fx,.hitnum,.battle-enter,.battle-companions').forEach(n=>n.remove());
   $('battleLocation').textContent=B.enemy.lessonId?'마법 교실 · 기본 마법을 쓰고 승리하세요':B.enemy.training?(B.enemy.practiceGuard?'타이밍 방어 연습 · 보상 없음':'마법 연습 · 보상 없음'):zones[s.zone].name+(B.enemy.boss?' · 봉인된 기운':' · 야생의 기척');
   $('btitle').textContent=B.enemy.name;
   $('playerTrait').textContent=`Lv.${s.level} · ${elements[s.element].label}`;
