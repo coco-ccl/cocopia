@@ -1,6 +1,7 @@
 // Offline selected Pixelfx studies. See docs/redesign/PIXELFX_SOURCES.md.
-import {loadEffect,renderFrames,save} from '../../vendor/pixelfx/tools/lib/fxlib.mjs';
+import {loadEffect,save} from '../../vendor/pixelfx/tools/lib/fxlib.mjs';
 import {encodePNG} from '../../vendor/pixelfx/tools/lib/png.mjs';
+import {renderHiResFrames} from './render-hires.mjs';
 const choices=[
  {id:'nature/earth-spike',name:'earth',impact:.34,end:1.9,palette:['#3c493c','#536249','#6b7d5c','#82946c','#a0ae85','#bec9a0','#dae1ba','#f6efce'],glow:['#665c4b','#9a8d65','#c9bb84','#e4d8a6','#fff4d0']},
  {id:'arcane/mana-burst',name:'advanced',impact:.22,end:1.4,palette:['#493c68','#665682','#8d78a0','#b09bbc','#d0bad1','#e8d9df','#f7eedf','#fff9e6']},
@@ -10,16 +11,16 @@ const choices=[
 ];
 for(const item of choices){
  const fx=await loadEffect(item.id,new URL('../../vendor/pixelfx/src/fx/',import.meta.url).pathname);
- const result=renderFrames(fx,{fps:40,bg:'none',actor:false,options:{palette:item.palette,...(item.glow?{glow:item.glow}:{})}});
- const alternate=renderFrames(fx,{fps:40,bg:'none',actor:false,options:{palette:item.palette,seed:13,...(item.glow?{glow:item.glow}:{})}});
- const w=264,h=256,count=40,cols=20,sheet=new Uint8Array(w*cols*h*2*4);
+ const result=renderHiResFrames(fx,{fps:40,options:{palette:item.palette,...(item.glow?{glow:item.glow}:{})}});
+ const alternate=renderHiResFrames(fx,{fps:40,options:{palette:item.palette,seed:13,...(item.glow?{glow:item.glow}:{})}});
+ const scale=2,w=264*scale,h=256*scale,count=40,cols=10,sheet=new Uint8Array(w*cols*h*4*4);
  const sample=(r,t)=>{const tm=item.name==='rune'?t*2:item.name==='attack'?t*.5:t<.55?t/.55*item.impact:item.impact+(t-.55)/.45*(item.end-item.impact);return r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(tm*40)))].clear;};
  // Place differently sized and staggered renditions in the bounded target stage.
- const draw=(frame,src,scale,x,y,flip,alpha)=>{
-  const sw=Math.round(result.w*scale),sh=Math.round(result.h*scale);
+ const draw=(frame,src,factor,x,y,flip,alpha)=>{
+  const sw=Math.round(result.w*factor),sh=Math.round(result.h*factor);
   for(let j=0;j<sh;j++)for(let k=0;k<sw;k++){
-   const xx=x+k,yy=y+j;if(xx<0||xx>=w||yy<0||yy>=h)continue;
-   const sx=Math.min(result.w-1,Math.floor((flip?sw-1-k:k)/scale)),sy=Math.min(result.h-1,Math.floor(j/scale));
+   const xx=x*scale+k,yy=y*scale+j;if(xx<0||xx>=w||yy<0||yy>=h)continue;
+   const sx=Math.min(result.w-1,Math.floor((flip?sw-1-k:k)/factor)),sy=Math.min(result.h-1,Math.floor(j/factor));
    const si=(sy*result.w+sx)*4,di=(yy*w+xx)*4,a=src[si+3]/255*alpha,b=frame[di+3]/255,o=a+b*(1-a);if(!o)continue;
    for(let c=0;c<3;c++)frame[di+c]=Math.round((src[si+c]*a+frame[di+c]*b*(1-a))/o);
    frame[di+3]=Math.round(o*255);
@@ -40,6 +41,6 @@ for(const item of choices){
   }
   for(let y=0;y<h;y++)sheet.set(frame.subarray(y*w*4,(y+1)*w*4),((Math.floor(i/cols)*h+y)*w*cols+(i%cols)*w)*4);
  }
- save(new URL(`../../assets/effects/pixelfx/${item.name}-study.png`,import.meta.url).pathname,encodePNG(w*cols,h*2,sheet));
+ save(new URL(`../../assets/effects/pixelfx/${item.name}-study.png`,import.meta.url).pathname,encodePNG(w*cols,h*4,sheet));
  console.log(item.name,fx.meta.size,fx.meta.origin);
 }

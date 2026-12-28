@@ -1,5 +1,19 @@
 /* Presentation and optional input buffering. No persistent combat state is added. */
 let battleResultTimer;
+// Large data URLs exceed browser CSS token limits. Convert embedded assets once
+// to short object URLs so the standalone file can display its battle artwork.
+const battleArtworkUrls=new Map();
+function battleArtworkUrl(source){
+  const absolute=new URL(source,document.baseURI).href;
+  if(!absolute.startsWith('data:'))return absolute;
+  if(battleArtworkUrls.has(absolute))return battleArtworkUrls.get(absolute);
+  const comma=absolute.indexOf(','),header=absolute.slice(5,comma),encoded=absolute.slice(comma+1);
+  if(comma<0||!header.endsWith(';base64'))return absolute;
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:header.slice(0,-7)}));
+  battleArtworkUrls.set(absolute,url);return url;
+}
 function dismissBattleResult(){clearTimeout(battleResultTimer);$('battleResult').classList.add('hidden');}
 function setCommandLabel(button,label,key){
   if(button.dataset.label===label)return;button.dataset.label=label;button.replaceChildren();
@@ -11,10 +25,10 @@ function setupBattlePresentation(){
   $('battle').dataset.supportOpen='false';$('supportToggle').setAttribute('aria-expanded','false');$('supportToggle').textContent='동료 · 아이템 열기';
   const root=$('battle'),profile=CombatRules.profile(B.enemy);
   const terrain=B.enemy.lessonId?'class':B.enemy.training?'forest':s.zone==='cave'?'cave':s.zone==='archive'?'archive':'forest';
-  const current=B,scene=new Image();scene.src=new URL(combatArtwork[terrain],document.baseURI).href;
+  const current=B,scene=new Image();scene.src=battleArtworkUrl(combatArtwork[terrain]);
   root.dataset.artReady='false';root.style.setProperty('--battle-art',`url("${scene.src}")`);
   scene.decode().then(()=>{if(B===current)root.dataset.artReady='true';}).catch(()=>{if(B===current)root.dataset.artReady='error';});
-  const book=new Image();book.src=new URL(commandArtwork.book,document.baseURI).href;
+  const book=new Image();book.src=battleArtworkUrl(commandArtwork.book);
   root.dataset.bookReady='false';root.style.setProperty('--command-book',`url("${book.src}")`);
   book.decode().then(()=>{if(B===current)root.dataset.bookReady='true';}).catch(()=>{if(B===current)root.dataset.bookReady='error';});
   root.dataset.enemyKind=B.enemy.boss?'boss':'slime';root.dataset.ready='false';root.classList.remove('is-impacting');
