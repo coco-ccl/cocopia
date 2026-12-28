@@ -14,17 +14,20 @@ const recipes=[
  {element:'fire',tier:2,id:'fire/_hires-fireball',end:1.15,anchor:'center'},
  {element:'fire',tier:3,id:'fire/_hires-fire-ring',impact:.32,end:1.55},
  {element:'fire',tier:5,id:'fire/_hires-meteor',impact:.62,end:2.25},
- {element:'ice',tier:1,id:'ice/ice-crystal',end:1.4,anchor:'center'},
+ {element:'ice',tier:1,id:'ice/_storybook-flurry',end:1.4,anchor:'center'},
  {element:'ice',tier:2,id:'ice/ice-lance',end:.75,anchor:'center'},
  {element:'ice',tier:3,id:'ice/icicle-fall',impact:.93,end:1.55},
  {element:'ice',tier:5,id:'ice/frost-nova',impact:.62,end:2.05},
  {element:'earth',tier:1,id:'nature/boulder',impact:.5,end:1.1,anchorX:140},
- {element:'earth',tier:2,id:'nature/root-snare',impact:.34,end:1.55},
- {element:'earth',tier:3,id:'nature/thorns',impact:.3,end:1.2,anchorX:110},
+ {element:'earth',tier:2,id:'nature/root-snare',impact:.62,end:1.55,offsets:[-90,90]},
+ {element:'earth',tier:3,id:'nature/thorns',impact:.62,end:1.2,anchorX:110},
  {element:'earth',tier:5,id:'nature/quake',impact:.5,end:1.7},
 ];
 const outW=528,outH=512,cols=10,frames=40;
+// Optional element-tier argument regenerates one effect without touching other sheets.
+const requested=process.argv[2];
 for(const item of recipes){
+ if(requested && requested!==`${item.element}-${item.tier}`)continue;
  const fx=await loadEffect(item.id,new URL('../../vendor/pixelfx/src/fx/',import.meta.url).pathname);
  const r=renderHiResFrames(fx,{fps:40,maxTime:item.end,options:{palette:palettes[item.element]}});
  const sheet=new Uint8Array(outW*cols*outH*4*4),[W,H]=fx.meta.size,[OX,OY]=fx.meta.origin;
@@ -35,8 +38,10 @@ for(const item of recipes){
   const t=i/frames,tm=item.impact===undefined?t*item.end:t<.55?t/.55*item.impact:item.impact+(t-.55)/.45*(item.end-item.impact);
   const src=r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(tm*40)))].clear;
   const ox=(i%cols)*outW,oy=Math.floor(i/cols)*outH;
-  for(let y=0;y<drawH;y++){const yy=y0+y;if(yy<0||yy>=outH)continue;const sy=Math.min(r.h-1,Math.floor(y/fit));
-   for(let x=0;x<drawW;x++){const xx=x0+x;if(xx<0||xx>=outW)continue;const sx=Math.min(r.w-1,Math.floor(x/fit)),from=(sy*r.w+sx)*4,to=((oy+yy)*outW*cols+ox+xx)*4;sheet[to]=src[from];sheet[to+1]=src[from+1];sheet[to+2]=src[from+2];sheet[to+3]=src[from+3];}
+  for(const offset of (item.offsets??[0]))for(let y=0;y<drawH;y++){const yy=y0+y;if(yy<0||yy>=outH)continue;const sy=Math.min(r.h-1,Math.floor(y/fit));
+   for(let x=0;x<drawW;x++){const xx=x0+x+offset;if(xx<0||xx>=outW)continue;const sx=Math.min(r.w-1,Math.floor(x/fit)),from=(sy*r.w+sx)*4,to=((oy+yy)*outW*cols+ox+xx)*4;const a=src[from+3]/255;if(!a)continue;const b=sheet[to+3]/255,out=a+b*(1-a);
+    for(let c=0;c<3;c++)sheet[to+c]=Math.round((src[from+c]*a+sheet[to+c]*b*(1-a))/out);
+    sheet[to+3]=Math.round(out*255);}
   }
  }
  const path=new URL(`../../assets/effects/pixelfx/${item.element}-tier${item.tier}.png`,import.meta.url).pathname;

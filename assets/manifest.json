@@ -767,7 +767,7 @@
     "mime": "image/png",
     "width": 5280,
     "height": 2048,
-    "sha256": "4c82dc5b500af07fa4dfd25430733e9be49533ff29e926860666a4128827823e"
+    "sha256": "296c2cc6011d34d2da5f138f38e886ca37e5723079efdd6e8d59c873f86ef57d"
   },
   {
     "path": "assets/effects/pixelfx/ice-tier2.png",
@@ -802,14 +802,14 @@
     "mime": "image/png",
     "width": 5280,
     "height": 2048,
-    "sha256": "05e1fb71b55d489b58e1accd8da675bbc656b697d98e585a914b8c2969aca0f7"
+    "sha256": "6f77a39efec8e9f2e6894ec9d586f04f4ec4dce3d537286f0ff1be8796756317"
   },
   {
     "path": "assets/effects/pixelfx/earth-tier3.png",
     "mime": "image/png",
     "width": 5280,
     "height": 2048,
-    "sha256": "0190c89f802c6e8f808a7fd87752aa7061b747deb40d3db783f78748436c37f4"
+    "sha256": "3d1be6b2bf5eb6ebeca4691b1891eba09e1cee11c65bfcf72a97e318b1b33c34"
   },
   {
     "path": "assets/effects/pixelfx/earth-tier5.png",

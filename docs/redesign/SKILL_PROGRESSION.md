@@ -21,7 +21,7 @@
 | 속성 | 1단계 원본 | 2단계 원본 | 3단계 원본 | 4단계 | 5단계 원본 |
 | --- | --- | --- | --- | --- | --- |
 | 불꽃 | `fire/spirit-flame` | `fire/fireball` | `fire/fire-ring` | 기존 `fire-study` | `fire/meteor` |
-| 얼음 | `ice/ice-crystal` | `ice/ice-lance` | `ice/icicle-fall` | 기존 `ice-study` | `ice/frost-nova` |
+| 얼음 | `ice/_storybook-flurry` | `ice/ice-lance` | `ice/icicle-fall` | 기존 `ice-study` | `ice/frost-nova` |
 | 대지 | `nature/boulder` | `nature/root-snare` | `nature/thorns` | 기존 `earth-study` | `nature/quake` |
 
 `scripts/vfx/render-tiers.mjs`는 원본 팔레트, 시점, 피벗과 위치를 조정해 각 528×512 프레임 40개를 오프라인에서 생성한다. 명중 기준 시간은 기존 550ms에 맞췄고 단계별 무대 크기를 조정했다. `assets/manifest.json`에 12개 새 시트의 크기·SHA256을 기록한다. 상세 고해상도 래스터라이저와 라이선스 고지는 [PIXELFX_SOURCES](PIXELFX_SOURCES.md)를 따른다.
@@ -33,3 +33,9 @@
 2026-12-28 검사: `npm run check` 30개 모듈, `npm test` 26개, `npm run build` 통과. 격리 fixture에서 15개 효과 선택, 단계 마법 시전·선택 저장·경험치 레벨업, 360px 터치 시전, 문양 강화와 독립 파일 효과·배경 검사를 실행했다. 독립 파일의 네 배경 검사는 첫 실행에서 시간 제한에 걸렸고 단독 재실행에서 통과했다. 사용자 요청에 따라 전체 브라우저 회귀는 반복하지 않았다. 대표 캡처는 고정 시간 화면이며 모든 기술의 자연스러운 연속 움직임, 전체 장기 밸런스, 실제 휴대기기·Safari·Firefox는 미검증이다.
 
 2026-12-28 투사체 보정: 바닥 기준으로 배치된 시트에 캐릭터 중심 간 이동량을 적용하면서 출발 위치가 위로 어긋났다. 불꽃·얼음 1·2단계는 시트 안 실제 그림의 기준점과 캐릭터 중심을 맞추고, 무대를 전투 영역으로 넓혀 크기가 다른 상대에서도 이동 중 잘리지 않게 했다. 528×512 기준 수직 중심은 불꽃 1단계 205, 얼음 1단계 185, 두 속성 2단계 280이다. 시트를 다시 바꾸면 이 값도 확인해야 한다. [PC 출발 프레임](battle04/projectile-origin/desktop.jpg) · [360 출발 프레임](battle04/projectile-origin/mobile.jpg)은 격리 fixture 후 클릭·터치 에뮬레이션에서 애니메이션을 60ms로 고정한 표본이며 실기기 검증은 아니다.
+
+## 2026-12-28 시각 후속 조정
+
+얼음 1단계는 흰 테두리 마름모로 보이던 `ice/ice-crystal` 대신 같은 96×100 원본 무대와 `[48, 92]` 피벗의 눈송이·서리 입자 `ice/_storybook-flurry`를 사용한다. Pixelfx `frost-nova.js`의 여섯 갈래 눈송이 모티브와 `ice-crystal.js`의 배치를 참고해 투명한 광원, 회전하는 가지와 주변 입자를 직접 그렸으며 원본 두 파일은 그대로 보관한다. 원본 출처·고정 커밋·MIT 고지는 [PIXELFX_SOURCES](PIXELFX_SOURCES.md)를 따른다.
+
+대지 2·3단계는 550ms 피해 시점에 성장 중인 작은 선만 보이던 시간 배치를 조정했다. 원본 연출 진행 시간을 각각 0.34초와 0.30초에서 0.62초로 옮겼다. 대지 2단계는 몬스터 중심 마스크 밖에서도 보이도록 같은 뿌리를 양옆으로 배치했다. 얼음 눈송이의 중심은 시트의 약 y=184로 기존 발사 기준 y=185에 맞췄다. 게임의 피해 판정 시간은 바꾸지 않았다. 재생성은 `node scripts/vfx/render-tiers.mjs ice-1`, `earth-2`, `earth-3` 순으로 각 명령을 실행하거나 인수 없이 전체를 생성한다. 각 게임 시트는 528×512 프레임 40개를 유지한다. 화면에서의 크기, 움직임, 캐릭터 가림은 실제 재생으로 별도 판단해야 한다.

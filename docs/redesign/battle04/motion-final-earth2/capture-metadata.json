@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": 1440,
+    "element": "earth",
+    "tier": 2,
+    "frames": 15,
+    "first": 150,
+    "last": 1266,
+    "click": 102,
+    "maxGap": 168
+  },
+  {
+    "viewport": 360,
+    "element": "earth",
+    "tier": 2,
+    "frames": 14,
+    "first": 309,
+    "last": 1495,
+    "click": 102,
+    "maxGap": 138
+  }
+]

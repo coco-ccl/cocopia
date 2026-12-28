@@ -44,7 +44,7 @@ function endBattle(win){
       if(s.kills >= 3){
         s.quest = 3;
         s.good += 15;
-        s.level = 2;
+        s.level = Math.max(2, s.level);
       }
     }
     s.level=SkillRules.levelAfterVictory(s.level,s.xp);

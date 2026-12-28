@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": 1440,
+    "element": "ice",
+    "tier": 1,
+    "frames": 20,
+    "first": 81,
+    "last": 1343,
+    "click": 100,
+    "maxGap": 107
+  },
+  {
+    "viewport": 360,
+    "element": "ice",
+    "tier": 1,
+    "frames": 17,
+    "first": 189,
+    "last": 1493,
+    "click": 102,
+    "maxGap": 114
+  }
+]

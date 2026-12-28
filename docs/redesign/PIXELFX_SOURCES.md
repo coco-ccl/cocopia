@@ -37,3 +37,7 @@ node scripts/vfx/render-extra.mjs
 `scripts/vfx/render-hires.mjs`는 원본 효과의 움직임·좌표를 유지하면서 도형, 광원, 입자를 가로·세로 두 배의 픽셀에 직접 래스터화한다. 단순히 기존 PNG를 확대하는 방식이 아니다. 각 게임용 프레임은 264×256에서 528×512로, 40프레임 시트는 5280×2048로 바뀌었다. 프레임 수와 피해 시점은 유지한다. 원본 도트 스타일과 입자 구성은 남으므로 완전히 새로운 수채화 그림이 되지는 않는다.
 
 원본은 그대로 보관했다. 불꽃의 화면 좌표 디스크 반지름만 고해상도 배율에 맞추기 위해 동일 커밋의 `fire/_lib.js`와 `fire/flame-pillar.js`를 `_hires-lib.js`, `_hires-flame-pillar.js`로 별도 복사하고 두 디스크 함수의 반지름과 라이브러리 import를 변경했다. 나머지 효과는 원본 코드와 새 래스터라이저를 직접 사용한다. 두 생성 스크립트를 위 순서대로 실행해 오프라인 재생성하며, manifest의 해시와 크기를 갱신한다. 고해상도 시트는 메모리를 더 사용하므로 실제 휴대기기 성능은 별도 확인이 필요하다.
+
+## 얼음 1단계 동화풍 변형
+
+`vendor/pixelfx/src/fx/ice/_storybook-flurry.js`는 위 고정 커밋의 [ice-crystal.js](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/ice/ice-crystal.js)의 무대 크기와 피벗 및 [frost-nova.js](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/ice/frost-nova.js)의 눈송이 모티브를 참고하여 새로 작성했다. 결정체의 각진 외곽과 면을 빼고 회전하는 여섯 갈래, 부드러운 냉기와 입자로 바꿨다. 원본은 수정하지 않고 MIT 라이선스와 고지를 그대로 보존한다. `node scripts/vfx/render-tiers.mjs ice-1`로 오프라인에서 재생성한다. 대지 2·3단계의 시각 시점 수정과 선택적 재생성은 [SKILL_PROGRESSION](SKILL_PROGRESSION.md)에 기록했다.

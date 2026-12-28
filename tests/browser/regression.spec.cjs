@@ -108,6 +108,13 @@ test('에피소드 1 전투 · 성장 · 퀘스트 · 고급 마법', async ({ p
   await page.getByRole('button',{name:'고급 마법 배우기 (25점)',exact:true}).click();
   expect(await page.evaluate(() => s.quest)).toBe(7);
 });
+test('숲 시험 완료 시 기존 레벨을 낮추지 않음', async ({ page }) => {
+  await load(page, { quest:2, zone:'forest', level:4, xp:0, spells:['basic'], kills:2, defeated:['slime1','slime2'], boss:false, hp:100, mp:50 });
+  await win(page, 'forest', 'slime3');
+  expect(await page.evaluate(() => [s.quest,s.kills,s.level])).toEqual([3,3,4]);
+  await page.reload();
+  expect(await page.evaluate(() => s.level)).toBe(4);
+});
 test('에피소드 2 단서 · 오답과 정답 · 파수꾼 · 달빛 마법', async ({ page }) => {
   test.setTimeout(120000);
   await load(page, { quest:7, zone:'school', hp:100, mp:50 });

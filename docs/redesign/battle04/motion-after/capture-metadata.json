@@ -1,0 +1,62 @@
+[
+  {
+    "viewport": 1440,
+    "element": "ice",
+    "tier": 1,
+    "frames": 18,
+    "first": 162,
+    "last": 1358,
+    "click": 101,
+    "maxGap": 113
+  },
+  {
+    "viewport": 1440,
+    "element": "earth",
+    "tier": 2,
+    "frames": 16,
+    "first": 252,
+    "last": 1419,
+    "click": 101,
+    "maxGap": 115
+  },
+  {
+    "viewport": 1440,
+    "element": "earth",
+    "tier": 3,
+    "frames": 16,
+    "first": 286,
+    "last": 1458,
+    "click": 102,
+    "maxGap": 131
+  },
+  {
+    "viewport": 360,
+    "element": "ice",
+    "tier": 1,
+    "frames": 17,
+    "first": 170,
+    "last": 1450,
+    "click": 102,
+    "maxGap": 112
+  },
+  {
+    "viewport": 360,
+    "element": "earth",
+    "tier": 2,
+    "frames": 18,
+    "first": 212,
+    "last": 1471,
+    "click": 102,
+    "maxGap": 138
+  },
+  {
+    "viewport": 360,
+    "element": "earth",
+    "tier": 3,
+    "frames": 16,
+    "first": 219,
+    "last": 1503,
+    "click": 101,
+    "maxGap": 160
+  }
+]
