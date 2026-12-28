@@ -100,13 +100,20 @@ function playSpellEffect(spell,empowered=false){
  const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.tier?spell.element:spell.id;layer.dataset.tier=String(spell.tier||0);
  // The effect stage is clipped to the battle; information panels remain above it.
  // This is presentation only: the combat callback below remains the authority for impact.
- const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.dataset.tier=layer.dataset.tier;stage.dataset.flight=String(!!spell.tier&&spell.tier<=2&&(spell.element==='fire'||spell.element==='ice'));stage.setAttribute('aria-hidden','true');
- // Size the artwork by its visible silhouette, not its mostly transparent frame.
- // The stage spans the battle so effects near an edge are not clipped prematurely.
+ const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.dataset.tier=layer.dataset.tier;
+ const flight=!!spell.tier&&spell.tier<=2&&(spell.element==='fire'||spell.element==='ice')&&!['legacy','original'].includes(battle.dataset.vfxPreview);
+ stage.dataset.flight=String(flight);stage.setAttribute('aria-hidden','true');
+ // Projectile sheets contain transparent margins; their visible centers differ from
+ // the sprite-frame center. Position those centers at the actual actor centers.
  const tierSize=[0,2.1,2.35,2.7,3.2,3.6][spell.tier||0]||3.2;
- const stageHeight=e.height*tierSize*(rect.width>760?1:.703125),stageBottom=e.bottom-rect.top+e.height*.15;
- const stageTop=stageBottom-stageHeight;
+ const effectHeight=e.height*tierSize*(rect.width>760?1:.703125),stageBottom=e.bottom-rect.top+e.height*.15;
+ const stageTop=flight?0:stageBottom-effectHeight,stageHeight=flight?rect.height:effectHeight;
  stage.style.left='50%';stage.style.top=stageTop+'px';stage.style.width=rect.width+'px';stage.style.height=stageHeight+'px';
+ if(flight){
+  const anchorY=spell.tier===1?(spell.element==='fire'?205:185):280;
+  stage.style.setProperty('--projectile-height',effectHeight+'px');
+  stage.style.setProperty('--projectile-top',(ey-effectHeight*anchorY/512)+'px');
+ }
  stage.style.setProperty('--travel-x',(sx-ex)+'px');stage.style.setProperty('--travel-y',(sy-ey)+'px');
  stage.style.setProperty('--impact-edge-x',(-e.width*.55)+'px');stage.style.setProperty('--impact-edge-y',(-e.height*.12)+'px');
  stage.style.setProperty('--effect-x',ex+'px');stage.style.setProperty('--actor-mask-y',(ey-stageTop)+'px');
