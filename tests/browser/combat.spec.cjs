@@ -18,7 +18,7 @@ test('습득한 마법 모두 선택 · 각각 MP 8 · 고유 효과 · 재접�
   const before=await page.evaluate(()=>s.mp);
   await page.locator('[data-act="spell"]').click();
   await expect(page.locator('.spell-stage')).toBeVisible();
-  expect(await page.locator('.spell-stage').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('-study.png');
+  expect(await page.locator('.spell-stage').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toMatch(/-(?:study|tier1)\.png/);
   expect(await page.evaluate(()=>s.mp)).toBe(before-8);
   await settled(page);
  }
@@ -26,7 +26,7 @@ test('습득한 마법 모두 선택 · 각각 MP 8 · 고유 효과 · 재접�
  await page.reload();expect(await page.evaluate(()=>s.selectedSpell)).toBe('lunar');
 });
 test('미습득 마법 숨김 · MP 부족 · 중복 클릭 및 잘못된 명령은 자원 미차감',async({page})=>{
- await setup(page,{spells:['basic'],mp:7});await battle(page);await ready(page);
+ await setup(page,{level:1,spells:['basic'],mp:7});await battle(page);await ready(page);
  await expect(page.locator('[data-spell]')).toHaveCount(1);
  await expect(page.locator('[data-act="spell"]')).toBeDisabled();
  expect(await page.evaluate(()=>{playerAction('spell');playerAction('unknown');return[s.mp,B.pg];})).toEqual([7,100]);
@@ -35,7 +35,7 @@ test('미습득 마법 숨김 · MP 부족 · 중복 클릭 및 잘못된 명령
 });
 for(const [element,status]of[['fire','burn'],['ice','freeze'],['earth','poison']]){
  test(`${element} 기본 마법 상태 이상 적용`,async({page})=>{
-  await setup(page,{element,spells:['basic']});await battle(page);await ready(page);
+  await setup(page,{element,level:1,spells:['basic']});await battle(page);await ready(page);
   await page.locator('[data-act="spell"]').click();await settled(page);
   expect(await page.evaluate(status=>!!B.enemyStatus[status],status)).toBe(true);
   await expect(page.locator('#combatStatus')).not.toContainText('상대: 없음');

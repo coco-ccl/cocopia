@@ -3,6 +3,7 @@
   "src/systems/data.js",
   "src/systems/pet-rules.js",
   "src/systems/lesson-rules.js",
+  "src/systems/skill-rules.js",
   "src/systems/save-format.js",
   "src/systems/state.js",
   "src/systems/world.js",

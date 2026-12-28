@@ -33,7 +33,7 @@ for(const viewport of [{width:1440,height:1000},{width:360,height:640},{width:39
    await expect(page.locator('.spell-fx')).toBeVisible();
    const stage=page.locator('.spell-stage');await expect(stage).toHaveAttribute('data-kind',name);
    const bounds=await page.evaluate(()=>{const stage=document.querySelector('.spell-stage'),r=stage.getBoundingClientRect();const overlap=n=>{const b=n.getBoundingClientRect();return r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top;};return {pointer:getComputedStyle(stage).pointerEvents,width:r.width,height:r.height,actor:$('ea').getBoundingClientRect().height,stageZ:Number(getComputedStyle(stage).zIndex),infoZ:Number(getComputedStyle(document.querySelector('.enemy-fighter .fighter-info')).zIndex),covered:[...document.querySelectorAll('.fighter-info,#windup:not(.hidden),.combat-console')].some(overlap)};});
-   expect(bounds.pointer).toBe('none');expect(bounds.width).toBeGreaterThan(bounds.actor);expect(bounds.height).toBeGreaterThanOrEqual(bounds.actor*(viewport.width<760?2.2:3.1));expect(bounds.infoZ).toBeGreaterThan(bounds.stageZ);
+   expect(bounds.pointer).toBe('none');expect(bounds.width).toBeGreaterThan(bounds.actor);expect(bounds.height).toBeGreaterThanOrEqual(bounds.actor*(spell==='basic'?(viewport.width<760?1.45:2.0):(viewport.width<760?2.2:3.1)));expect(bounds.infoZ).toBeGreaterThan(bounds.stageZ);
    await page.waitForTimeout(200);
    expect(await page.evaluate(()=>B.hp),`${name} 피해 전`).toBe(before);
    await page.waitForTimeout(450);

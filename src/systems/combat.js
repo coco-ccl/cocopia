@@ -47,7 +47,8 @@ function endBattle(win){
         s.level = 2;
       }
     }
-    if(s.level>previousLevel162){s.hp=100;s.mp=50;log('레벨업! 체력과 마나가 모두 회복되었습니다.');}
+    s.level=SkillRules.levelAfterVictory(s.level,s.xp);
+    if(s.level>previousLevel162){s.hp=100;s.mp=50;log('레벨업! 체력과 마나가 회복되었습니다.'+(s.spells.includes('basic')&&previousLevel162<5?' 새로운 속성 마법이 열렸어요.':''));}
     else log('전투 승리! 핀과 경험치를 획득했습니다.');
   } else {
     s.hp = 100; s.mp = 50;
@@ -96,15 +97,18 @@ function playSpellEffect(spell,empowered=false){
  const center=r=>[r.left+r.width/2-rect.left,r.top+r.height/2-rect.top];
  const [sx,sy]=center(p),[ex,ey]=center(e);
  const {symbol,color}=spell;
- const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.id==='basic'?spell.element:spell.id;
+ const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.tier?spell.element:spell.id;layer.dataset.tier=String(spell.tier||0);
  // The effect stage is clipped to the battle; information panels remain above it.
  // This is presentation only: the combat callback below remains the authority for impact.
- const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.setAttribute('aria-hidden','true');
+ const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.dataset.tier=layer.dataset.tier;stage.dataset.flight=String(!!spell.tier&&spell.tier<=2&&(spell.element==='fire'||spell.element==='ice'));stage.setAttribute('aria-hidden','true');
  // Size the artwork by its visible silhouette, not its mostly transparent frame.
  // The stage spans the battle so effects near an edge are not clipped prematurely.
- const stageHeight=e.height*(rect.width>760?3.2:2.25),stageBottom=e.bottom-rect.top+e.height*.15;
+ const tierSize=[0,2.1,2.35,2.7,3.2,3.6][spell.tier||0]||3.2;
+ const stageHeight=e.height*tierSize*(rect.width>760?1:.703125),stageBottom=e.bottom-rect.top+e.height*.15;
  const stageTop=stageBottom-stageHeight;
  stage.style.left='50%';stage.style.top=stageTop+'px';stage.style.width=rect.width+'px';stage.style.height=stageHeight+'px';
+ stage.style.setProperty('--travel-x',(sx-ex)+'px');stage.style.setProperty('--travel-y',(sy-ey)+'px');
+ stage.style.setProperty('--impact-edge-x',(-e.width*.55)+'px');stage.style.setProperty('--impact-edge-y',(-e.height*.12)+'px');
  stage.style.setProperty('--effect-x',ex+'px');stage.style.setProperty('--actor-mask-y',(ey-stageTop)+'px');
  stage.style.setProperty('--actor-mask-w',e.width*.22+'px');stage.style.setProperty('--actor-mask-h',e.height*.30+'px');
  for(let i=0;i<7;i++){const part=document.createElement('i'),a=i*Math.PI*2/7;part.className='stage-part';part.style.setProperty('--part',i);part.style.setProperty('--x',(50+Math.cos(a)*39)+'%');part.style.setProperty('--y',(50+Math.sin(a)*36)+'%');stage.append(part);}
@@ -134,7 +138,7 @@ function renderSpellChoices(){
     const button=document.createElement('button');button.className='spell-card';button.dataset.spell=spell.id;button.dataset.element=spell.element;
     const rune=document.createElement('i');rune.className='rune';rune.setAttribute('aria-hidden','true');
     const copy=document.createElement('span'),name=document.createElement('strong'),description=document.createElement('small');
-    name.textContent=spell.name;description.textContent=`${CombatRules.damage(spell,s,B.enemy,gearStats().magic)} 피해 · ${spell.id==='basic'?spell.detail:spell.id==='lunar'?'중립':'속성'}`;copy.append(name,description);
+    name.textContent=spell.name;description.textContent=`${CombatRules.damage(spell,s,B.enemy,gearStats().magic)} 피해 · ${spell.tier?(spell.tier===1?spell.detail:`${spell.tier}단계${spell.status?'·'+CombatRules.statusNames[spell.status]:''}`):spell.id==='lunar'?'중립':'속성'}`;copy.append(name,description);
     const cost=document.createElement('span');cost.className='spell-cost';cost.textContent='MP '+spell.cost;
     button.append(rune,copy,cost);button.title=spell.detail;
     button.onclick=()=>{if(!B||B.resolving)return;cancelRuneInput();s.selectedSpell=spell.id;if(B.queued?.kind==='spell')B.queued.spellId=spell.id;save();updateBattleUI();};
@@ -193,7 +197,7 @@ function playerAction(kind,runeCast=false){
   }
   if(kind==='guard'){B.guard=true;B.guardPerfect=!!B.windup&&CombatRules.perfectGuard(B.windup.remaining);label=B.guardPerfect?'정확한 방어!':'방어 태세';if(B.guardPerfect){sound14.effect('perfect');showBattleTag($('pa'),'완벽한 방어');}}
   B.pg=0; updateUI(); save();
-  sound14.effect(spell?(spell.id==='basic'?s.element:spell.id==='lunar'?'advanced':spell.id):kind==='manaPotion'?'potion':kind);
+  sound14.effect(spell?(spell.tier?s.element:spell.id==='lunar'?'advanced':spell.id):kind==='manaPotion'?'potion':kind);
   if(damage){
     const current=B; B.resolving=true;
     motion($('pa'),spell?'cast':'attack');

@@ -1,6 +1,7 @@
 /* Pure, versioned save migration. Unknown fields are retained for forward compatibility. */
 const PetMigrationRules=typeof module!=='undefined'?require('./pet-rules.js'):PetRules;
 const LessonMigrationRules=typeof module!=='undefined'?require('./lesson-rules.js'):LessonRules;
+const SaveSkillRules=typeof module!=='undefined'?require('./skill-rules.js'):SkillRules;
 const SaveFormat = (() => {
   const key = 'starlight-demo-v4';
   function migrate(saved, defaults) {
@@ -23,7 +24,7 @@ const SaveFormat = (() => {
     for(const field of ['petFood','captureSeals'])state[field]=PetMigrationRules.integer(state[field],3);
     state.hp = Math.min(100, state.hp); state.mp = Math.min(50, state.mp); state.quest = Math.min(13, state.quest);
     if (typeof state.name !== 'string') state.name = defaults.name;
-    if (!state.spells.includes(state.selectedSpell)) state.selectedSpell = ['lunar','advanced','basic'].find(id => state.spells.includes(id)) || null;
+    if (!state.spells.includes(state.selectedSpell)&&!SaveSkillRules.rankAvailable(state,state.selectedSpell)) state.selectedSpell = ['lunar','advanced','basic'].find(id => state.spells.includes(id)) || null;
     return state;
   }
   function load(storage, defaults) {

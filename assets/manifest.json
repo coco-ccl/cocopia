@@ -733,5 +733,89 @@
     "width": 5280,
     "height": 2048,
     "sha256": "d18e76b9bd77831e6694d380e8d9a8e678845d09a48c96914cbdca149cd586db"
+  },
+  {
+    "path": "assets/effects/pixelfx/fire-tier1.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "a8e4acd84afc375ee4dc1834f4eae4a4abaa1a2802c9e8990c135a8c65889887"
+  },
+  {
+    "path": "assets/effects/pixelfx/fire-tier2.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "49b5eff4d1adc121eae4ccd3b482d571ac404892c3b2f1392ad4430e5560f46e"
+  },
+  {
+    "path": "assets/effects/pixelfx/fire-tier3.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "2951d7e406f1ec9ee7782c5ac56cb73fb2186510f8426d72e3ead731584c5715"
+  },
+  {
+    "path": "assets/effects/pixelfx/fire-tier5.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "eff59b73022f9c49ef8b863b64f346962b11509ab86a790823f18012585edca0"
+  },
+  {
+    "path": "assets/effects/pixelfx/ice-tier1.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "4c82dc5b500af07fa4dfd25430733e9be49533ff29e926860666a4128827823e"
+  },
+  {
+    "path": "assets/effects/pixelfx/ice-tier2.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "f37080caa1ab86607ea1e2293385b98e024a58707c09d3d6da1b453f6d367cf5"
+  },
+  {
+    "path": "assets/effects/pixelfx/ice-tier3.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "4e767251c8a76499c15cc8725a9ffd23f382fe193b765b4ec11a6fdb2e8aeff0"
+  },
+  {
+    "path": "assets/effects/pixelfx/ice-tier5.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "1a6ddaee3a691cc10823380a1862119b764afbd7bc26228328391eb57419288a"
+  },
+  {
+    "path": "assets/effects/pixelfx/earth-tier1.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "f9fa8f2bdcd2251d294d19128bb03668a1ff5807b91e4b531d82c44025e21674"
+  },
+  {
+    "path": "assets/effects/pixelfx/earth-tier2.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "05e1fb71b55d489b58e1accd8da675bbc656b697d98e585a914b8c2969aca0f7"
+  },
+  {
+    "path": "assets/effects/pixelfx/earth-tier3.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "0190c89f802c6e8f808a7fd87752aa7061b747deb40d3db783f78748436c37f4"
+  },
+  {
+    "path": "assets/effects/pixelfx/earth-tier5.png",
+    "mime": "image/png",
+    "width": 5280,
+    "height": 2048,
+    "sha256": "7b61d4857194e7b113f26bbf29a5d59c323a5de2ab25d4c8dd4e6cc21626c1e1"
   }
 ]

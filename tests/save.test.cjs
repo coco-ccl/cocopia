@@ -21,3 +21,9 @@ test('invalid JSON is backed up without replacing an existing recovery copy',()=
  assert.deepEqual(format.load(storage,defaults),defaults);assert.equal(values.get(format.key+'-recovery'),'{broken');
  values.set(format.key,'broken-again');format.load(storage,defaults);assert.equal(values.get(format.key+'-recovery'),'{broken');
 });
+test('unlocked elemental selection survives a save and invalid ranks are rejected',()=>{
+ const source={...legacy,level:4,spells:['basic','advanced'],selectedSpell:'element4'};
+ assert.equal(format.migrate(source,defaults).selectedSpell,'element4');
+ assert.equal(format.migrate({...source,level:3},defaults).selectedSpell,'advanced');
+ assert.equal(format.migrate({...source,spells:[]},defaults).selectedSpell,null);
+});

@@ -1,5 +1,6 @@
 /* DOM-free battle rules; costs and base power remain compatible with V16.3. */
 const CombatLessonRules=typeof module!=='undefined'?require('./lesson-rules.js'):LessonRules;
+const CombatSkillRules=typeof module!=='undefined'?require('./skill-rules.js'):SkillRules;
 const CombatRules = (() => {
   const names = { fire:'불꽃', ice:'얼음', earth:'대지', lunar:'달빛' };
   const statusNames = { burn:'화상', freeze:'빙결', poison:'중독' };
@@ -13,11 +14,12 @@ const CombatRules = (() => {
   function spells(state) {
     const basics = { fire:['화염구','🔥','#ffad52','burn'], ice:['얼음 화살','❄','#9eeaff','freeze'], earth:['바위 탄환','◆','#b0d887','poison'] };
     const [name,symbol,color,status] = basics[state.element];
+    const basic={ id:'basic', name, symbol, color, status, element:state.element, cost:8, power:29+state.level*2, detail:statusNames[status], tier:1 };
     return [
-      { id:'basic', name, symbol, color, status, element:state.element, cost:8, power:29+state.level*2, detail:statusNames[status] },
+      ...(state.spells.includes('basic')?[basic,...CombatSkillRules.extraSpells(state,basic)]:[]),
       { id:'advanced', name:'별빛 폭발', symbol:'✦', color:'#ffe9aa', element:state.element, cost:8, power:45, detail:'고급 속성 마법' },
       { id:'lunar', name:'달빛 심판', symbol:'☾', color:'#cfc4ff', element:'lunar', cost:8, power:60, detail:'상성에 영향받지 않음' },
-    ].filter(spell => state.spells.includes(spell.id));
+    ].filter(spell => spell.id.startsWith('element')||state.spells.includes(spell.id));
   }
   function affinity(attack, defense) {
     const beats = { fire:'earth', earth:'ice', ice:'fire' };

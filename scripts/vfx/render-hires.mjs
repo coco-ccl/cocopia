@@ -20,9 +20,9 @@ class HiResPainter extends Painter {
  glowRing(x,y,R,r,c,k=.5){super.glowRing(x,y,R*this.rasterScale,r*this.rasterScale,c,k);}
 }
 
-export function renderHiResFrames(fx,{fps=40,options={},scale=2}={}){
+export function renderHiResFrames(fx,{fps=40,options={},scale=2,maxTime=null}={}){
  const meta=fx.meta,[W,H]=meta.size,[OX,OY]=meta.origin,w=W*scale,h=H*scale;
- const n=Math.max(1,Math.round(meta.duration*fps)+(meta.loop?0:1));
+ const n=maxTime===null?Math.max(1,Math.round(meta.duration*fps)+(meta.loop?0:1)):Math.max(1,Math.min(Math.round(meta.duration*fps)+(meta.loop?0:1),Math.ceil(maxTime*fps)+1));
  const opts=resolveOptions(meta,{x:OX,y:OY,...options});
  const impl=fx.mod.create?fx.mod.create(opts):fx.mod;
  const frame=createFrame(w,h),painter=new HiResPainter(frame,scale),frames=[];

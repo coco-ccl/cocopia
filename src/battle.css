@@ -658,3 +658,29 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
  #battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind][data-impact="true"]::before{background-position:55.555556% 66.666667%}
  #battle:not([data-vfx-preview="legacy"]) .rune-chain,#battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{animation:none!important;background-position:0% 33.333333%}
 }
+
+/* Elemental progression: each tier has its own locally generated animation. */
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="fire"][data-tier="1"]::before{background-image:url('../assets/effects/pixelfx/fire-tier1.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="fire"][data-tier="2"]::before{background-image:url('../assets/effects/pixelfx/fire-tier2.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="fire"][data-tier="3"]::before{background-image:url('../assets/effects/pixelfx/fire-tier3.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="fire"][data-tier="5"]::before{background-image:url('../assets/effects/pixelfx/fire-tier5.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"][data-tier="1"]::before{background-image:url('../assets/effects/pixelfx/ice-tier1.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"][data-tier="2"]::before{background-image:url('../assets/effects/pixelfx/ice-tier2.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"][data-tier="3"]::before{background-image:url('../assets/effects/pixelfx/ice-tier3.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="ice"][data-tier="5"]::before{background-image:url('../assets/effects/pixelfx/ice-tier5.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="earth"][data-tier="1"]::before{background-image:url('../assets/effects/pixelfx/earth-tier1.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="earth"][data-tier="2"]::before{background-image:url('../assets/effects/pixelfx/earth-tier2.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="earth"][data-tier="3"]::before{background-image:url('../assets/effects/pixelfx/earth-tier3.png')}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind="earth"][data-tier="5"]::before{background-image:url('../assets/effects/pixelfx/earth-tier5.png')}
+@keyframes elementalFlight{0%{translate:var(--travel-x) var(--travel-y);opacity:0}12%{opacity:1}55%,80%{translate:var(--impact-edge-x) var(--impact-edge-y);opacity:1}100%{translate:var(--impact-edge-x) var(--impact-edge-y);opacity:0}}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-flight="true"]::before{animation:pixelfx40x .25s steps(10,end) 4 both,pixelfx40y 1s steps(1,end) both,elementalFlight 1s linear both}
+@media(prefers-reduced-motion:reduce){#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-flight="true"]::before{animation:none!important;translate:0 0}}
+/* The growing spell list scrolls inside the book on desktop as well as mobile. */
+@media(min-width:761px){
+ #battle .spell-page{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ #battle .spell-page .section-label{flex:none}
+ #battle #spellChoices{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a37da5 #ead9be}
+ #battle[data-rune-input="true"] .spell-page{overflow-y:auto}
+}
+
+@media(min-width:761px){#battle .spell-page:has(.spell-card:nth-child(4)) .section-label>span:first-child::after{content:" ↕ 스크롤";font-size:10px;letter-spacing:0}}
