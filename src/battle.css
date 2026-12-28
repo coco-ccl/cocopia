@@ -636,3 +636,25 @@ body:has(#battle:not(.hidden)) header #reset{visibility:hidden}
 /* Preserve the native frame proportions in both the game and the source comparison. */
 #battle[data-vfx-preview="original"] .spell-stage[data-kind="fire"]::before{aspect-ratio:184/256}
 #battle[data-vfx-preview="original"] .spell-stage[data-kind="ice"]::before{aspect-ratio:264/112}
+
+/* The masked effect is in front of the actor, with information panels above it. */
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]{z-index:3}
+#battle .fighter-info{z-index:4}
+#battle:not([data-vfx-preview="legacy"]) .rune-chain{width:var(--caster-effect-size,160px);height:auto;aspect-ratio:264/256}
+#battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{width:var(--strike-size,260px);height:auto;aspect-ratio:264/256}
+
+/* Keep the target readable without shrinking the visible effect or covering status panels. */
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]{-webkit-mask-image:radial-gradient(ellipse var(--actor-mask-w) var(--actor-mask-h) at var(--effect-x) var(--actor-mask-y),transparent 42%,#000 100%);mask-image:radial-gradient(ellipse var(--actor-mask-w) var(--actor-mask-h) at var(--effect-x) var(--actor-mask-y),transparent 42%,#000 100%)}
+#battle:not([data-vfx-preview="legacy"]) .spell-stage[data-kind]::before{left:var(--effect-x)}
+
+/* Forty individually rendered frames in two rows; preserve the one-second timeline. */
+@keyframes pixelfx40x{from{background-position-x:0%}to{background-position-x:105.263%}}
+@keyframes pixelfx40y{0%{background-position-y:0%}50%,100%{background-position-y:100%}}
+#battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind]::before,
+#battle:not([data-vfx-preview="legacy"]) .rune-chain{background-size:2000% 200%;animation:pixelfx40x .5s steps(20,end) 2 both,pixelfx40y 1s steps(1,end) both;image-rendering:auto;filter:blur(clamp(.55px,.08vw,1.15px))}
+#battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{background-size:2000% 200%;animation:pixelfx40x .225s steps(20,end) 2 both,pixelfx40y .45s steps(1,end) both;image-rendering:auto;filter:blur(clamp(.55px,.08vw,1.15px))}
+@media(prefers-reduced-motion:reduce){
+ #battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind]::before{animation:none;background-position:0% 0%}
+ #battle:not([data-vfx-preview="legacy"]):not([data-vfx-preview="original"]) .spell-stage[data-kind][data-impact="true"]::before{background-position:26.315% 100%}
+ #battle:not([data-vfx-preview="legacy"]) .rune-chain,#battle:not([data-vfx-preview="legacy"]) .strike-fx[data-kind="attack"]::before{animation:none!important;background-position:52.632% 0%}
+}

@@ -20,13 +20,14 @@ function over(dst,dw,dh,src,sw,sh,x,y,scale,flip,opacity) {
 for(const item of choices){
  const fx=await loadEffect(item.id,new URL('../../vendor/pixelfx/src/fx/',import.meta.url).pathname);
  for(const variant of ['original','study']){
-  const base=renderFrames(fx,{fps:20,bg:'none',actor:false,options:variant==='study'?{palette:item.palette}:undefined});
-  const other=variant==='study'?renderFrames(fx,{fps:20,bg:'none',actor:false,options:{palette:item.palette,seed:11}}):null;
-  const w=variant==='study'?264:base.w,h=variant==='study'?256:base.h,count=20,sheet=new Uint8Array(w*count*h*4);
+  const fps=variant==='study'?40:20;
+  const base=renderFrames(fx,{fps,bg:'none',actor:false,options:variant==='study'?{palette:item.palette}:undefined});
+  const other=variant==='study'?renderFrames(fx,{fps,bg:'none',actor:false,options:{palette:item.palette,seed:11}}):null;
+  const w=variant==='study'?264:base.w,h=variant==='study'?256:base.h,count=variant==='study'?40:20,cols=20,sheet=new Uint8Array(w*cols*h*(count/cols)*4);
   const sample=(t,study)=>item.name==='fire'?(t<.55?t:.55+(t-.55)/.45*1.9):(study?(t<.55?t/.55*.03:.04+(t-.55)/.45*1.71):(t<.55?t/.55*.40:.40+(t-.55)/.45*1.35));
-  const at=(r,t)=>r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(sample(t,variant==='study')*20)))].clear;
+  const at=(r,t)=>r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(sample(t,variant==='study')*fps)))].clear;
   for(let i=0;i<count;i++){
-   const t=i/20,frame=new Uint8Array(w*h*4),src=at(base,t);
+   const t=i/count,frame=new Uint8Array(w*h*4),src=at(base,t);
    if(variant==='original')frame.set(src);
    else if(item.name==='fire'){
     // One main rising column and two asymmetric later tongues; the dark base stays behind the actor.
@@ -38,9 +39,9 @@ for(const item of choices){
     over(frame,w,h,src,base.w,base.h,0,84,[.65,1.5],false,.96);
     over(frame,w,h,at(other,Math.max(0,t-.05)),base.w,base.h,98,84,[.65,1.5],true,.9);
    }
-   for(let y=0;y<h;y++)sheet.set(frame.subarray(y*w*4,(y+1)*w*4),(y*w*count+i*w)*4);
+   for(let y=0;y<h;y++)sheet.set(frame.subarray(y*w*4,(y+1)*w*4),((Math.floor(i/cols)*h+y)*w*cols+(i%cols)*w)*4);
   }
-  save(new URL(`../../assets/effects/pixelfx/${item.name}-${variant}.png`,import.meta.url).pathname,encodePNG(w*count,h,sheet));
+  save(new URL(`../../assets/effects/pixelfx/${item.name}-${variant}.png`,import.meta.url).pathname,encodePNG(w*cols,h*(count/cols),sheet));
   console.log(item.name,variant,w,h,count);
  }
 }

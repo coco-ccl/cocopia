@@ -36,7 +36,7 @@ function announceBattleAction(label){
 }
 function battleImpact(target,kind='attack'){
   const root=$('battle'),r=target.getBoundingClientRect(),b=root.getBoundingClientRect();
-  const fx=document.createElement('div');fx.className='strike-fx';fx.dataset.kind=kind;fx.style.setProperty('--strike-x',(r.left+r.width/2-b.left)+'px');fx.style.setProperty('--strike-y',(r.top+r.height*.45-b.top)+'px');root.append(fx);
+  const fx=document.createElement('div');fx.className='strike-fx';fx.dataset.kind=kind;fx.style.setProperty('--strike-x',(r.left+r.width/2-b.left)+'px');fx.style.setProperty('--strike-y',(r.top+r.height*.45-b.top)+'px');fx.style.setProperty('--strike-size',Math.min(r.height*5,b.width*1.4)+'px');root.append(fx);
   root.classList.remove('is-impacting');void root.offsetWidth;root.classList.add('is-impacting');
   const current=B;setTimeout(()=>{if(B===current)root.classList.remove('is-impacting');},220);setTimeout(()=>fx.remove(),kind==='attack'?450:220);
 }

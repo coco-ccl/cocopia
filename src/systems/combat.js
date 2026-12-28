@@ -97,17 +97,20 @@ function playSpellEffect(spell,empowered=false){
  const [sx,sy]=center(p),[ex,ey]=center(e);
  const {symbol,color}=spell;
  const layer=document.createElement('div');layer.className='spell-fx';layer.setAttribute('aria-hidden','true');layer.dataset.kind=spell.id==='basic'?spell.element:spell.id;
- // A clipped stage surrounds the target while leaving status UI outside its bounds.
+ // The effect stage is clipped to the battle; information panels remain above it.
  // This is presentation only: the combat callback below remains the authority for impact.
  const stage=document.createElement('div');stage.className='spell-stage';stage.dataset.kind=layer.dataset.kind;stage.setAttribute('aria-hidden','true');
- const wide=rect.width>760, info=battle.querySelector('.enemy-fighter .fighter-info').getBoundingClientRect();
- const extraHeight=wide?Math.min(e.height*.2,Math.max(0,e.top-info.bottom-4)):0;
- const stageHeight=e.height+extraHeight, stageWidth=Math.min(e.height*(wide?3.1:2.4),rect.width*.8,2*Math.min(ex,rect.width-ex));
- stage.style.left=ex+'px';stage.style.top=(e.bottom-rect.top-stageHeight)+'px';stage.style.width=stageWidth+'px';stage.style.height=stageHeight+'px';
+ // Size the artwork by its visible silhouette, not its mostly transparent frame.
+ // The stage spans the battle so effects near an edge are not clipped prematurely.
+ const stageHeight=e.height*(rect.width>760?3.2:2.25),stageBottom=e.bottom-rect.top+e.height*.15;
+ const stageTop=stageBottom-stageHeight;
+ stage.style.left='50%';stage.style.top=stageTop+'px';stage.style.width=rect.width+'px';stage.style.height=stageHeight+'px';
+ stage.style.setProperty('--effect-x',ex+'px');stage.style.setProperty('--actor-mask-y',(ey-stageTop)+'px');
+ stage.style.setProperty('--actor-mask-w',e.width*.22+'px');stage.style.setProperty('--actor-mask-h',e.height*.30+'px');
  for(let i=0;i<7;i++){const part=document.createElement('i'),a=i*Math.PI*2/7;part.className='stage-part';part.style.setProperty('--part',i);part.style.setProperty('--x',(50+Math.cos(a)*39)+'%');part.style.setProperty('--y',(50+Math.sin(a)*36)+'%');stage.append(part);}
  const flourish=document.createElement('div');flourish.className='stage-flourish';stage.append(flourish);
  battle.querySelector('.arena').append(stage);layer.visualStage=stage;
- for(const [k,v] of Object.entries({'--sx':sx+'px','--sy':sy+'px','--ex':ex+'px','--ey':ey+'px','--glow':color}))layer.style.setProperty(k,v);
+ for(const [k,v] of Object.entries({'--sx':sx+'px','--sy':sy+'px','--ex':ex+'px','--ey':ey+'px','--glow':color,'--caster-effect-size':Math.min(p.height*4.5,rect.width*1.4)+'px'}))layer.style.setProperty(k,v);
  const ring=document.createElement('div');ring.className='spell-ring';ring.style.left=sx+'px';ring.style.top=sy+'px';layer.append(ring);
  // Short-lived echoes and motes remain visual-only and disappear on impact.
  if(spell.id==='basic'){

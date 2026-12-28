@@ -10,10 +10,10 @@ const choices=[
 ];
 for(const item of choices){
  const fx=await loadEffect(item.id,new URL('../../vendor/pixelfx/src/fx/',import.meta.url).pathname);
- const result=renderFrames(fx,{fps:20,bg:'none',actor:false,options:{palette:item.palette,...(item.glow?{glow:item.glow}:{})}});
- const alternate=renderFrames(fx,{fps:20,bg:'none',actor:false,options:{palette:item.palette,seed:13,...(item.glow?{glow:item.glow}:{})}});
- const w=264,h=256,count=20,sheet=new Uint8Array(w*count*h*4);
- const sample=(r,t)=>{const tm=item.name==='rune'?t*2:item.name==='attack'?t*.5:t<.55?t/.55*item.impact:item.impact+(t-.55)/.45*(item.end-item.impact);return r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(tm*20)))].clear;};
+ const result=renderFrames(fx,{fps:40,bg:'none',actor:false,options:{palette:item.palette,...(item.glow?{glow:item.glow}:{})}});
+ const alternate=renderFrames(fx,{fps:40,bg:'none',actor:false,options:{palette:item.palette,seed:13,...(item.glow?{glow:item.glow}:{})}});
+ const w=264,h=256,count=40,cols=20,sheet=new Uint8Array(w*cols*h*2*4);
+ const sample=(r,t)=>{const tm=item.name==='rune'?t*2:item.name==='attack'?t*.5:t<.55?t/.55*item.impact:item.impact+(t-.55)/.45*(item.end-item.impact);return r.frames[Math.min(r.frames.length-1,Math.max(0,Math.round(tm*40)))].clear;};
  // Place differently sized and staggered renditions in the bounded target stage.
  const draw=(frame,src,scale,x,y,flip,alpha)=>{
   const sw=Math.round(result.w*scale),sh=Math.round(result.h*scale);
@@ -26,7 +26,7 @@ for(const item of choices){
   }
  };
  for(let i=0;i<count;i++){
-  const t=i/20,frame=new Uint8Array(w*h*4),src=sample(result,t),alt=sample(alternate,Math.max(0,t-.10));
+  const t=i/count,frame=new Uint8Array(w*h*4),src=sample(result,t),alt=sample(alternate,Math.max(0,t-.10));
   if(item.name==='earth'){
    draw(frame,src,.85,-50,126,false,1);draw(frame,alt,.85,102,126,true,1);
   }else if(item.name==='advanced'){
@@ -38,8 +38,8 @@ for(const item of choices){
   }else{
    draw(frame,src,1.0,64,88,false,.9);draw(frame,alt,.7,95,102,true,.55);
   }
-  for(let y=0;y<h;y++)sheet.set(frame.subarray(y*w*4,(y+1)*w*4),(y*w*count+i*w)*4);
+  for(let y=0;y<h;y++)sheet.set(frame.subarray(y*w*4,(y+1)*w*4),((Math.floor(i/cols)*h+y)*w*cols+(i%cols)*w)*4);
  }
- save(new URL(`../../assets/effects/pixelfx/${item.name}-study.png`,import.meta.url).pathname,encodePNG(w*count,h,sheet));
+ save(new URL(`../../assets/effects/pixelfx/${item.name}-study.png`,import.meta.url).pathname,encodePNG(w*cols,h*2,sheet));
  console.log(item.name,fx.meta.size,fx.meta.origin);
 }

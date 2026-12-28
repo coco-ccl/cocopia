@@ -682,8 +682,8 @@
     "path": "assets/effects/pixelfx/fire-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "73dc4f2b7f9fd34f3324bb42cdeabb913d5745431da65a961a6b509d1a6528e0"
+    "height": 512,
+    "sha256": "bda1c608c84e975c623c0ea5be62e38b9966ac8b67ebb0aab8a26607b3149539"
   },
   {
     "path": "assets/effects/pixelfx/ice-original.png",
@@ -696,42 +696,42 @@
     "path": "assets/effects/pixelfx/ice-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "2502ebe6f74f21deb9e9fce1792b5a2725c821838af90247ee290e17edc4ad49"
+    "height": 512,
+    "sha256": "84eaae5028297a4503c5ecfb42bbde9f237bd5d992d0a5e11ed28062ff7d3be4"
   },
   {
     "path": "assets/effects/pixelfx/earth-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "e2c31ff79c5e87272293c27cef7fc1527cfa42cc7ae7346933dacf31f1a31551"
+    "height": 512,
+    "sha256": "21d1a2c34e69605206c81403532c590f3521fb0f27cc1c623f19eb40e2c1138e"
   },
   {
     "path": "assets/effects/pixelfx/advanced-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "0dc1970ebb632e94594ca6e22ce95b735ddfdb93b515c74dc98995fd592fa50b"
+    "height": 512,
+    "sha256": "e49d48b36f5cb219ab7f61c6462b7d8651128d7e87370e7086bf61def11f57da"
   },
   {
     "path": "assets/effects/pixelfx/lunar-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "f77620ea009882cdb01d7d6e191a04c9edcf2b947409ae306a631256de8211ab"
+    "height": 512,
+    "sha256": "c876935b3319cd572d1ff7b12643741e86556c2bc3a27d8c3e7ec9d70706cbd2"
   },
   {
     "path": "assets/effects/pixelfx/rune-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "83ae1d137bc20d43f1e7f22ed54c1acf8329c4888e4b6b674bee5472ffaa3a6b"
+    "height": 512,
+    "sha256": "629bfa03851744b2b3088648ec18dae70130088631cbc62734cffe7d8855d1ee"
   },
   {
     "path": "assets/effects/pixelfx/attack-study.png",
     "mime": "image/png",
     "width": 5280,
-    "height": 256,
-    "sha256": "175382f1687b7ff1fe061c39ae2d8b8c28910982c5988d9b329ae6b2d9948306"
+    "height": 512,
+    "sha256": "4e88db24060237f10b9c2950c36d47961d9815d888dc2301e9f0a0d85f75d857"
   }
 ]

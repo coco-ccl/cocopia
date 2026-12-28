@@ -1,6 +1,6 @@
 # pixelfx 불꽃·얼음 원본과 재생성
 
-이 자료는 전투 연출 비교 연구용이다. 원본 효과를 그대로 채택하거나 미술 품질을 승인했다는 뜻은 아니다.
+선택 원본과 게임에 적용한 시트의 재생성 기록이다. 이 기록 자체가 미술 품질 승인이라는 뜻은 아니다.
 
 - 원본: [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx), 커밋 [`5294518ce7c72e48b6100a744596e0acf57f2826`](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826).
 - 불꽃·얼음 원본: [fire/flame-pillar](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/fire/flame-pillar.js)와 [ice/ice-spikes](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/ice/ice-spikes.js). 각각 `fire/_lib.js`, `ice/_lib.js`와 `src/core/index.js`에 의존한다.
@@ -17,9 +17,9 @@ node scripts/vfx/render-pixelfx.mjs
 node scripts/vfx/render-extra.mjs
 ```
 
-첫 명령은 `assets/effects/pixelfx/`의 `fire-original.png`, `ice-original.png`, `fire-study.png`, `ice-study.png`를 덮어쓴다. 투명 배경, 배우 없이 초당 20프레임으로 렌더링해 20프레임을 가로로 배치한다. `original`은 기본 팔레트이고 `study`는 스크립트의 팔레트를 쓴다. 둘 다 전투 비교를 위해 시간을 재매핑하므로 갤러리 원본과 재생 속도나 전체 길이는 다르다. 불꽃 연구안은 원본과 다른 seed를 이용한 불기둥 3개를 크기와 시간차를 달리해 비대칭으로 합성한다. 얼음 연구안은 서로 마주보는 두 파동으로 구성하고 세로를 1.5배로 늘렸으며 성장 시작을 피해 시점인 550ms에 맞췄다. 실제 전장 CSS는 얼음에 0.45px 흐림을 적용한다. 원본 프레임 크기·pivot은 불꽃 184×256 / `[92, 232]`, 얼음 264×112 / `[24, 96]`이며 연구안 프레임은 264×256이다.
+첫 명령은 `assets/effects/pixelfx/`의 `fire-original.png`, `ice-original.png`, `fire-study.png`, `ice-study.png`를 덮어쓴다. 투명 배경, 배우 없이 원본 비교용은 초당 20프레임 한 행, 게임용은 초당 40프레임을 20열 두 행으로 렌더링한다. `original`은 기본 팔레트이고 `study`는 스크립트의 팔레트를 쓴다. 둘 다 전투 비교를 위해 시간을 재매핑하므로 갤러리 원본과 재생 속도나 전체 길이는 다르다. 불꽃 연구안은 원본과 다른 seed를 이용한 불기둥 3개를 크기와 시간차를 달리해 비대칭으로 합성한다. 얼음 연구안은 서로 마주보는 두 파동으로 구성하고 세로를 1.5배로 늘렸으며 성장 시작을 피해 시점인 550ms에 맞췄다. 실제 전장 CSS는 얼음에 0.45px 흐림을 적용한다. 원본 프레임 크기·pivot은 불꽃 184×256 / `[92, 232]`, 얼음 264×112 / `[24, 96]`이며 연구안 프레임은 264×256이다.
 
-두 번째 명령은 대지 `earth-study.png`, 별빛 `advanced-study.png`, 달빛 `lunar-study.png`, 문양 `rune-study.png`, 일반 공격 `attack-study.png`를 덮어쓴다. 같은 크기 264×256 프레임 20개를 사용하며 색상, seed, 크기, 방향 및 시간차를 스크립트에서 조정한다. 대지·별빛·달빛은 각 효과를 대상 양옆에 두 번, 문양은 크기가 다른 내외 배열로 두 번, 공격은 교차하도록 두 번 합성한다. 실제 전장 배치·표시 크기와 재생 시간은 `src/battle.css`를 따른다.
+두 번째 명령은 대지 `earth-study.png`, 별빛 `advanced-study.png`, 달빛 `lunar-study.png`, 문양 `rune-study.png`, 일반 공격 `attack-study.png`를 덮어쓴다. 같은 크기 264×256 프레임 40개를 20열 두 행으로 사용하며 색상, seed, 크기, 방향 및 시간차를 스크립트에서 조정한다. 대지·별빛·달빛은 각 효과를 대상 양옆에 두 번, 문양은 크기가 다른 내외 배열로 두 번, 공격은 교차하도록 두 번 합성한다. 실제 전장 배치·표시 크기와 재생 시간은 `src/battle.css`를 따른다.
 
 추가 원본은 모두 위 커밋의 다음 파일이다. 경로의 URL은 해당 커밋으로 고정되어 있다.
 
@@ -29,4 +29,4 @@ node scripts/vfx/render-extra.mjs
 - 문양: [arcane/rune-circle.js](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/arcane/rune-circle.js). arcane 효과에 필요한 `arcane/_lib.js`도 보관한다.
 - 일반 공격: [impacts/hit-spark.js](https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/impacts/hit-spark.js).
 
-생성 시트는 각 행 하나에 20프레임을 담으며 프레임 메타데이터 JSON은 생성하지 않는다. 원본 효과의 `meta.size`, `meta.origin`과 각 스크립트의 시간 매핑을 유지한다. 원본 소스 자체는 변경하지 않았으며 발전시킨 합성·팔레트·시간 조정은 생성 스크립트와 전장 CSS에 보관한다. 생성된 PNG만으로는 효과를 편집할 수 없다.
+각 행에 20프레임을 담으며 원본 비교 시트는 한 행, 게임용 시트는 두 행이다. 프레임 메타데이터 JSON은 생성하지 않는다. 원본 효과의 `meta.size`, `meta.origin`과 각 스크립트의 시간 매핑을 유지한다. 원본 소스 자체는 변경하지 않았으며 발전시킨 합성·팔레트·시간 조정은 생성 스크립트와 전장 CSS에 보관한다. 생성된 PNG만으로는 효과를 편집할 수 없다.

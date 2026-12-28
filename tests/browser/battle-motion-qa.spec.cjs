@@ -32,14 +32,14 @@ for(const viewport of [{width:1440,height:1000},{width:360,height:640},{width:39
    if(viewport.width<760)await cast.tap();else await cast.click();
    await expect(page.locator('.spell-fx')).toBeVisible();
    const stage=page.locator('.spell-stage');await expect(stage).toHaveAttribute('data-kind',name);
-   const bounds=await page.evaluate(()=>{const stage=document.querySelector('.spell-stage'),r=stage.getBoundingClientRect();const overlap=n=>{const b=n.getBoundingClientRect();return r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top;};return {pointer:getComputedStyle(stage).pointerEvents,width:r.width,actor:$('ea').getBoundingClientRect().height,covered:[...document.querySelectorAll('.fighter-info,#windup:not(.hidden),.combat-console')].some(overlap)};});
-   expect(bounds.pointer).toBe('none');expect(bounds.width).toBeGreaterThan(bounds.actor);expect(bounds.covered).toBe(false);
+   const bounds=await page.evaluate(()=>{const stage=document.querySelector('.spell-stage'),r=stage.getBoundingClientRect();const overlap=n=>{const b=n.getBoundingClientRect();return r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top;};return {pointer:getComputedStyle(stage).pointerEvents,width:r.width,height:r.height,actor:$('ea').getBoundingClientRect().height,stageZ:Number(getComputedStyle(stage).zIndex),infoZ:Number(getComputedStyle(document.querySelector('.enemy-fighter .fighter-info')).zIndex),covered:[...document.querySelectorAll('.fighter-info,#windup:not(.hidden),.combat-console')].some(overlap)};});
+   expect(bounds.pointer).toBe('none');expect(bounds.width).toBeGreaterThan(bounds.actor);expect(bounds.height).toBeGreaterThanOrEqual(bounds.actor*(viewport.width<760?2.2:3.1));expect(bounds.infoZ).toBeGreaterThan(bounds.stageZ);
    await page.waitForTimeout(200);
    expect(await page.evaluate(()=>B.hp),`${name} 피해 전`).toBe(before);
    await page.waitForTimeout(450);
    expect(await page.evaluate(()=>B.hp),`${name} 명중 후`).toBeLessThan(before);
    await expect(page.locator('#windup')).toBeVisible();
-   await page.waitForTimeout(250);recording=false;
+   await page.waitForTimeout(650);recording=false;
    await cdp.send('Page.stopScreencast');cdp.off('Page.screencastFrame',onFrame);
    expect(frames.length,`${name} 연속 프레임`).toBeGreaterThanOrEqual(4);
    const dir=path.join(test.info().outputDir,`${viewport.width}-${name}`);fs.mkdirSync(dir,{recursive:true});
@@ -62,4 +62,13 @@ test('모션 줄이기에서 발동 전 피해 없음과 명중 결과 표시',a
   await page.clock.runFor(1);expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);await expect(page.locator('.spell-stage')).toHaveAttribute('data-impact','true');
   await expect(page.locator('#bl')).toContainText('피해');await page.clock.runFor(500);
  }
+});
+test('40프레임 효과는 두 행을 재생하고 피해 시점은 유지한다',async({page})=>{
+ await page.addInitScript(s=>localStorage.setItem('starlight-demo-v4',JSON.stringify(s)),state);await page.goto('/');
+ await page.clock.install({time:new Date('2026-12-01T00:00:00Z')});await page.clock.pauseAt(new Date('2026-12-01T00:00:01Z'));
+ await page.evaluate(()=>{s.element='fire';startBattle({id:'boss',name:'연출 연습',boss:true,training:true});B.pg=100;B.eg=0;updateBattleUI();});
+ await page.locator('[data-spell="basic"]').click();await page.locator('[data-act="spell"]').click();
+ const positions=await page.evaluate(()=>{const stage=document.querySelector('.spell-stage');const animations=stage.getAnimations({subtree:true}).filter(a=>a.animationName==='pixelfx40x'||a.animationName==='pixelfx40y');if(animations.length!==2)throw Error('40-frame animations missing');return [250,500,750].map(time=>{for(const a of animations){a.pause();a.currentTime=time;}const style=getComputedStyle(stage,'::before');return [style.backgroundPositionX,style.backgroundPositionY,style.backgroundSize];});});
+ expect(positions.map(p=>p[1])).toEqual(['0%','100%','100%']);expect(positions[0][0]).not.toBe(positions[1][0]);expect(positions[0][2]).toBe('2000% 200%');
+ const before=await page.evaluate(()=>B.hp);await page.clock.runFor(549);expect(await page.evaluate(()=>B.hp)).toBe(before);await page.clock.runFor(1);expect(await page.evaluate(()=>B.hp)).toBeLessThan(before);
 });
